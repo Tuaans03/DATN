@@ -1,0 +1,18 @@
+# Replace demo.example.com with your domain; DNS A record must point to the VPS.
+demo.example.com {
+    encode zstd gzip
+
+    # WebSocket must bypass the Next.js proxy and go straight to Rust.
+    handle /ws* {
+        reverse_proxy 127.0.0.1:8080
+    }
+
+    # Next.js Route Handler proxies /api/* to Rust and keeps cookies same-origin.
+    handle /api/* {
+        reverse_proxy 127.0.0.1:3000
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}

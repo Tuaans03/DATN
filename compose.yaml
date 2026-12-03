@@ -29,6 +29,18 @@ services:
       - "127.0.0.1:8080:8080"
     restart: unless-stopped
 
+  scanner:
+    build: ./BE
+    command: ["edu-bchain-api", "scanner"]
+    env_file: ./BE/.env
+    environment:
+      DATABASE_URL: postgres://edubchain:${POSTGRES_PASSWORD:-edubchain}@db:5432/edubchain
+      SCANNER_BACKFILL_BLOCKS: ${SCANNER_BACKFILL_BLOCKS:-2000}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   fe:
     build: ./FE
     environment:

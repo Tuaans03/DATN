@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -15,7 +15,7 @@ import {
 import { PageTitle, Notice, Loading, Status, Pager, Require } from '@/components/ui';
 import { useLoad, useAction, post, date, short } from '@/lib/api';
 import { useToast } from '@/components/toast';
-import type { Job, Paginated, SystemHealth } from '@/lib/types';
+import type { ChainEvent, Job, Paginated, ScannerHealth, SystemHealth } from '@/lib/types';
 
 const JOB_STATES = [
   { value: '', label: 'Tất cả' },
@@ -45,6 +45,8 @@ function workerState(health: SystemHealth | null) {
 
 function SystemContent() {
   const health = useLoad<SystemHealth>('/manage/system');
+  const scanner = useLoad<ScannerHealth>('/manage/scanner');
+  const chainEvents = useLoad<ChainEvent[]>('/chain-events?limit=8');
   const [page, setPage] = useState(1);
   const [state, setState] = useState('');
   const jobs = useLoad<Paginated<Job>>(
@@ -54,8 +56,18 @@ function SystemContent() {
   const toast = useToast();
   const data = health.data;
   const worker = data ? workerState(data) : null;
+  useEffect(() => {
+    const onChange = () => {
+      scanner.reload();
+      chainEvents.reload();
+    };
+    window.addEventListener('edubchain:chain-event', onChange);
+    return () => window.removeEventListener('edubchain:chain-event', onChange);
+  }, [scanner, chainEvents]);
   function refresh() {
     health.reload();
+    scanner.reload();
+    chainEvents.reload();
     jobs.reload();
   }
   function changeState(value: string) {
@@ -82,7 +94,7 @@ function SystemContent() {
           </button>
         }
       />
-      <Notice message={health.error || jobs.error || a.error} />
+      <Notice message={health.error || scanner.error || chainEvents.error || jobs.error || a.error} />
       {health.loading ? (
         <Loading />
       ) : data ? (
@@ -275,6 +287,92 @@ function SystemContent() {
               </dl>
             </section>
           </div>
+          <section className="panel">
+            <div className="section-heading">
+              <div>
+                <h2>Chain scanner (backup)</h2>
+                <p className="muted">
+                  Dịch vụ read-only quét event on-chain, đối soát trạng thái chứng chỉ và đẩy WSS.
+                </p>
+              </div>
+              <span
+                className={
+                  'badge ' +
+                  ((scanner.data?.status?.age_seconds ?? 9999) <= 60 ? 'green' : '')
+                }
+              >
+                {scanner.data?.status?.age_seconds != null &&
+                scanner.data.status.age_seconds <= 60
+                  ? 'Đang hoạt động'
+                  : 'Chưa có heartbeat'}
+              </span>
+            </div>
+            {scanner.loading ? (
+              <Loading />
+            ) : (
+              <>
+                <div className="stats-grid three">
+                  <div className="stat-card">
+                    <small>Block đã quét</small>
+                    <strong>
+                      {(scanner.data?.cursor?.last_block ?? 0).toLocaleString('vi-VN')}
+                    </strong>
+                  </div>
+                  <div className="stat-card">
+                    <small>Event đã index</small>
+                    <strong>{scanner.data?.events ?? 0}</strong>
+                  </div>
+                  <div className="stat-card">
+                    <small>Heartbeat</small>
+                    <strong>
+                      {scanner.data?.status?.age_seconds != null
+                        ? `${scanner.data.status.age_seconds}s trước`
+                        : '—'}
+                    </strong>
+                  </div>
+                </div>
+                {scanner.data?.status?.last_error && (
+                  <p className="form-note danger-text">{scanner.data.status.last_error}</p>
+                )}
+                {chainEvents.data?.length ? (
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Event</th>
+                          <th>Block</th>
+                          <th>Tx</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {chainEvents.data.map((event) => (
+                          <tr key={event.id}>
+                            <td>
+                              <strong>{event.event_name}</strong>
+                              <small>{String(event.payload?.address || '')}</small>
+                            </td>
+                            <td>{event.block_number.toLocaleString('vi-VN')}</td>
+                            <td>
+                              <a
+                                href={'https://sepolia.etherscan.io/tx/' + event.tx_hash}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-link"
+                              >
+                                {short(event.tx_hash)} <ExternalLink size={12} />
+                              </a>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="muted">Chưa có event on-chain nào được index.</p>
+                )}
+              </>
+            )}
+          </section>
           <section className="panel">
             <div className="section-heading">
               <div>

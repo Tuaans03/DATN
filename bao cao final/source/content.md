@@ -307,6 +307,8 @@ Các thành phần gồm:
 - **S3:** lưu tệp nhị phân; bucket private, truy cập qua presigned URL.
 - **SMTP:** gửi email giao dịch; worker đọc bảng email_outbox và retry khi lỗi.
 - **Outbox worker:** lấy job trong blockchain_jobs, kiểm tra chain, ký giao dịch, lưu raw transaction và gửi lên Sepolia.
+- **Chain scanner:** tiến trình read-only quét `eth_getLogs`, lưu `chain_events`, đối soát trạng thái chứng chỉ và phát sự kiện realtime; không giữ private key và không thay thế outbox worker.
+- **Realtime gateway:** WebSocket `/ws` xác thực bằng cookie, nhận `LISTEN/NOTIFY` từ PostgreSQL và đẩy notification/chain event tới trình duyệt.
 - **Ethereum Sepolia:** mạng đích duy nhất, chứa CertificateRegistry và EduToken.
 - **MetaMask:** ví EOA của người học hoặc giảng viên, dùng để ký thông điệp liên kết ví và gửi giao dịch EDU.
 
@@ -551,6 +553,15 @@ Người dùng bật 2FA bằng cách quét QR hoặc nhập secret vào ứng d
 
 Email giao dịch được đưa vào email_outbox trong cùng transaction với hành động khi có thể. Worker gửi qua SMTP, retry với backoff, ghi last_error. Các email gồm xác minh email, đặt lại mật khẩu, chứng chỉ được cấp/thu hồi, bài tập được chấm và thông báo khóa học. Nội dung email không chứa private key hoặc token phiên.
 
+### 2.6.8. WSS realtime và scanner backup
+
+Ngoài outbox worker, hệ thống có thêm hai thành phần quan sát độc lập:
+
+- **Chain scanner** chạy như một process riêng (`edu-bchain-api scanner`), chỉ đọc RPC và database. Scanner quét `eth_getLogs` theo các topic `CertificateIssued`, `CertificateRevoked`, `Locked`, `MetadataUpdate`, `Transfer`, lưu vào `chain_events` với khóa duy nhất `(tx_hash, log_index)` và cập nhật `chain_cursor`. Khi phát hiện block hash tại cursor không còn canonical, scanner lùi 12 block, xóa event phía sau và quét lại. Scanner cũng đối soát chứng chỉ đang `queued/submitted` thành `confirmed`, hoặc `confirmed/revocation_pending` thành `revoked` nếu event on-chain đã có. Đây là cơ chế backup để DB không lệch chain khi outbox worker chết hoặc ai đó thao tác trực tiếp trên Etherscan.
+- **Realtime gateway** dùng WebSocket `/ws`. Rust API mở `PgListener` cho hai kênh `edubchain_notifications` và `edubchain_events`; trigger trên bảng `notifications` và scanner phát `pg_notify`. Mỗi kết nối WebSocket được xác thực bằng cookie `edu_session`, kiểm tra `Origin`, chỉ nhận notification của chính user hoặc chain event nếu là admin/giảng viên. Client gửi `last_event_id` khi reconnect để server replay các event bị lỡ.
+
+Caddy/Nginx phải route `/ws` trực tiếp về Rust API, không đi qua Next.js Route Handler vì proxy HTTP không xử lý WebSocket upgrade. Trong môi trường local, frontend dùng `NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8080/ws`; trên production dùng `wss://<domain>/ws`.
+
 ## 2.7. Thiết kế giao diện
 
 ### 2.7.1. Sitemap theo vai trò
@@ -605,6 +616,8 @@ Các biện pháp đã triển khai:
 - Digest Keccak-256 và danh sách contract tin cậy; kiểm tra ownerOf, locked, supportsInterface.
 - Outbox lưu raw transaction; worker kiểm tra chain/contract/nonce trước khi ký.
 - Audit log cho thao tác quan trọng; email outbox tách khỏi request.
+- Scanner read-only không giữ private key; WSS kiểm tra cookie và Origin, chỉ gửi event cho đúng user/vai trò.
+- Chain event có unique (tx_hash, log_index), cursor có block hash và reorg rewind 12 block.
 - Validation độ dài, kiểu, URL HTTPS, kích thước tệp và loại tệp.
 
 ### 2.8.3. Mô hình mối đe dọa
@@ -822,6 +835,8 @@ Các màn hình hiện có được giữ và cập nhật:
 [FIG:analytics-2026-11-23.jpg|Phân tích đào tạo: khóa học, học viên, tỷ lệ đạt]
 
 [FIG:system-health-2026-11-23.jpg|Sức khỏe hệ thống: chain, contract, issuer, worker, queue]
+
+[FIG:14-scanner.jpg|Card scanner backup: block đã quét, event on-chain, heartbeat và feed event]
 
 [FIG:certificates-demo-2026-11-23.jpg|Danh sách chứng chỉ và trạng thái giao dịch]
 

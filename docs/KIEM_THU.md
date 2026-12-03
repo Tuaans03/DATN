@@ -289,6 +289,8 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 | S3 upload/presigned URL qua MinIO | Đạt |
 | PDF chứng chỉ có QR | Đạt |
 | `test:chain-flow` sau nâng cấp | Đạt |
+| WSS notification + replay chain event | Đạt (Node WS + browser) |
+| Chain scanner index + reconcile + heartbeat | Đạt (event thật Sepolia) |
 
 
 ## Giao dịch Sepolia ngày 03/12/2026

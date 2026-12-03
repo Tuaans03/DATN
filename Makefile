@@ -73,6 +73,9 @@ test-contracts:
 test-flow:
 	npm run test:chain-flow
 
+scanner:
+	cd BE && cargo run -- scanner
+
 typecheck:
 	cd FE && npm run typecheck
 

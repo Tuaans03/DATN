@@ -253,6 +253,10 @@
       "text": "2.6.7. Luồng 2FA và email"
     },
     {
+      "level": 3,
+      "text": "2.6.8. WSS realtime và scanner backup"
+    },
+    {
       "level": 2,
       "text": "2.7. Thiết kế giao diện"
     },
@@ -644,22 +648,26 @@
     },
     {
       "number": "3.18",
-      "caption": "Danh sách chứng chỉ và trạng thái giao dịch"
+      "caption": "Card scanner backup: block đã quét, event on-chain, heartbeat và feed event"
     },
     {
       "number": "3.19",
-      "caption": "Xác minh chứng chỉ hợp lệ"
+      "caption": "Danh sách chứng chỉ và trạng thái giao dịch"
     },
     {
       "number": "3.20",
-      "caption": "Xác minh chứng chỉ đã thu hồi"
+      "caption": "Xác minh chứng chỉ hợp lệ"
     },
     {
       "number": "3.21",
-      "caption": "Thanh toán khóa học bằng token EDU"
+      "caption": "Xác minh chứng chỉ đã thu hồi"
     },
     {
       "number": "3.22",
+      "caption": "Thanh toán khóa học bằng token EDU"
+    },
+    {
+      "number": "3.23",
       "caption": "Chứng chỉ NFT và metadata trên Sepolia"
     }
   ],

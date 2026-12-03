@@ -495,3 +495,25 @@ export type Category = {
   position: number;
   course_count: number;
 };
+
+export type ScannerHealth = {
+  status: {
+    last_seen: string | null;
+    last_block: number | null;
+    last_error: string | null;
+    age_seconds: number | null;
+  } | null;
+  cursor: { last_block: number; last_block_hash: string; updated_at: string } | null;
+  events: number;
+};
+export type ChainEvent = {
+  id: number;
+  contract_address: string;
+  event_name: string;
+  block_number: number;
+  block_hash: string;
+  tx_hash: string;
+  log_index: number;
+  payload: Record<string, unknown>;
+  created_at: string;
+};

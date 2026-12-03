@@ -53,6 +53,9 @@ Tất cả endpoint nằm dưới `/api`; xác thực bằng cookie `edu_session
 | GET | `/my/sessions`, `/my/login-history` | Đăng nhập |
 | DELETE | `/my/sessions/{id}` | Đăng nhập |
 | POST | `/uploads`, GET `/files?key=` | Đăng nhập / quyền tệp |
+| GET | `/ws?after=` | WebSocket, cookie |
+| GET | `/chain-events?after&limit` | Giảng viên / admin |
+| GET | `/manage/scanner` | Giảng viên / admin |
 
 ## Thương mại & quản trị
 

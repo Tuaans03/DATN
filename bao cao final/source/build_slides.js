@@ -203,7 +203,7 @@ function imageCard(slide, file, x, y, w, h, caption) {
   box(0.7, 2.0, 2.9, 1.25, 'Trình duyệt', 'Next.js UI\nMetaMask / ví EOA', C.purple);
   box(4.55, 2.0, 3.05, 1.25, 'Next.js server', 'Route Handler /api\nproxy cookie same-origin', C.blue);
   box(8.52, 2.0, 3.9, 1.25, 'Rust Axum API', 'REST · RBAC · transaction\nSQLx · presign S3', C.purple);
-  box(8.52, 3.7, 3.9, 1.1, 'Worker', 'Outbox · ký giao dịch\nEmail worker · retry', C.gold);
+  box(8.52, 3.7, 3.9, 1.1, 'Worker + scanner', 'Outbox ký giao dịch\nScanner backup read-only', C.gold);
   box(4.55, 4.25, 3.05, 1.1, 'PostgreSQL 16', 'nguồn dữ liệu chính\n39 bảng · JSONB · audit', C.green);
   box(0.7, 4.25, 2.9, 1.1, 'S3 / SMTP', 'MinIO · Mailpit\npresigned URL · outbox', C.blue);
   box(8.52, 5.25, 3.9, 1.05, 'Ethereum Sepolia', 'CertificateRegistry · EduToken\nERC-721 · ERC-5192 · ERC-20', C.purple);
@@ -304,7 +304,7 @@ function imageCard(slide, file, x, y, w, h, caption) {
   card(s, 6.95, 1.85, 5.65, 1.35, '2FA TOTP', 'Secret mã hóa AES-256-GCM · 8 recovery codes · challenge 5 phút.', C.purple);
   card(s, 6.95, 3.35, 5.65, 1.35, 'Email SMTP', 'Outbox + worker + retry; verify email, reset password, thông báo.', C.blue);
   card(s, 6.95, 4.85, 5.65, 1.35, 'S3 presigned URL', 'Avatar, bìa, tài nguyên, bài tập; bucket private, URL có hạn.', C.green);
-  s.addText('Argon2id · session hash · Origin check · rate limit · audit', { x: 0.75, y: 6.82, w: 11.8, h: 0.3, fontSize: 10, color: C.muted });
+  s.addText('Argon2id · session hash · Origin check · WSS /ws · scanner backup · audit', { x: 0.75, y: 6.82, w: 11.8, h: 0.3, fontSize: 10, color: C.muted });
   footer(s, 14);
 }
 
@@ -333,6 +333,7 @@ function imageCard(slide, file, x, y, w, h, caption) {
     ['Chain-flow local', 'Đạt'],
     ['Frontend typecheck/build', 'Đạt'],
     ['S3 / SMTP / 2FA / PDF', 'Đạt (live)'],
+    ['WSS + scanner backup', 'Đạt (live)'],
     ['Sepolia mint/revoke/paid', 'Đạt (tx hash)'],
   ];
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? C.white : C.ink, fill: i === 0 ? C.purple : C.white, fontSize: 11 } }))), {

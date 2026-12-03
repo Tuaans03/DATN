@@ -13,8 +13,10 @@ pub mod mail;
 pub mod notes;
 pub mod notifications;
 pub mod portfolio;
+pub mod realtime;
 pub mod resources;
 pub mod reviews;
+pub mod scanner;
 pub mod search;
 pub mod sections;
 pub mod seed;
@@ -190,6 +192,7 @@ pub struct AppState {
     pub storage: Arc<dyn storage::Storage>,
     pub mailer: Arc<dyn mail::Mailer>,
     pub twofa: Arc<twofa::TwoFactor>,
+    pub realtime: tokio::sync::broadcast::Sender<serde_json::Value>,
 }
 impl AppState {
     pub fn new(db: PgPool, config: Config) -> Self {
@@ -208,6 +211,7 @@ impl AppState {
             None => Arc::new(mail::MemoryMailer::default()),
         };
         let twofa = Arc::new(twofa::TwoFactor::new(config.encryption_key));
+        let (realtime, _) = tokio::sync::broadcast::channel(256);
         Self {
             db,
             config: Arc::new(config),
@@ -219,6 +223,7 @@ impl AppState {
             storage,
             mailer,
             twofa,
+            realtime,
         }
     }
 }
@@ -239,6 +244,7 @@ pub fn app(state: AppState) -> Router {
             "/api/health",
             get(|| async { axum::Json(serde_json::json!({"status":"ok","chain_id":11155111})) }),
         )
+        .route("/ws", get(realtime::ws))
         .route("/api/auth/register", post(auth::register))
         .route("/api/auth/login", post(auth::login))
         .route("/api/auth/logout", post(auth::logout))
@@ -417,6 +423,8 @@ pub fn app(state: AppState) -> Router {
         .route("/api/manage/overview", get(courses::overview))
         .route("/api/manage/certificates", get(certificates::manage))
         .route("/api/manage/system", get(system::health))
+        .route("/api/manage/scanner", get(scanner::health))
+        .route("/api/chain-events", get(scanner::events))
         .route("/api/manage/jobs", get(system::jobs))
         .route("/api/manage/analytics", get(system::analytics))
         .route("/api/manage/revenue", get(commerce::revenue))

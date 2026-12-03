@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { useSession } from './session';
 import { Notifications } from './notifications';
+import { Realtime } from './realtime';
 export function Shell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useSession(),
     path = usePathname(),
@@ -79,6 +80,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
   return (
     <div className="app-shell">
+      <Realtime />
       <button
         className="mobile-toggle icon-button"
         onClick={() => setOpen(!open)}

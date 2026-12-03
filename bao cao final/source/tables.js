@@ -252,6 +252,8 @@ module.exports = {
       ['npm run build (Next.js)', 'Đạt'],
       ['npm run test:chain-flow', 'Đạt (EVM cục bộ)'],
       ['Kiểm thử S3/MinIO, SMTP/Mailpit, 2FA, PDF', 'Đạt'],
+      ['WSS notification + replay chain event', 'Đạt (Node WS + browser)'],
+      ['Chain scanner index + reconcile + heartbeat', 'Đạt (event thật Sepolia)'],
       ['Kiểm thử Sepolia mint/revoke/paid course', 'Đạt (bằng chứng trong docs)'],
     ],
   },

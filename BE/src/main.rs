@@ -1,4 +1,4 @@
-use edu_bchain_api::{AppState, Config, app, chain, mail, seed};
+use edu_bchain_api::{AppState, Config, app, chain, mail, realtime, scanner, seed};
 use sqlx::postgres::PgPoolOptions;
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -21,6 +21,10 @@ async fn main() -> anyhow::Result<()> {
         return Ok(());
     }
     let state = AppState::new(db, Config::from_env()?);
+    if std::env::args().nth(1).as_deref() == Some("scanner") {
+        scanner::run(state).await?;
+        return Ok(());
+    }
     let worker_state = state.clone();
     tokio::spawn(async move {
         if let Err(e) = chain::worker(worker_state).await {
@@ -30,6 +34,10 @@ async fn main() -> anyhow::Result<()> {
     let mail_state = state.clone();
     tokio::spawn(async move {
         mail::worker(mail_state.db.clone(), mail_state.mailer.clone()).await;
+    });
+    let realtime_state = state.clone();
+    tokio::spawn(async move {
+        realtime::listener(realtime_state).await;
     });
     let bind = std::env::var("BIND_ADDRESS").unwrap_or("127.0.0.1:8080".into());
     let listener = tokio::net::TcpListener::bind(&bind).await?;
