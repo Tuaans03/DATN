@@ -152,6 +152,13 @@ Sau khi triển khai, tự điền `CONTRACT_ADDRESS`, `SEPOLIA_RPC_URL`, `ISSUE
 
 **Đã nâng cấp lên Soulbound NFT và kiểm thử Sepolia công khai.** Registry hiện tại: [`0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc`](https://sepolia.etherscan.io/address/0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc). `SC/.env` và `BE/.env` đã cập nhật. Test mint NFT → kiểm tra ví sở hữu/metadata/khóa chuyển nhượng → thu hồi đạt. [Bằng chứng NFT](docs/SEPOLIA_NFT_DEPLOYMENT.json). Registry v1 vẫn nằm trong danh sách tin cậy để xác minh chứng chỉ cũ; chứng chỉ cũ không tự chuyển thành NFT.
 
+**Bằng chứng mới ngày 03/12/2026**
+
+- Chứng chỉ kiểm thử Sepolia: `cd049d04-9c77-4f7e-9078-d3422f7cfc0c`.
+- Mint: [`0xf4bae64e…b519a9e`](https://sepolia.etherscan.io/tx/0xf4bae64eedab07c2335ac9d8ac6106cb0f9a1e115de4cb89c993e9a91b519a9e).
+- Revoke: [`0x15bfecc4…a7fb3ad`](https://sepolia.etherscan.io/tx/0x15bfecc4dbcd399c1693fc47e0fc23c9233c91c59168e8769ff0ce373a7fb3ad).
+- Luồng đầy đủ: học → chấm điểm → yêu cầu → mint → xác minh → phát hiện sửa dữ liệu → restart → thu hồi.
+
 **Bằng chứng mới ngày 23/11/2026**
 
 - Chứng chỉ **valid** trong DB demo: `4ca9aace-7f1b-459e-948d-f5e200cadbd4`.

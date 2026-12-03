@@ -289,3 +289,12 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 | S3 upload/presigned URL qua MinIO | Đạt |
 | PDF chứng chỉ có QR | Đạt |
 | `test:chain-flow` sau nâng cấp | Đạt |
+
+
+## Giao dịch Sepolia ngày 03/12/2026
+
+- Chứng chỉ: `cd049d04-9c77-4f7e-9078-d3422f7cfc0c`.
+- Mint: `0xf4bae64eedab07c2335ac9d8ac6106cb0f9a1e115de4cb89c993e9a91b519a9e` (block 12262250, 2 xác nhận).
+- Revoke: `0x15bfecc4dbcd399c1693fc47e0fc23c9233c91c59168e8769ff0ce373a7fb3ad`.
+- Luồng: học → chấm điểm → yêu cầu → mint → xác minh → phát hiện sửa dữ liệu → restart → thu hồi.
+- Báo cáo JSON: [SEPOLIA_TEST_2026-12-03.json](SEPOLIA_TEST_2026-12-03.json).

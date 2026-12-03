@@ -176,8 +176,8 @@ module.exports = {
       ['Revoke E2E', '0x02554ed0857b21d90f227eb2bf25bfe4be09e4f2baf5e3bb5b081d53b62c0e53', 'Thành công'],
       ['Thanh toán EDU', '0xce059958b38d3aecd648d1d14fe0cd45530bf16b57470cf62ce75205ebe21933', 'Thành công'],
       ['Mint khóa trả phí', '0x44e67bb414d5717544917810f3978d5197946556fe62336c0174caf9fc162a76', 'Thành công'],
-      ['Mint smoke test', '0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2', 'Thành công'],
-      ['Revoke smoke test', '0x0f37007ddc760c6b05374f816e727747a5d8d7b716b91f24559ca584913e1d94', 'Thành công'],
+      ['Mint thật 03/12/2026', '0xf4bae64eedab07c2335ac9d8ac6106cb0f9a1e115de4cb89c993e9a91b519a9e', 'Thành công, 2 xác nhận'],
+      ['Revoke thật 03/12/2026', '0x15bfecc4dbcd399c1693fc47e0fc23c9233c91c59168e8769ff0ce373a7fb3ad', 'Thành công, 2 xác nhận'],
     ],
   },
   comparison: {
