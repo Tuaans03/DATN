@@ -1,0 +1,82 @@
+name: edubchain
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: edubchain
+      POSTGRES_USER: edubchain
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_SHARED_BUFFERS: 128MB
+      POSTGRES_MAX_CONNECTIONS: 50
+    volumes:
+      - edu_pg:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edubchain -d edubchain"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 384m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  be:
+    image: edubchain-be:latest
+    env_file: ./be.env
+    environment:
+      DATABASE_URL: postgres://edubchain:${POSTGRES_PASSWORD}@db:5432/edubchain
+      BIND_ADDRESS: 0.0.0.0:8080
+      FRONTEND_ORIGIN: https://163-223-211-178.sslip.io
+      APP_BASE_URL: https://163-223-211-178.sslip.io
+      COOKIE_SECURE: "true"
+      APP_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+    mem_limit: 320m
+    logging: *logging
+
+  scanner:
+    image: edubchain-be:latest
+    command: ["edu-bchain-api", "scanner"]
+    env_file: ./be.env
+    environment:
+      DATABASE_URL: postgres://edubchain:${POSTGRES_PASSWORD}@db:5432/edubchain
+      BIND_ADDRESS: 0.0.0.0:8080
+      FRONTEND_ORIGIN: https://163-223-211-178.sslip.io
+      APP_BASE_URL: https://163-223-211-178.sslip.io
+      COOKIE_SECURE: "true"
+      APP_ENV: production
+      SCANNER_BACKFILL_BLOCKS: "2000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 192m
+    logging: *logging
+
+  fe:
+    image: edubchain-fe:latest
+    environment:
+      API_URL: http://be:8080
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=384
+    depends_on:
+      - be
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+    mem_limit: 448m
+    logging: *logging
+
+volumes:
+  edu_pg:

@@ -26,11 +26,12 @@ Không build khi ứng dụng cũ đang dùng gần hết RAM; build Rust/Next c
 
 ```sh
 mkdir -p /opt/edubchain && cd /opt/edubchain
-# copy source (BE, FE, compose.yaml, deploy/) vào đây
-cp BE/.env.example BE/.env
+# copy deploy/compose.prod.yaml -> compose.yaml, deploy/be.env.example -> be.env
+cp deploy/be.env.example be.env
+chmod 600 be.env
 ```
 
-Sửa `BE/.env` tối thiểu:
+Sửa `be.env` tối thiểu:
 
 ```env
 DATABASE_URL=postgres://edubchain:CHANGE_ME@db:5432/edubchain
@@ -68,7 +69,8 @@ APP_ENV=production
 
 ```sh
 cd /opt/edubchain
-docker compose build be fe
+# Images đã được build sẵn ở máy khác và load vào server:
+# docker load < edubchain-be.tar; docker load < edubchain-fe.tar
 docker compose up -d db
 docker compose run --rm be edu-bchain-api seed
 docker compose up -d be scanner fe
