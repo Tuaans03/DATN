@@ -40,15 +40,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
     [open, setOpen] = useState(false),
     [error, setError] = useState('');
   const manage = user?.role === 'admin' || user?.role === 'instructor';
+  const student = user?.role === 'student';
+  // Only render destinations the current role can actually open. Guests see
+  // the public catalogue/verification pages, learners see their workspace, and
+  // instructors/admins get the management group without learner-only screens.
   const links = [
     { href: '/', label: 'Tổng quan', icon: LayoutDashboard },
     { href: '/courses', label: 'Khám phá khóa học', icon: BookOpen },
-    { href: '/learning', label: 'Khóa học của tôi', icon: GraduationCap },
-    { href: '/wishlist', label: 'Khóa học đã lưu', icon: Heart },
-    { href: '/certificates', label: 'Chứng chỉ của tôi', icon: Award },
+    ...(student
+      ? [
+          { href: '/learning', label: 'Khóa học của tôi', icon: GraduationCap },
+          { href: '/wishlist', label: 'Khóa học đã lưu', icon: Heart },
+          { href: '/certificates', label: 'Chứng chỉ của tôi', icon: Award },
+        ]
+      : []),
     { href: '/verify', label: 'Xác minh chứng chỉ', icon: ShieldCheck },
-    { href: '/notes', label: 'Ghi chú & đã lưu', icon: StickyNote },
-    { href: '/transcript', label: 'Sổ điểm & thành tích', icon: ClipboardList },
+    ...(student
+      ? [
+          { href: '/notes', label: 'Ghi chú & đã lưu', icon: StickyNote },
+          { href: '/transcript', label: 'Sổ điểm & thành tích', icon: ClipboardList },
+        ]
+      : []),
     { href: '/search', label: 'Tìm kiếm', icon: Search },
   ];
   const titles: Record<string, string> = {
