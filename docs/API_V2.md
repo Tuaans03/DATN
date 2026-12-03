@@ -7,6 +7,7 @@ Tất cả endpoint nằm dưới `/api`; xác thực bằng cookie `edu_session
 | Method | Path | Quyền |
 | --- | --- | --- |
 | GET/POST | `/courses/{id}/sections` | Công khai / chủ quản |
+| PUT | `/courses/{id}/cover` | Chủ quản |
 | PUT | `/courses/{id}/sections/reorder` | Chủ quản |
 | PUT/DELETE | `/sections/{id}` | Chủ quản |
 | POST | `/lessons/{id}/section` | Chủ quản |

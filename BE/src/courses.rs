@@ -660,3 +660,42 @@ pub async fn assign_section(
     tx.commit().await?;
     Ok(Json(json!({"ok":true})))
 }
+
+#[derive(Deserialize)]
+pub struct CoverInput {
+    pub cover_key: Option<String>,
+}
+
+pub async fn set_cover(
+    State(s): State<AppState>,
+    u: User,
+    Path(id): Path<Uuid>,
+    Json(r): Json<CoverInput>,
+) -> Result<Json<Value>> {
+    owns(&s, &u, id).await?;
+    let key = r
+        .cover_key
+        .as_deref()
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(|v| {
+            if !v.starts_with("cover/") || v.len() > 400 {
+                return Err(ApiError::bad("Ảnh bìa không hợp lệ."));
+            }
+            Ok(v.to_owned())
+        })
+        .transpose()?;
+    sqlx::query("UPDATE courses SET cover_key=$2 WHERE id=$1")
+        .bind(id)
+        .bind(key)
+        .execute(&s.db)
+        .await?;
+    sqlx::query(
+        "INSERT INTO audit_logs(actor_id,action,entity_id) VALUES($1,'course.cover_updated',$2)",
+    )
+    .bind(u.id)
+    .bind(id)
+    .execute(&s.db)
+    .await?;
+    Ok(Json(json!({"ok":true})))
+}

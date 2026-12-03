@@ -288,6 +288,7 @@ pub fn app(state: AppState) -> Router {
         )
         .route("/api/courses/{id}/publish", post(courses::publish))
         .route("/api/courses/{id}/price", put(courses::update_price))
+        .route("/api/courses/{id}/cover", put(courses::set_cover))
         .route(
             "/api/courses/{id}/sections",
             get(sections::list).post(sections::create),

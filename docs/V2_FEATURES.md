@@ -26,7 +26,7 @@ Phiên bản v2 bổ sung các chức năng học tập, kiểm tra, quản tr�
 - Hồ sơ giảng viên công khai (`bio`, `headline`, `avatar_key`, slug).
 - Doanh thu EDU theo khóa/tháng, xuất CSV.
 - Quy trình duyệt khóa học `draft → pending → approved/rejected`.
-- Quản lý danh mục (`categories`), bulk publish/unpublish/delete.
+- Quản lý danh mục (`categories`), publish/unpublish từng khóa.
 - Mã giảm giá (`coupons`, `coupon_redemptions`) theo khóa/toàn hệ thống.
 - Thông báo hệ thống (`system_announcements`).
 - Đề nghị thu hồi chứng chỉ (`certificate_revocation_requests`) và duyệt.

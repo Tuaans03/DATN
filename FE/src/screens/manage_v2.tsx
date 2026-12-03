@@ -831,6 +831,25 @@ function CourseAdvancedContent({ id }: { id: string }) {
       {tab === 'settings' && (
         <section className="panel stack-form">
           <h2>Cài đặt bài kiểm tra</h2>
+          <label>
+            Ảnh bìa khóa học (S3)
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                try {
+                  const result = await upload(file, 'cover');
+                  await put('/courses/' + id + '/cover', { cover_key: result.key });
+                  detail.reload();
+                  toast('Đã cập nhật ảnh bìa.');
+                } catch (error) {
+                  toast(error instanceof Error ? error.message : 'Không thể tải ảnh bìa.');
+                }
+              }}
+            />
+          </label>
           <div className="form-row">
             <label>
               Số câu mỗi lượt (0 = tất cả)
