@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Dev["Môi trường phát triển"]
+    FE["Next.js :3000"]
+    BE["Rust API :8080"]
+    PG[("PostgreSQL :5432")]
+    S3[("MinIO :9000")]
+    MP["Mailpit :1025/8025"]
+  end
+  subgraph Public["Mạng công khai"]
+    SEP["Sepolia RPC"]
+    REG["CertificateRegistry"]
+    TOK["EduToken"]
+  end
+  FE --> BE
+  BE --> PG
+  BE --> S3
+  BE --> MP
+  BE --> SEP
+  SEP --> REG
+  SEP --> TOK

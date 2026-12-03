@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant L as Người học
+  participant A as Rust API
+  participant D as PostgreSQL
+  participant W as Worker
+  participant E as Sepolia
+  participant C as CertificateRegistry
+  L->>A: Yêu cầu cấp chứng chỉ
+  A->>D: Khóa enrollment, kiểm tra bài + quiz + bài tập
+  A->>D: Ghi certificate + blockchain_job (cùng transaction)
+  A-->>L: 202 queued + notification
+  W->>D: Lấy job đầu tiên, advisory lock
+  W->>E: Kiểm tra chain, bytecode, nonce, gas
+  W->>W: Ký raw transaction
+  W->>D: Lưu raw_tx + tx_hash
+  W->>E: Broadcast / tra receipt
+  E->>C: issue(id, digest, recipient)
+  C-->>E: Transfer + Locked + CertificateIssued
+  W->>D: confirmed + audit
+  W-->>L: Notification khi đủ xác nhận

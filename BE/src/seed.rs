@@ -34,8 +34,11 @@ pub async fn run(db: &PgPool) -> anyhow::Result<()> {
             "student",
         ),
     ] {
-        sqlx::query("INSERT INTO users(id,email,name,role,password_hash) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING").bind(id).bind(email).bind(name).bind(role).bind(&hash).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO users(id,email,name,role,password_hash,email_verified) VALUES($1,$2,$3,$4,$5,true) ON CONFLICT DO NOTHING").bind(id).bind(email).bind(name).bind(role).bind(&hash).execute(&mut *tx).await?;
     }
+    sqlx::query("INSERT INTO categories(name) VALUES('Blockchain'),('Lập trình'),('Web3') ON CONFLICT DO NOTHING")
+        .execute(&mut *tx)
+        .await?;
     let titles = [
         (
             "Nhập môn Blockchain",
@@ -62,6 +65,11 @@ pub async fn run(db: &PgPool) -> anyhow::Result<()> {
         if !created {
             continue;
         }
+        sqlx::query("INSERT INTO course_sections(id,course_id,title,position) VALUES($1,$2,'Nội dung khóa học',1) ON CONFLICT DO NOTHING")
+            .bind(Uuid::from_u128(200 + i as u128))
+            .bind(cid)
+            .execute(&mut *tx)
+            .await?;
         let lessons: Vec<(&str, &str)> = match i {
             0 => vec![
                 (
@@ -108,10 +116,11 @@ pub async fn run(db: &PgPool) -> anyhow::Result<()> {
         };
         for (position, (title, content)) in lessons.iter().enumerate() {
             sqlx::query(
-                "INSERT INTO lessons(id,course_id,title,content,position) VALUES($1,$2,$3,$4,$5)",
+                "INSERT INTO lessons(id,course_id,section_id,title,content,position) VALUES($1,$2,$3,$4,$5,$6)",
             )
             .bind(Uuid::new_v4())
             .bind(cid)
+            .bind(Uuid::from_u128(200 + i as u128))
             .bind(title)
             .bind(content)
             .bind((position + 1) as i32)
@@ -206,9 +215,9 @@ pub async fn run(db: &PgPool) -> anyhow::Result<()> {
             ],
         };
         for (prompt, options, correct) in qs {
-            sqlx::query("INSERT INTO questions(id,course_id,prompt,options,correct_index) VALUES($1,$2,$3,$4,$5)").bind(Uuid::new_v4()).bind(cid).bind(prompt).bind(json!(options)).bind(correct).execute(&mut *tx).await?;
+            sqlx::query("INSERT INTO questions(id,course_id,prompt,options,correct_index,correct_indices,type) VALUES($1,$2,$3,$4,$5,$6,'single')").bind(Uuid::new_v4()).bind(cid).bind(prompt).bind(json!(options)).bind(correct).bind(json!([correct])).execute(&mut *tx).await?;
         }
-        sqlx::query("UPDATE courses SET published=true WHERE id=$1")
+        sqlx::query("UPDATE courses SET published=true,approval_status='approved' WHERE id=$1")
             .bind(cid)
             .execute(&mut *tx)
             .await?;

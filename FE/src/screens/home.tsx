@@ -12,6 +12,7 @@ import {
   Check,
   LockKeyhole,
   Users,
+  Megaphone,
 } from 'lucide-react';
 import { useSession } from '@/components/session';
 import { useLoad } from '@/lib/api';
@@ -22,7 +23,11 @@ export default function Home() {
     courses = useLoad<Course[]>('/courses'),
     publicStats = useLoad<PublicStats>('/public/stats'),
     learning = useLoad<LearningCourse[]>(user ? '/my/learning' : null),
-    certs = useLoad<Certificate[]>(user ? '/my/certificates' : null);
+    certs = useLoad<Certificate[]>(user ? '/my/certificates' : null),
+    recommended = useLoad<Course[]>(user ? '/courses/recommended' : null),
+    announcements = useLoad<{ id: string; title: string; body: string }[]>(
+      user ? '/my/system-announcements' : null,
+    );
   const learned = learning.data || [],
     certificates = certs.data || [];
   const completed = learned.filter(
@@ -230,6 +235,34 @@ export default function Home() {
           <div className="panel muted">Chưa có khóa học được xuất bản.</div>
         )}
       </section>
+      {announcements.data?.[0] && (
+        <section className="announcement-banner">
+          <Megaphone size={20} />
+          <div>
+            <strong>{announcements.data[0].title}</strong>
+            <p>{announcements.data[0].body}</p>
+          </div>
+        </section>
+      )}
+      {user && recommended.data?.length ? (
+        <section>
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">GỢI Ý DÀNH RIÊNG CHO BẠN</div>
+              <h2>Tiếp theo nên học gì?</h2>
+              <p>Dựa trên khóa học và danh sách yêu thích của bạn.</p>
+            </div>
+            <Link href="/courses" className="text-link">
+              Khám phá thêm <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="course-grid">
+            {recommended.data.slice(0, 3).map((course, index) => (
+              <CourseCard course={course} index={index} key={course.id} />
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section className="verify-banner">
         <span className="verify-banner-icon">
           <ShieldCheck size={28} />

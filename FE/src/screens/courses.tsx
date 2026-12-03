@@ -15,13 +15,30 @@ import {
   ArrowLeft,
   Heart,
   Star,
+  MessageCircle,
+  Megaphone,
+  FileText,
+  ClipboardList,
+  Send,
+  Tag,
+  Paperclip,
 } from 'lucide-react';
 import { BrowserProvider, Contract, parseUnits } from 'ethers';
 import { useSession } from '@/components/session';
 import { useToast } from '@/components/toast';
 import { CourseCard, PageTitle, Loading, Notice, Empty, Status, Require } from '@/components/ui';
-import { useLoad, useAction, post, date, api, short } from '@/lib/api';
-import type { Course, Detail, LearningCourse, ReviewPage, TokenInfo } from '@/lib/types';
+import { useLoad, useAction, post, date, api, short, del } from '@/lib/api';
+import type {
+  Announcement,
+  Assignment,
+  Course,
+  Detail,
+  Discussion,
+  DiscussionDetail,
+  LearningCourse,
+  ReviewPage,
+  TokenInfo,
+} from '@/lib/types';
 export function Catalog() {
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('Tất cả'),
@@ -133,9 +150,37 @@ export function CourseDetail({ id }: { id: string }) {
   const token = useLoad<TokenInfo>('/token/info');
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
+  const [coupon, setCoupon] = useState('');
+  const [quote, setQuote] = useState<{
+    code: string;
+    original_price: number;
+    discount: number;
+    final_price: number;
+  } | null>(null);
+  const [questionTitle, setQuestionTitle] = useState('');
+  const [questionBody, setQuestionBody] = useState('');
+  const [answerFor, setAnswerFor] = useState('');
+  const [answerBody, setAnswerBody] = useState('');
+  const [announcementTitle, setAnnouncementTitle] = useState('');
+  const [announcementBody, setAnnouncementBody] = useState('');
+  const discussions = useLoad<Discussion[]>(
+    r.data?.enrolled || r.data?.can_manage ? '/courses/' + id + '/discussions' : null,
+  );
+  const announcements = useLoad<Announcement[]>('/courses/' + id + '/announcements');
+  const assignments = useLoad<Assignment[]>(
+    r.data?.enrolled || r.data?.can_manage ? '/courses/' + id + '/assignments' : null,
+  );
   if (r.loading || session.loading) return <Loading />;
   if (!r.data) return <Notice message={r.error} />;
-  const { course: c, lessons, enrolled, can_manage, wishlisted, attempts, certificate } = r.data;
+  const { course: c, lessons, sections, enrolled, can_manage, wishlisted, attempts, certificate } = r.data;
+  const lessonNumber = (lesson: { id: string }) => lessons.findIndex((item) => item.id === lesson.id) + 1;
+  const grouped = sections.map((section) => ({
+    ...section,
+    lessons: lessons.filter((lesson) => lesson.section_id === section.id),
+  }));
+  const ungrouped = lessons.filter(
+    (lesson) => !sections.some((section) => section.id === lesson.section_id),
+  );
   const hasWallet = Boolean(wallet.data?.wallet);
   function submitReview(e: FormEvent) {
     e.preventDefault();
@@ -155,8 +200,22 @@ export function CourseDetail({ id }: { id: string }) {
       r.reload();
     });
   }
+  function applyCoupon() {
+    if (!coupon.trim()) return;
+    void a.run(async () => {
+      setQuote(await post('/courses/' + id + '/coupon', { code: coupon }));
+      toast('Đã áp dụng mã giảm giá.');
+    });
+  }
   function buyCourse() {
     void a.run(async () => {
+      const payable = quote?.final_price ?? c.price_tokens;
+      if (payable === 0) {
+        await post('/courses/' + id + '/enroll', { coupon_code: coupon.trim() || undefined });
+        toast('Đã ghi danh bằng mã giảm giá.');
+        r.reload();
+        return;
+      }
       if (!token.data?.configured || !token.data.token_address || !token.data.treasury) {
         throw new Error('Hệ thống chưa cấu hình token thanh toán EDU.');
       }
@@ -194,18 +253,21 @@ export function CourseDetail({ id }: { id: string }) {
         signer,
       );
       const decimals = Number(token.data.decimals ?? 18);
-      const amount = parseUnits(String(c.price_tokens), decimals);
+      const amount = parseUnits(String(payable), decimals);
       const balance: bigint = await erc20.balanceOf(address);
       if (balance < amount) {
         throw new Error(
-          `Ví chưa có đủ ${c.price_tokens} ${token.data.symbol || 'EDU'} để mua khóa học.`,
+          `Ví chưa có đủ ${payable} ${token.data.symbol || 'EDU'} để mua khóa học.`,
         );
       }
       const transaction = await erc20.transfer(token.data.treasury, amount);
       toast('Đã gửi giao dịch thanh toán. Đang chờ 2 xác nhận…');
       const receipt = await transaction.wait(2);
       if (!receipt?.hash) throw new Error('Giao dịch thanh toán chưa có receipt.');
-      await post('/courses/' + id + '/enroll', { payment_tx_hash: receipt.hash });
+      await post('/courses/' + id + '/enroll', {
+        payment_tx_hash: receipt.hash,
+        coupon_code: coupon.trim() || undefined,
+      });
       toast('Thanh toán EDU thành công. Bạn đã được ghi danh.');
       r.reload();
     });
@@ -227,10 +289,10 @@ export function CourseDetail({ id }: { id: string }) {
           <h1>{c.title}</h1>
           <p>{c.description}</p>
           <div className="detail-meta">
-            <span>
+            <Link className="detail-instructor" href={'/instructors/' + c.instructor_id}>
               <span className="avatar small">{c.instructor_name?.split(' ').at(-1)?.[0]}</span>
               {c.instructor_name}
-            </span>
+            </Link>
             <span>
               <BookOpen size={16} />
               {lessons.length} bài học
@@ -248,7 +310,11 @@ export function CourseDetail({ id }: { id: string }) {
           </div>
         </div>
         <div className="detail-emblem">
-          <GraduationSymbol />
+          {c.cover_url ? (
+            <img src={c.cover_url} alt="" className="course-cover" />
+          ) : (
+            <GraduationSymbol />
+          )}
         </div>
       </div>
       <div className="detail-columns">
@@ -257,28 +323,45 @@ export function CourseDetail({ id }: { id: string }) {
             <h2>Nội dung khóa học</h2>
             <p className="muted">Đi từ kiến thức nền tảng đến ứng dụng thực tế.</p>
             <div className="lesson-list">
-              {lessons.map((l, i) => (
-                <div key={l.id} className="lesson-row">
-                  <span className={'lesson-number ' + (l.completed ? 'done' : '')}>
-                    {l.completed ? <CheckCircle2 size={18} /> : String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <strong>{l.title}</strong>
-                    <small>{l.completed ? 'Đã hoàn thành' : 'Bài học'}</small>
+              {[...grouped.filter((group) => group.lessons.length > 0).map((group) => ({
+                title: group.title,
+                lessons: group.lessons,
+              })), ...(ungrouped.length ? [{ title: sections.length ? 'Bài học khác' : '', lessons: ungrouped }] : [])].map(
+                (group, groupIndex) => (
+                  <div className="lesson-group" key={group.title + groupIndex}>
+                    {group.title && <h3 className="lesson-group-title">{group.title}</h3>}
+                    {group.lessons.map((l) => {
+                      const i = lessonNumber(l);
+                      return (
+                        <div key={l.id} className="lesson-row">
+                          <span className={'lesson-number ' + (l.completed ? 'done' : '')}>
+                            {l.completed ? (
+                              <CheckCircle2 size={18} />
+                            ) : (
+                              String(i).padStart(2, '0')
+                            )}
+                          </span>
+                          <div>
+                            <strong>{l.title}</strong>
+                            <small>{l.completed ? 'Đã hoàn thành' : 'Bài học'}</small>
+                          </div>
+                          {enrolled || can_manage ? (
+                            <Link
+                              href={'/learn/' + l.id}
+                              aria-label={'Mở bài ' + l.title}
+                              className="icon-button"
+                            >
+                              <ArrowRight size={18} />
+                            </Link>
+                          ) : (
+                            <ChevronDown size={16} />
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                  {enrolled || can_manage ? (
-                    <Link
-                      href={'/learn/' + l.id}
-                      aria-label={'Mở bài ' + l.title}
-                      className="icon-button"
-                    >
-                      <ArrowRight size={18} />
-                    </Link>
-                  ) : (
-                    <ChevronDown size={16} />
-                  )}
-                </div>
-              ))}
+                ),
+              )}
             </div>
           </div>
           <div className="panel">
@@ -311,6 +394,105 @@ export function CourseDetail({ id }: { id: string }) {
               </div>
             )}
           </div>
+          <div className="panel">
+            <h2>
+              <ClipboardList size={20} /> Bài tập
+            </h2>
+            {assignments.loading ? (
+              <Loading />
+            ) : assignments.data?.length ? (
+              <div className="assignment-list">
+                {assignments.data.map((assignment) => (
+                  <div className="assignment-row" key={assignment.id}>
+                    <div>
+                      <strong>{assignment.title}</strong>
+                      <small>
+                        {assignment.due_at
+                          ? `Hạn nộp ${date(assignment.due_at)}`
+                          : 'Không giới hạn thời gian'}{' '}
+                        · Tối đa {assignment.max_score} điểm
+                      </small>
+                    </div>
+                    {assignment.status === 'graded' ? (
+                      <span className="badge green">
+                        {assignment.score}/{assignment.max_score}
+                      </span>
+                    ) : assignment.submission_id ? (
+                      <span className="badge">Đã nộp</span>
+                    ) : null}
+                    <Link className="button small-button" href={'/assignments/' + assignment.id}>
+                      {enrolled ? 'Mở bài tập' : 'Xem'} <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">Khóa học chưa có bài tập.</p>
+            )}
+          </div>
+          <div className="panel">
+            <h2>
+              <Megaphone size={20} /> Thông báo khóa học
+            </h2>
+            {can_manage && (
+              <form
+                className="stack-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void a.run(async () => {
+                    await post('/courses/' + id + '/announcements', {
+                      title: announcementTitle,
+                      body: announcementBody,
+                    });
+                    setAnnouncementTitle('');
+                    setAnnouncementBody('');
+                    toast('Đã gửi thông báo tới học viên.');
+                    announcements.reload();
+                  });
+                }}
+              >
+                <input
+                  value={announcementTitle}
+                  onChange={(event) => setAnnouncementTitle(event.target.value)}
+                  placeholder="Tiêu đề thông báo"
+                  minLength={4}
+                  required
+                />
+                <textarea
+                  value={announcementBody}
+                  onChange={(event) => setAnnouncementBody(event.target.value)}
+                  placeholder="Nội dung thông báo…"
+                  minLength={10}
+                  required
+                />
+                <button className="button" disabled={a.busy}>
+                  <Send size={15} /> Gửi thông báo
+                </button>
+              </form>
+            )}
+            {announcements.loading ? (
+              <Loading />
+            ) : announcements.data?.length ? (
+              <div className="announcement-list">
+                {announcements.data.map((item) => (
+                  <article key={item.id} className="announcement-item">
+                    <div>
+                      <strong>{item.title}</strong>
+                      <small>
+                        {item.author_name} · {date(item.created_at)}
+                      </small>
+                    </div>
+                    <p>{item.body}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">Chưa có thông báo nào.</p>
+            )}
+          </div>
+          {(enrolled || can_manage) && (
+            <DiscussionPanel courseId={id} canManage={can_manage} />
+          )}
         </section>
         <aside>
           {(enrolled || (session.user?.role === 'student' && c.price_tokens > 0)) && (
@@ -325,6 +507,32 @@ export function CourseDetail({ id }: { id: string }) {
                   : 'HỌC THEO NHỊP CỦA BẠN'}
               </span>
             </div>
+            {c.price_tokens > 0 && session.user?.role === 'student' && (
+              <div className="coupon-box">
+                <label>
+                  Mã giảm giá
+                  <div className="inline-field">
+                    <Tag size={15} />
+                    <input
+                      value={coupon}
+                      onChange={(event) => {
+                        setCoupon(event.target.value.toUpperCase());
+                        setQuote(null);
+                      }}
+                      placeholder="VD: WEB3-20"
+                    />
+                    <button type="button" className="button small-button" onClick={applyCoupon}>
+                      Áp dụng
+                    </button>
+                  </div>
+                </label>
+                {quote && (
+                  <small className="coupon-note">
+                    Giảm {quote.discount} EDU · Còn {quote.final_price} EDU
+                  </small>
+                )}
+              </div>
+            )}
             {c.price_tokens > 0 && token.data?.configured && (
               <p className="form-note token-note">
                 Thanh toán bằng {token.data.symbol || 'EDU'} · Token{' '}
@@ -355,7 +563,11 @@ export function CourseDetail({ id }: { id: string }) {
               </Link>
             ) : !enrolled ? (
               c.price_tokens > 0 ? (
-                !wallet.data?.wallet ? (
+                (quote?.final_price ?? c.price_tokens) === 0 ? (
+                  <button className="button primary full" onClick={buyCourse} disabled={a.busy}>
+                    Nhận khóa học bằng mã giảm giá <ArrowRight size={16} />
+                  </button>
+                ) : !wallet.data?.wallet ? (
                   <p className="form-note">
                     Liên kết và ký xác nhận ví ở khung phía trên để thanh toán bằng EDU.
                   </p>
@@ -365,7 +577,8 @@ export function CourseDetail({ id }: { id: string }) {
                     disabled={a.busy || !token.data?.configured}
                     onClick={buyCourse}
                   >
-                    Mua khóa học · {c.price_tokens} EDU <ArrowRight size={16} />
+                    Mua khóa học · {quote?.final_price ?? c.price_tokens} EDU{' '}
+                    <ArrowRight size={16} />
                   </button>
                 )
               ) : (
@@ -650,5 +863,144 @@ function MyLearningContent() {
         </div>
       )}
     </>
+  );
+}
+
+function DiscussionPanel({ courseId, canManage }: { courseId: string; canManage: boolean }) {
+  const list = useLoad<Discussion[]>('/courses/' + courseId + '/discussions');
+  const [open, setOpen] = useState('');
+  const detail = useLoad<DiscussionDetail>(open ? '/discussions/' + open : null);
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [answer, setAnswer] = useState('');
+  const a = useAction();
+  const toast = useToast();
+  function create(e: FormEvent) {
+    e.preventDefault();
+    void a.run(async () => {
+      await post('/courses/' + courseId + '/discussions', { title, body });
+      setTitle('');
+      setBody('');
+      toast('Đã đăng câu hỏi.');
+      list.reload();
+    });
+  }
+  function reply(e: FormEvent) {
+    e.preventDefault();
+    if (!open) return;
+    void a.run(async () => {
+      await post('/discussions/' + open + '/answers', { body: answer });
+      setAnswer('');
+      detail.reload();
+      list.reload();
+    });
+  }
+  return (
+    <div className="panel">
+      <h2>
+        <MessageCircle size={20} /> Hỏi đáp khóa học
+      </h2>
+      <form className="stack-form" onSubmit={create}>
+        <input
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          placeholder="Tiêu đề câu hỏi"
+          minLength={4}
+          required
+        />
+        <textarea
+          value={body}
+          onChange={(event) => setBody(event.target.value)}
+          placeholder="Bạn cần hỗ trợ điều gì?"
+          minLength={10}
+          required
+        />
+        <button className="button" disabled={a.busy}>
+          <Send size={15} /> Gửi câu hỏi
+        </button>
+      </form>
+      <Notice message={a.error || list.error} />
+      {list.loading ? (
+        <Loading />
+      ) : list.data?.length ? (
+        <div className="discussion-list">
+          {list.data.map((item) => (
+            <article className="discussion-item" key={item.id}>
+              <div className="discussion-head">
+                <div>
+                  <strong>{item.title}</strong>
+                  <small>
+                    {item.author_name} · {date(item.created_at)} · {item.answer_count} trả lời
+                  </small>
+                </div>
+                {item.resolved && <span className="badge green">Đã giải quyết</span>}
+                <button
+                  type="button"
+                  className="button small-button"
+                  onClick={() => setOpen(open === item.id ? '' : item.id)}
+                >
+                  {open === item.id ? 'Đóng' : 'Xem / trả lời'}
+                </button>
+              </div>
+              <p>{item.body}</p>
+              {open === item.id && (
+                <div className="discussion-thread">
+                  {detail.loading ? (
+                    <Loading />
+                  ) : (
+                    detail.data?.answers.map((answerItem) => (
+                      <div
+                        className={
+                          'discussion-answer' + (answerItem.is_instructor ? ' instructor' : '')
+                        }
+                        key={answerItem.id}
+                      >
+                        <div>
+                          <strong>{answerItem.author_name}</strong>
+                          {answerItem.is_instructor && (
+                            <span className="badge">Giảng viên</span>
+                          )}
+                          <small>{date(answerItem.created_at)}</small>
+                        </div>
+                        <p>{answerItem.body}</p>
+                      </div>
+                    ))
+                  )}
+                  <form className="answer-form" onSubmit={reply}>
+                    <input
+                      value={answer}
+                      onChange={(event) => setAnswer(event.target.value)}
+                      placeholder="Viết câu trả lời…"
+                      minLength={2}
+                      required
+                    />
+                    <button className="button" disabled={a.busy}>
+                      <Send size={15} /> Gửi
+                    </button>
+                  </form>
+                  {canManage && (
+                    <button
+                      type="button"
+                      className="text-link"
+                      onClick={() =>
+                        void a.run(async () => {
+                          await post('/discussions/' + item.id + '/resolve');
+                          list.reload();
+                          detail.reload();
+                        })
+                      }
+                    >
+                      Đánh dấu đã giải quyết
+                    </button>
+                  )}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="muted">Chưa có câu hỏi nào. Hãy là người đầu tiên đặt câu hỏi.</p>
+      )}
+    </div>
   );
 }

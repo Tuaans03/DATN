@@ -26,7 +26,7 @@ pub async fn list(
     let (page, limit, offset) = q.bounds();
     let rows: Vec<Value> = sqlx::query_scalar(
         "SELECT row_to_json(t) FROM (
-            SELECT r.id,r.rating,r.comment,r.created_at,r.updated_at,u.name AS reviewer_name
+            SELECT r.id,r.rating,r.comment,r.instructor_reply,r.replied_at,r.created_at,r.updated_at,u.name AS reviewer_name
             FROM course_reviews r JOIN users u ON u.id=r.user_id
             WHERE r.course_id=$1
             ORDER BY r.created_at DESC LIMIT $2 OFFSET $3
@@ -71,6 +71,7 @@ pub async fn upsert(
     Json(r): Json<ReviewInput>,
 ) -> Result<Json<Value>> {
     auth::student(&u)?;
+    auth::require_verified(&u)?;
     learning::is_enrolled(&s, u.id, id).await?;
     if !(1..=5).contains(&r.rating) {
         return Err(ApiError::bad("Điểm đánh giá phải từ 1 đến 5."));
@@ -90,6 +91,7 @@ pub async fn upsert(
     .bind(&comment)
     .fetch_one(&s.db)
     .await?;
+    crate::badges::evaluate(&s, u.id).await;
     Ok(Json(review))
 }
 
@@ -102,6 +104,42 @@ pub async fn delete(
     sqlx::query("DELETE FROM course_reviews WHERE course_id=$1 AND user_id=$2")
         .bind(id)
         .bind(u.id)
+        .execute(&s.db)
+        .await?;
+    Ok(Json(json!({"ok":true})))
+}
+
+#[derive(Deserialize)]
+pub struct ReplyInput {
+    pub reply: String,
+}
+
+pub async fn reply(
+    State(s): State<AppState>,
+    u: User,
+    Path(id): Path<Uuid>,
+    Json(r): Json<ReplyInput>,
+) -> Result<Json<Value>> {
+    let course_id: Uuid = sqlx::query_scalar("SELECT course_id FROM course_reviews WHERE id=$1")
+        .bind(id)
+        .fetch_one(&s.db)
+        .await?;
+    crate::courses::owns(&s, &u, course_id).await?;
+    let reply = auth::text(&r.reply, 2, 2000, "Phản hồi")?;
+    let reviewer: Uuid = sqlx::query_scalar("SELECT user_id FROM course_reviews WHERE id=$1")
+        .bind(id)
+        .fetch_one(&s.db)
+        .await?;
+    sqlx::query("UPDATE course_reviews SET instructor_reply=$2,replied_at=now() WHERE id=$1")
+        .bind(id)
+        .bind(&reply)
+        .execute(&s.db)
+        .await?;
+    sqlx::query("INSERT INTO notifications(id,user_id,kind,title,body,link) VALUES($1,$2,'review_reply','Giảng viên đã phản hồi đánh giá của bạn',$3,$4)")
+        .bind(Uuid::new_v4())
+        .bind(reviewer)
+        .bind(&reply)
+        .bind(format!("/courses/{course_id}"))
         .execute(&s.db)
         .await?;
     Ok(Json(json!({"ok":true})))

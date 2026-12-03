@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant S as Người học
+  participant UI as Next.js
+  participant A as Rust API
+  participant S3 as S3
+  participant D as PostgreSQL
+  participant G as Giảng viên
+  S->>UI: Chọn tệp bài làm
+  UI->>A: POST /uploads (multipart)
+  A->>S3: PutObject (assignment/{user}/...)
+  A-->>UI: key + presigned URL
+  UI->>A: POST /assignments/{id}/submit
+  A->>D: Lưu submission, trạng thái submitted
+  G->>A: GET /assignments/{id}/submissions
+  A->>S3: Presign tệp (15 phút)
+  A-->>G: Danh sách + URL tệp
+  G->>A: PUT /submissions/{id}/grade
+  A->>D: Lưu điểm + feedback
+  A-->>S: Notification bài đã chấm

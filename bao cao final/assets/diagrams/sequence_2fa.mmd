@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  participant U as Người dùng
+  participant UI as Next.js
+  participant A as Rust API
+  participant D as PostgreSQL
+  participant T as Ứng dụng TOTP
+  U->>UI: Bật 2FA
+  UI->>A: POST /my/2fa/setup
+  A->>D: Lưu secret mã hóa AES-256-GCM
+  A-->>UI: secret + otpauth URL
+  UI->>T: Quét QR
+  T-->>U: Mã 6 số
+  UI->>A: POST /my/2fa/enable + code
+  A-->>UI: 8 recovery codes (hiện một lần)
+  U->>UI: Đăng nhập
+  UI->>A: email + password
+  A->>D: Kiểm tra Argon2, tạo challenge 5 phút
+  A-->>UI: two_factor_required + challenge_id
+  UI->>A: challenge_id + mã TOTP
+  A->>D: Đánh dấu token đã dùng, tạo session
+  A-->>UI: Set-Cookie HttpOnly

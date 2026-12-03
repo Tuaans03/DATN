@@ -1,10 +1,10 @@
 'use client';
 import { FormEvent, useEffect, useState } from 'react';
-import { KeyRound, Mail, ShieldCheck, UserRound } from 'lucide-react';
+import { KeyRound, Mail, ShieldCheck, UserRound, Camera, Globe2, BadgeCheck } from 'lucide-react';
 import { PageTitle, Notice, Require } from '@/components/ui';
 import { useSession } from '@/components/session';
 import { useToast } from '@/components/toast';
-import { put, useAction } from '@/lib/api';
+import { put, upload, useLoad, useAction } from '@/lib/api';
 
 const ROLE_LABEL: Record<string, string> = {
   student: 'Người học',
@@ -23,6 +23,13 @@ export function ProfileScreen() {
 function ProfileContent() {
   const { user, refresh } = useSession();
   const [name, setName] = useState(user?.name || '');
+  const [bio, setBio] = useState(user?.bio || '');
+  const [headline, setHeadline] = useState(user?.headline || '');
+  const [slug, setSlug] = useState(user?.public_slug || '');
+  const [portfolioPublic, setPortfolioPublic] = useState(user?.portfolio_public || false);
+  const [avatarKey, setAvatarKey] = useState(user?.avatar_key || '');
+  const [avatarUrl, setAvatarUrl] = useState('');
+  const [uploading, setUploading] = useState(false);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -30,18 +37,36 @@ function ProfileContent() {
   const passwordAction = useAction();
   const toast = useToast();
 
+  const avatar = useLoad<{ url: string }>(
+    user?.avatar_key ? '/files?key=' + encodeURIComponent(user.avatar_key) : null,
+  );
   useEffect(() => {
     if (user?.name) setName(user.name);
-  }, [user?.name]);
+    setBio(user?.bio || '');
+    setHeadline(user?.headline || '');
+    setSlug(user?.public_slug || '');
+    setPortfolioPublic(user?.portfolio_public || false);
+    setAvatarKey(user?.avatar_key || '');
+  }, [user]);
+  useEffect(() => {
+    if (avatar.data?.url) setAvatarUrl(avatar.data.url);
+  }, [avatar.data]);
 
   if (!user) return null;
 
   function saveName(e: FormEvent) {
     e.preventDefault();
     void nameAction.run(async () => {
-      await put('/my/profile', { name });
+      await put('/my/profile', {
+        name,
+        bio: bio || null,
+        headline: headline || null,
+        public_slug: slug || null,
+        portfolio_public: portfolioPublic,
+        avatar_key: avatarKey || null,
+      });
       await refresh();
-      toast('Đã cập nhật họ tên.');
+      toast('Đã cập nhật hồ sơ.');
     });
   }
 
@@ -73,9 +98,29 @@ function ProfileContent() {
       />
       <div className="profile-grid">
         <section className="panel profile-card">
-          <div className="profile-avatar">{user.name.split(' ').at(-1)?.[0] || 'E'}</div>
+          <div className="profile-avatar">
+            {avatarUrl ? (
+              <img src={avatarUrl} alt="" />
+            ) : (
+              user.name.split(' ').at(-1)?.[0] || 'E'
+            )}
+          </div>
           <h2>{user.name}</h2>
           <span className="badge green">{ROLE_LABEL[user.role] || user.role}</span>
+          {user.headline && <p className="muted">{user.headline}</p>}
+          {user.email_verified ? (
+            <span className="badge green">
+              <BadgeCheck size={14} /> Email đã xác minh
+            </span>
+          ) : (
+            <span className="badge">Email chưa xác minh</span>
+          )}
+          {user.totp_enabled && <span className="badge green">2FA đang bật</span>}
+          {user.public_slug && user.portfolio_public && (
+            <a className="text-link" href={'/p/' + user.public_slug} target="_blank" rel="noreferrer">
+              <Globe2 size={15} /> Xem hồ sơ công khai
+            </a>
+          )}
           <dl className="profile-meta">
             <div>
               <dt>
@@ -104,7 +149,35 @@ function ProfileContent() {
             <div className="section-heading">
               <h2>Thông tin hiển thị</h2>
             </div>
-            <form onSubmit={saveName}>
+            <form onSubmit={saveName} className="stack-form">
+              <div className="avatar-upload">
+                <div className="profile-avatar small-avatar">
+                  {avatarUrl ? <img src={avatarUrl} alt="" /> : user.name.split(' ').at(-1)?.[0]}
+                </div>
+                <label className="button small-button">
+                  <Camera size={15} /> {uploading ? 'Đang tải…' : 'Đổi ảnh đại diện'}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                    onChange={async (event) => {
+                      const file = event.target.files?.[0];
+                      if (!file) return;
+                      setUploading(true);
+                      try {
+                        const result = await upload(file, 'avatar');
+                        setAvatarKey(result.key);
+                        setAvatarUrl(result.url);
+                        toast('Đã tải ảnh. Nhấn Lưu hồ sơ để áp dụng.');
+                      } catch (error) {
+                        toast(error instanceof Error ? error.message : 'Không thể tải ảnh.');
+                      } finally {
+                        setUploading(false);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
               <label>
                 Họ và tên
                 <input
@@ -116,10 +189,46 @@ function ProfileContent() {
                   autoComplete="name"
                 />
               </label>
+              <label>
+                Tiêu đề ngắn
+                <input
+                  value={headline}
+                  onChange={(e) => setHeadline(e.target.value)}
+                  maxLength={160}
+                  placeholder="Ví dụ: Giảng viên Blockchain & Web3"
+                />
+              </label>
+              <label>
+                Giới thiệu
+                <textarea
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  rows={4}
+                  maxLength={2000}
+                  placeholder="Một vài dòng về bạn…"
+                />
+              </label>
+              <label>
+                Đường dẫn hồ sơ công khai
+                <input
+                  value={slug}
+                  onChange={(e) => setSlug(e.target.value.toLowerCase())}
+                  maxLength={40}
+                  placeholder="nguyen-quoc-tuan"
+                />
+              </label>
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={portfolioPublic}
+                  onChange={(e) => setPortfolioPublic(e.target.checked)}
+                />
+                Cho phép xem hồ sơ và chứng chỉ công khai
+              </label>
               <p className="form-note">Email không thể thay đổi trong phiên bản đồ án.</p>
               <Notice message={nameAction.error} />
-              <button className="button primary" disabled={nameAction.busy || name === user.name}>
-                Lưu họ tên
+              <button className="button primary" disabled={nameAction.busy}>
+                Lưu hồ sơ
               </button>
             </form>
           </section>

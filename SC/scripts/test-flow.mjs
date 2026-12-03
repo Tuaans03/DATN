@@ -111,11 +111,16 @@ try {
       password: env.DEMO_PASSWORD,
     })
   ).cookie;
+  const admin = (
+    await call('POST', '/auth/login', {
+      email: 'admin@edubchain.local',
+      password: env.DEMO_PASSWORD,
+    })
+  ).cookie;
   const learner = (
-    await call('POST', '/auth/register', {
-      name: 'Integration learner',
-      email: `flow-${Date.now()}@example.com`,
-      password: 'IntegrationTest@2026',
+    await call('POST', '/auth/login', {
+      email: 'student@edubchain.local',
+      password: env.DEMO_PASSWORD,
     })
   ).cookie;
   const learnerWallet = await linkTestWallet(call, learner);
@@ -161,6 +166,7 @@ try {
     )
   ).data.id;
   await call('POST', `/courses/${course}/publish`, { published: true }, teacher);
+  await call('POST', `/admin/courses/${course}/review`, { approve: true }, admin);
   await call('POST', `/courses/${course}/enroll`, {}, learner);
   await call('POST', `/lessons/${lesson}/complete`, {}, learner);
   await call('POST', `/courses/${course}/quiz`, { answers: { [question]: 0 } }, learner);

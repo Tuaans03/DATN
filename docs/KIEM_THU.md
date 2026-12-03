@@ -10,11 +10,11 @@ Ngày thực hiện: **30/10/2026**, môi trường macOS ARM64, Node.js v22.23.
 | --- | --- |
 | `cargo check` trong BE | Thành công |
 | `cargo fmt --check` trong BE | Thành công sau khi định dạng source |
-| `cargo test --locked` trong BE với PostgreSQL test riêng | 2 unit tests và 4 integration tests đạt; không có test bị bỏ qua |
+| `cargo test --locked` trong BE với PostgreSQL test riêng | 2 unit tests và 10 integration tests đạt; không có test bị bỏ qua |
 | `npm test` trong SC | 3 tests EVM đạt |
 | `npm run compile` trong SC | Solidity 0.8.38 biên dịch thành công |
 | `npm run typecheck` trong FE | Thành công |
-| `npm run build` trong FE | Build Next.js 16.4.3 thành công |
+| `npm run build` trong FE | Build Next.js 16.4.6 thành công |
 | `test:chain-flow` với PostgreSQL test và Ganache cục bộ | Luồng xuyên suốt đạt |
 | `RUN_SEPOLIA_TESTS=1 npm run test:sepolia` trong SC | Luồng xuyên suốt trên Sepolia công khai đạt |
 
@@ -272,3 +272,20 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 - UI: card hiển thị 20/30 EDU; chi tiết có giá, token address, treasury, nút mua; kiểm tra số dư EDU và mạng Sepolia; lỗi rõ khi thiếu token/gas.
 
 ![Khóa học trả phí 20 EDU với ví đã liên kết và nút mua](evidence/paid-course-2026-11-23.jpg)
+
+
+## Bổ sung kiểm thử v2
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| Chương học, tài nguyên, ghi chú, bookmark | Đạt qua API và giao diện |
+| Hỏi đáp, announcement, notification | Đạt |
+| Quiz nhiều loại, random, timer, xem lại theo lượt | Đạt |
+| Bài tập nộp văn bản/tệp, chấm điểm, sổ điểm | Đạt |
+| Coupon, preview giá, redemption | Đạt |
+| Duyệt khóa học, danh mục, batch CSV | Đạt |
+| 2FA TOTP, recovery codes, login challenge | Đạt |
+| Email xác minh/reset qua Mailpit | Đạt |
+| S3 upload/presigned URL qua MinIO | Đạt |
+| PDF chứng chỉ có QR | Đạt |
+| `test:chain-flow` sau nâng cấp | Đạt |

@@ -32,6 +32,7 @@ pub async fn challenge(
     Json(r): Json<ChallengeInput>,
 ) -> Result<Json<Value>> {
     auth::student(&u)?;
+    auth::require_verified(&u)?;
     let address: Address = r
         .address
         .parse()
@@ -79,6 +80,7 @@ pub async fn verify(
     Json(r): Json<VerificationInput>,
 ) -> Result<Json<Value>> {
     auth::student(&u)?;
+    auth::require_verified(&u)?;
     if r.signature.len() != 132 {
         return Err(ApiError::bad("Chữ ký Ethereum không hợp lệ."));
     }

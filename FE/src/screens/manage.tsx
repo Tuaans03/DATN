@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import {
   Plus,
   ArrowRight,
+  Coins,
+  Ticket,
+  Settings2,
   BookOpen,
   Users,
   Award,
@@ -230,6 +233,32 @@ function ManageContent() {
           </div>
         ))}
       </div>
+      <div className="quick-links">
+        <Link className="quick-link" href="/manage/revenue">
+          <Coins size={20} />
+          <span>
+            <strong>Doanh thu EDU</strong>
+            <small>Học phí đã xác minh trên Sepolia</small>
+          </span>
+          <ArrowRight size={16} />
+        </Link>
+        <Link className="quick-link" href="/manage/coupons">
+          <Ticket size={20} />
+          <span>
+            <strong>Mã giảm giá</strong>
+            <small>Khuyến mãi cho khóa trả phí</small>
+          </span>
+          <ArrowRight size={16} />
+        </Link>
+        <Link className="quick-link" href={'/manage/courses/' + (courses.data?.[0]?.id || '') + '/advanced'}>
+          <Settings2 size={20} />
+          <span>
+            <strong>Quản lý nâng cao</strong>
+            <small>Chương, tài nguyên, bài tập, câu hỏi nhiều loại</small>
+          </span>
+          <ArrowRight size={16} />
+        </Link>
+      </div>
       <section className="panel">
         <div className="section-heading">
           <h2>Khóa học của bạn</h2>
@@ -267,15 +296,29 @@ function ManageContent() {
                     </td>
                     <td>
                       <span className={'badge ' + (c.published ? 'green' : '')}>
-                        {c.published ? 'Đã xuất bản' : 'Bản nháp'}
+                        {c.published
+                          ? 'Đã xuất bản'
+                          : c.approval_status === 'pending'
+                            ? 'Chờ duyệt'
+                            : c.approval_status === 'rejected'
+                              ? 'Bị từ chối'
+                              : 'Bản nháp'}
                       </span>
                     </td>
                     <td>{c.lesson_count}</td>
                     <td>{c.student_count}</td>
                     <td>
-                      <Link className="button small-button" href={'/manage/courses/' + c.id}>
-                        Quản lý <ArrowRight size={14} />
-                      </Link>
+                      <div className="row-actions">
+                        <Link className="button small-button" href={'/manage/courses/' + c.id}>
+                          Quản lý <ArrowRight size={14} />
+                        </Link>
+                        <Link
+                          className="button small-button"
+                          href={'/manage/courses/' + c.id + '/advanced'}
+                        >
+                          Nâng cao
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 ))}

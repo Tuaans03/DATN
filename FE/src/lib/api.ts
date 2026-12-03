@@ -73,3 +73,30 @@ export function useAction() {
 export const date = (value: string) => new Date(value).toLocaleDateString('vi-VN');
 export const short = (value: string) =>
   value.length > 18 ? value.slice(0, 8) + '…' + value.slice(-6) : value;
+
+export const del = <T>(path: string, body?: unknown) =>
+  api<T>(path, {
+    method: 'DELETE',
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+export const upload = async (
+  file: File,
+  purpose: 'avatar' | 'cover' | 'resource' | 'assignment' | 'template_logo',
+) => {
+  const form = new FormData();
+  form.append('file', file);
+  const response = await fetch('/api/uploads?purpose=' + encodeURIComponent(purpose), {
+    method: 'POST',
+    body: form,
+    credentials: 'same-origin',
+  });
+  const raw = await response.text();
+  let body: { url?: string; key?: string; error?: string } = {};
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    body = { error: raw || 'Máy chủ không trả dữ liệu.' };
+  }
+  if (!response.ok) throw new Error(body.error || 'Không thể tải tệp lên.');
+  return body as { key: string; url: string; expires_in: number };
+};

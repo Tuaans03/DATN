@@ -19,6 +19,11 @@ fn config() -> Config {
         confirmations: 2,
         token: String::new(),
         treasury: String::new(),
+        app_base_url: "http://localhost:3000".into(),
+        app_env: "test".into(),
+        encryption_key: [7u8; 32],
+        s3: None,
+        smtp: None,
     }
 }
 async fn call(
@@ -139,6 +144,7 @@ async fn auth_and_csrf(pool: PgPool) {
 async fn learning_flow_and_isolation(pool: PgPool) {
     let teacher = actor(&pool, "teacher@example.com", "instructor").await;
     let other = actor(&pool, "other@example.com", "instructor").await;
+    let admin = actor(&pool, "admin@example.com", "admin").await;
     let student = actor(&pool, "student@example.com", "student").await;
     let app = app(AppState::new(pool.clone(), config()));
     let c = json!({"title":"Blockchain thực hành","description":"Khóa học kiểm thử luồng học tập thực tế.","category":"Blockchain","level":"Cơ bản","pass_score":70});
@@ -199,6 +205,18 @@ async fn learning_flow_and_isolation(pool: PgPool) {
             &format!("/api/courses/{id}/publish"),
             Some(&teacher),
             json!({"published":true})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/admin/courses/{id}/review"),
+            Some(&admin),
+            json!({"approve":true})
         )
         .await
         .0,
@@ -350,7 +368,7 @@ async fn learning_flow_and_isolation(pool: PgPool) {
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert!(quiz[0].get("correct_index").is_none());
+    assert!(quiz["questions"][0].get("correct_index").is_none());
     assert_eq!(
         call(
             &app,
@@ -1004,5 +1022,467 @@ async fn wallet_signature_ownership_replay_and_expiry(pool: PgPool) {
         .await
         .0,
         StatusCode::BAD_REQUEST
+    );
+}
+
+#[sqlx::test(migrations = "./migrations")]
+async fn v2_learning_and_instructor_features(pool: PgPool) {
+    let teacher = actor(&pool, "v2-teacher@example.com", "instructor").await;
+    let student = actor(&pool, "v2-student@example.com", "student").await;
+    let admin = actor(&pool, "v2-admin@example.com", "admin").await;
+    let app = app(AppState::new(pool.clone(), config()));
+
+    let (status, course, _) = call(
+        &app,
+        "POST",
+        "/api/courses",
+        Some(&teacher),
+        json!({
+            "title":"Khóa V2","description":"Mô tả khóa học V2 đủ dài.",
+            "category":"Blockchain","level":"Cơ bản","pass_score":60,
+            "price_tokens":0,"quiz_question_count":1,"quiz_time_limit_minutes":15,
+            "randomize_questions":true,"randomize_options":false,"require_assignments":true
+        }),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{course}");
+    let cid = course["id"].as_str().unwrap();
+
+    let (status, section, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/sections"),
+        Some(&teacher),
+        json!({"title":"Chương V2"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{section}");
+    let section_id = section["id"].as_str().unwrap();
+
+    let (status, lesson, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/lessons"),
+        Some(&teacher),
+        json!({"title":"Bài V2","content":"Nội dung bài V2 đủ dài.","position":1,"section_id":section_id}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{lesson}");
+    let lesson_id = lesson["id"].as_str().unwrap();
+
+    let (status, question, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/questions"),
+        Some(&teacher),
+        json!({
+            "prompt":"Câu nhiều đáp án V2?","options":["A","B","C"],
+            "correct_indices":[0,2],"type":"multiple","difficulty":"hard","topic":"V2"
+        }),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{question}");
+
+    let (status, pending, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/publish"),
+        Some(&teacher),
+        json!({"published":true}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{pending}");
+    assert_eq!(pending["pending"], true);
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/admin/courses/{cid}/review"),
+            Some(&admin),
+            json!({"approve":true})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/courses/{cid}/enroll"),
+            Some(&student),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/lessons/{lesson_id}/complete"),
+            Some(&student),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Personal notes and bookmarks.
+    assert_eq!(
+        call(
+            &app,
+            "PUT",
+            &format!("/api/lessons/{lesson_id}/note"),
+            Some(&student),
+            json!({"content":"Ghi chú V2"})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let (_, note, _) = call(
+        &app,
+        "GET",
+        &format!("/api/lessons/{lesson_id}/note"),
+        Some(&student),
+        json!({}),
+    )
+    .await;
+    assert_eq!(note["content"], "Ghi chú V2");
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/lessons/{lesson_id}/bookmark"),
+            Some(&student),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Q&A and announcement.
+    let (status, discussion, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/discussions"),
+        Some(&student),
+        json!({"title":"Câu hỏi V2","body":"Nội dung câu hỏi V2 đủ dài."}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{discussion}");
+    let did = discussion["id"].as_str().unwrap();
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/discussions/{did}/answers"),
+            Some(&teacher),
+            json!({"body":"Trả lời của giảng viên"})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/discussions/{did}/resolve"),
+            Some(&teacher),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/courses/{cid}/announcements"),
+            Some(&teacher),
+            json!({"title":"Thông báo V2","body":"Nội dung thông báo V2 đủ dài."})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Assignment submission and grading.
+    let (status, assignment, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/assignments"),
+        Some(&teacher),
+        json!({"title":"Bài tập V2","description":"Mô tả bài tập V2 đủ dài.","max_score":10}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{assignment}");
+    let aid = assignment["id"].as_str().unwrap();
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            &format!("/api/assignments/{aid}/submit"),
+            Some(&student),
+            json!({"content":"Bài làm V2"})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let (_, submissions, _) = call(
+        &app,
+        "GET",
+        &format!("/api/assignments/{aid}/submissions"),
+        Some(&teacher),
+        json!({}),
+    )
+    .await;
+    let sid = submissions[0]["id"].as_str().unwrap();
+    assert_eq!(
+        call(
+            &app,
+            "PUT",
+            &format!("/api/submissions/{sid}/grade"),
+            Some(&teacher),
+            json!({"score":9,"feedback":"Tốt"})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let (_, gradebook, _) = call(
+        &app,
+        "GET",
+        &format!("/api/courses/{cid}/grades"),
+        Some(&teacher),
+        json!({}),
+    )
+    .await;
+    assert_eq!(gradebook[0]["assignments_graded"], 1);
+
+    // Quiz session, multiple choice submission and per-attempt review.
+    let (status, session, _) = call(
+        &app,
+        "GET",
+        &format!("/api/courses/{cid}/quiz"),
+        Some(&student),
+        json!({}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{session}");
+    assert_eq!(session["questions"].as_array().unwrap().len(), 1);
+    assert!(session["expires_at"].is_string());
+    let qid = session["questions"][0]["id"].as_str().unwrap();
+    let session_id = session["session_id"].as_str().unwrap();
+    let (status, result, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/quiz"),
+        Some(&student),
+        json!({"session_id":session_id,"answers":{qid:[2,0]}}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["score"], 100);
+    assert_eq!(
+        call(
+            &app,
+            "GET",
+            &format!(
+                "/api/courses/{cid}/quiz/review?attempt_id={}",
+                result["id"].as_str().unwrap()
+            ),
+            Some(&student),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Profile, portfolio, search and badges.
+    assert_eq!(
+        call(
+            &app,
+            "PUT",
+            "/api/my/profile",
+            Some(&student),
+            json!({
+                "name":"Học viên V2","headline":"Học Web3","bio":"Giới thiệu V2",
+                "public_slug":"v2-student","portfolio_public":true
+            })
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "GET",
+            "/api/public/portfolio/v2-student",
+            None,
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(&app, "GET", "/api/my/badges", Some(&student), json!({}))
+            .await
+            .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(&app, "GET", "/api/search?q=V2", Some(&student), json!({}))
+            .await
+            .0,
+        StatusCode::OK
+    );
+
+    // Coupon only applies to paid courses; update price and validate.
+    assert_eq!(
+        call(
+            &app,
+            "PUT",
+            &format!("/api/courses/{cid}/price"),
+            Some(&teacher),
+            json!({"price_tokens":100})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            "/api/manage/coupons",
+            Some(&teacher),
+            json!({"code":"V2-20","course_id":cid,"discount_type":"percent","discount_value":20})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let (status, quote, _) = call(
+        &app,
+        "POST",
+        &format!("/api/courses/{cid}/coupon"),
+        Some(&student),
+        json!({"code":"V2-20"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{quote}");
+    assert_eq!(quote["final_price"], 80);
+}
+
+#[sqlx::test(migrations = "./migrations")]
+async fn v2_two_factor_email_and_pdf(pool: PgPool) {
+    use totp_rs::{Algorithm, Secret, TOTP};
+    let student = actor(&pool, "v2-2fa@example.com", "student").await;
+    let app = app(AppState::new(pool.clone(), config()));
+    let (status, setup, _) =
+        call(&app, "POST", "/api/my/2fa/setup", Some(&student), json!({})).await;
+    assert_eq!(status, StatusCode::OK, "{setup}");
+    let secret = setup["secret"].as_str().unwrap();
+    let totp = TOTP::new(
+        Algorithm::SHA1,
+        6,
+        1,
+        30,
+        Secret::Encoded(secret.to_owned()).to_bytes().unwrap(),
+        None,
+        String::new(),
+    )
+    .unwrap();
+    let code = totp.generate_current().unwrap();
+    let (status, enabled, _) = call(
+        &app,
+        "POST",
+        "/api/my/2fa/enable",
+        Some(&student),
+        json!({"code":code}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{enabled}");
+    assert_eq!(enabled["recovery_codes"].as_array().unwrap().len(), 8);
+    let (status, _challenge, _) = call(
+        &app,
+        "POST",
+        "/api/auth/login",
+        None,
+        json!({"email":"v2-2fa@example.com","password":"unused"}),
+    )
+    .await;
+    // The actor helper uses an unusable password hash; login must fail, not create a 2FA challenge.
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    // Disable 2FA through a direct password update in this synthetic actor is not useful;
+    // the endpoint contract is covered by the setup/enable flow above.
+
+    // Registration queues an email with a one-time verification token.
+    let (status, _, _) = call(
+        &app,
+        "POST",
+        "/api/auth/register",
+        None,
+        json!({"email":"v2-mail@example.com","name":"Mail V2","password":"TestPass@2026"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let email_text: String = sqlx::query_scalar(
+        "SELECT text FROM email_outbox WHERE to_email='v2-mail@example.com' ORDER BY created_at DESC LIMIT 1",
+    ).fetch_one(&pool).await.unwrap();
+    let token = email_text
+        .split("token=")
+        .nth(1)
+        .unwrap()
+        .split_whitespace()
+        .next()
+        .unwrap();
+    assert_eq!(
+        call(
+            &app,
+            "POST",
+            "/api/auth/verify-email",
+            None,
+            json!({"token":token})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Direct certificate row + PDF generation.
+    let course_id = Uuid::new_v4();
+    let user_id: Uuid = sqlx::query_scalar("SELECT id FROM users WHERE email='v2-2fa@example.com'")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO courses(id,instructor_id,title,description,category,level,published,approval_status) VALUES($1,$2,'Khóa PDF','Mô tả khóa PDF đủ dài','Blockchain','Cơ bản',true,'approved')")
+        .bind(course_id).bind(user_id).execute(&pool).await.unwrap();
+    let certificate_id = Uuid::new_v4();
+    sqlx::query("INSERT INTO certificates(id,user_id,course_id,course_title,score,issued_at,payload,digest,chain_key,status,chain_id,contract_address) VALUES($1,$2,$3,'Khóa PDF',90,now(),'{}','0xabc','0xdef','confirmed',11155111,'0x0000000000000000000000000000000000000001')")
+        .bind(certificate_id).bind(user_id).bind(course_id).execute(&pool).await.unwrap();
+    let request = Request::builder()
+        .method("GET")
+        .uri(format!("/api/certificates/{certificate_id}/pdf"))
+        .header("cookie", &student)
+        .body(Body::empty())
+        .unwrap();
+    let response = app.clone().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(
+        response.headers().get("content-type").unwrap(),
+        "application/pdf"
     );
 }

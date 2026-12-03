@@ -17,6 +17,9 @@ impl ApiError {
             "Bạn không có quyền thực hiện thao tác này.".into(),
         )
     }
+    pub fn forbidden_msg(s: impl Into<String>) -> Self {
+        Self(StatusCode::FORBIDDEN, s.into())
+    }
     pub fn unauthorized() -> Self {
         Self(StatusCode::UNAUTHORIZED, "Vui lòng đăng nhập lại.".into())
     }

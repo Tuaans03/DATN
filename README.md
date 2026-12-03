@@ -23,6 +23,10 @@ Source gồm Next.js + TypeScript, API Rust (Axum + SQLx), PostgreSQL và Smart 
 - Thống kê công khai trên trang chủ và nhúng video YouTube/Vimeo an toàn.
 - Bảng vận hành: chain/contract/issuer balance, worker heartbeat, hàng đợi giao dịch, retry job thất bại.
 - Phân trang danh sách quản trị, lọc nhật ký, xuất CSV audit, toast/skeleton và cải thiện responsive.
+- **v2:** chương học, tài nguyên S3, ghi chú/bookmark, hỏi đáp, thông báo khóa học, gợi ý và tìm kiếm toàn cục.
+- **v2:** ngân hàng câu hỏi nhiều loại, random/timer, bài tập nộp tệp, sổ điểm/transcript và xuất CSV.
+- **v2:** hồ sơ giảng viên, doanh thu, duyệt khóa học, danh mục, coupon, batch chứng chỉ, PDF có QR.
+- **v2:** portfolio công khai, badge/streak, 2FA TOTP, xác minh email/reset mật khẩu, quản lý phiên, SMTP outbox.
 - Script kiểm tra môi trường an toàn, tạo chứng chỉ demo Sepolia và bộ kịch bản demo/bảo vệ.
 
 Không tạo giao dịch hoặc chứng chỉ Blockchain giả khi chưa cấu hình hợp đồng/ví. Nội dung khóa học và tài khoản demo được seed cục bộ; không phải dữ liệu của sinh viên thật.
@@ -220,5 +224,7 @@ CI tại `.github/workflows/ci.yml` chạy build, unit/integration tests và lu�
 - [Danh sách API và quy tắc dữ liệu](docs/API.md)
 - [Triển khai Sepolia, cấp quyền issuer, xác minh độc lập](docs/SEPOLIA.md)
 - [Phạm vi theo yêu cầu giảng viên](docs/PHAM_VI_DO_AN.md)
+- [Chức năng mở rộng v2](docs/V2_FEATURES.md)
+- [Nhóm API v2](docs/API_V2.md)
 
 Đây là source phục vụ đồ án, chưa phải hệ thống vận hành thương mại. Các giới hạn cụ thể như ví cấp tập trung, giao dịch kẹt gas, nội dung video qua liên kết và cách ghi nhận tiến độ được trình bày trong tài liệu kiến trúc.

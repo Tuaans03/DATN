@@ -581,6 +581,12 @@ async function call(method, url, body, cookie) {
 const login = await call('POST', '/auth/login', { email: teacherEmail, password });
 if (!login.cookie) throw new Error('Teacher login did not return a session cookie');
 const teacher = login.cookie;
+const adminLogin = await call('POST', '/auth/login', {
+  email: 'admin@edubchain.local',
+  password,
+});
+if (!adminLogin.cookie) throw new Error('Admin login did not return a session cookie');
+const admin = adminLogin.cookie;
 const managed = (await call('GET', '/courses?manage=true', undefined, teacher)).data;
 let created = 0;
 let repaired = 0;
@@ -627,6 +633,7 @@ for (const course of courses) {
       }
     }
     await call('POST', `/courses/${existing.id}/publish`, { published: true }, teacher);
+    await call('POST', `/admin/courses/${existing.id}/review`, { approve: true }, admin);
     console.log('REPAIRED', course.title);
     repaired += 1;
     continue;
@@ -651,6 +658,7 @@ for (const course of courses) {
     await call('POST', `/courses/${courseId}/questions`, question, teacher);
   }
   await call('POST', `/courses/${courseId}/publish`, { published: true }, teacher);
+  await call('POST', `/admin/courses/${courseId}/review`, { approve: true }, admin);
   console.log('CREATED', course.title, courseId);
   created += 1;
 }

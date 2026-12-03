@@ -20,6 +20,16 @@ import {
   X,
   ChevronRight,
   Globe2,
+  Search,
+  StickyNote,
+  ClipboardList,
+  Coins,
+  Ticket,
+  ShieldAlert,
+  Tags,
+  Megaphone,
+  FileSpreadsheet,
+  KeyRound,
 } from 'lucide-react';
 import { useSession } from './session';
 import { Notifications } from './notifications';
@@ -36,6 +46,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: '/wishlist', label: 'Khóa học đã lưu', icon: Heart },
     { href: '/certificates', label: 'Chứng chỉ của tôi', icon: Award },
     { href: '/verify', label: 'Xác minh chứng chỉ', icon: ShieldCheck },
+    { href: '/notes', label: 'Ghi chú & đã lưu', icon: StickyNote },
+    { href: '/transcript', label: 'Sổ điểm & thành tích', icon: ClipboardList },
+    { href: '/search', label: 'Tìm kiếm', icon: Search },
   ];
   const titles: Record<string, string> = {
     '/': 'Tổng quan',
@@ -50,6 +63,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
     '/admin': 'Quản trị hệ thống',
     '/profile': 'Hồ sơ cá nhân',
     '/notifications': 'Thông báo',
+    '/notes': 'Ghi chú & đã lưu',
+    '/transcript': 'Sổ điểm & thành tích',
+    '/search': 'Tìm kiếm',
+    '/settings/security': 'Bảo mật tài khoản',
+    '/manage/revenue': 'Doanh thu',
+    '/manage/coupons': 'Mã giảm giá',
+    '/admin/approvals': 'Duyệt khóa học',
+    '/admin/categories': 'Danh mục',
+    '/admin/announcements': 'Thông báo hệ thống',
+    '/admin/revocations': 'Thu hồi chứng chỉ',
+    '/admin/batches': 'Batch chứng chỉ',
     '/login': 'Đăng nhập',
     '/register': 'Tạo tài khoản',
   };
@@ -120,15 +144,73 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <Activity size={19} />
                 Sức khỏe hệ thống
               </Link>
+              <Link
+                className={'nav-item ' + (path.startsWith('/manage/revenue') ? 'active' : '')}
+                href="/manage/revenue"
+                onClick={() => setOpen(false)}
+              >
+                <Coins size={19} />
+                Doanh thu
+              </Link>
+              <Link
+                className={'nav-item ' + (path.startsWith('/manage/coupons') ? 'active' : '')}
+                href="/manage/coupons"
+                onClick={() => setOpen(false)}
+              >
+                <Ticket size={19} />
+                Mã giảm giá
+              </Link>
               {user?.role === 'admin' && (
-                <Link
-                  className={'nav-item ' + (path === '/admin' ? 'active' : '')}
-                  href="/admin"
-                  onClick={() => setOpen(false)}
-                >
-                  <Users size={19} />
-                  Người dùng & nhật ký
-                </Link>
+                <>
+                  <Link
+                    className={'nav-item ' + (path === '/admin' ? 'active' : '')}
+                    href="/admin"
+                    onClick={() => setOpen(false)}
+                  >
+                    <Users size={19} />
+                    Người dùng & nhật ký
+                  </Link>
+                  <Link
+                    className={'nav-item ' + (path.startsWith('/admin/approvals') ? 'active' : '')}
+                    href="/admin/approvals"
+                    onClick={() => setOpen(false)}
+                  >
+                    <ShieldAlert size={19} />
+                    Duyệt khóa học
+                  </Link>
+                  <Link
+                    className={'nav-item ' + (path.startsWith('/admin/categories') ? 'active' : '')}
+                    href="/admin/categories"
+                    onClick={() => setOpen(false)}
+                  >
+                    <Tags size={19} />
+                    Danh mục
+                  </Link>
+                  <Link
+                    className={'nav-item ' + (path.startsWith('/admin/announcements') ? 'active' : '')}
+                    href="/admin/announcements"
+                    onClick={() => setOpen(false)}
+                  >
+                    <Megaphone size={19} />
+                    Thông báo hệ thống
+                  </Link>
+                  <Link
+                    className={'nav-item ' + (path.startsWith('/admin/revocations') ? 'active' : '')}
+                    href="/admin/revocations"
+                    onClick={() => setOpen(false)}
+                  >
+                    <ShieldCheck size={19} />
+                    Thu hồi chứng chỉ
+                  </Link>
+                  <Link
+                    className={'nav-item ' + (path.startsWith('/admin/batches') ? 'active' : '')}
+                    href="/admin/batches"
+                    onClick={() => setOpen(false)}
+                  >
+                    <FileSpreadsheet size={19} />
+                    Batch chứng chỉ
+                  </Link>
+                </>
               )}
             </>
           )}
@@ -163,6 +245,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {user ? (
               <>
                 <Notifications />
+                <Link href="/settings/security" className="icon-button" title="Bảo mật tài khoản">
+                  <KeyRound size={18} />
+                </Link>
                 <Link href="/profile" className="user-profile" title="Hồ sơ cá nhân">
                   <span className="avatar">{user.name.split(' ').at(-1)?.[0]}</span>
                   <span>

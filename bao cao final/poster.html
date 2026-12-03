@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Poster Edu-Bchain</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A3 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { width: 297mm; height: 420mm; overflow: hidden; font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #16213b; }
+  .poster { width: 297mm; height: 420mm; padding: 0; position: relative; background: #fff; display: flex; flex-direction: column; }
+  .header { height: 28mm; background: linear-gradient(110deg, #004b91 0%, #0067b8 60%, #00529c 100%); color: #fff; padding: 5mm 10mm; display: flex; align-items: center; gap: 8mm; position: relative; overflow: hidden; }
+  .header:after { content: ""; position: absolute; right: -30mm; top: -40mm; width: 120mm; height: 100mm; background: #f7b500; transform: rotate(-12deg); opacity: .95; }
+  .header:before { content: ""; position: absolute; right: 40mm; top: -30mm; width: 50mm; height: 100mm; background: #fff; transform: rotate(-12deg); opacity: .95; }
+  .logo-box { background: #fff; border-radius: 3mm; padding: 2mm 4mm; width: 58mm; height: 18mm; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+  .logo-box img { width: 48mm; }
+  .school { position: relative; z-index: 2; }
+  .school h1 { font-size: 15pt; margin: 0; letter-spacing: .02em; font-weight: 800; text-transform: uppercase; }
+  .school h2 { font-size: 10.5pt; margin: 1mm 0 0; font-weight: 600; text-transform: uppercase; opacity: .95; }
+  .school p { font-size: 8pt; margin: 1mm 0 0; opacity: .9; }
+  .title-block { padding: 7mm 12mm 4mm; text-align: center; }
+  .kicker { color: #00529c; font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .title-block h1 { font-size: 22pt; line-height: 1.22; margin: 2.5mm 0 2mm; color: #0f2c5a; font-weight: 800; text-transform: uppercase; }
+  .title-block .sub { color: #5a6478; font-size: 9pt; margin: 0; }
+  .author { display: flex; justify-content: center; gap: 12mm; margin-top: 3mm; font-size: 9.5pt; }
+  .author strong { color: #00529c; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 5mm; padding: 2mm 10mm 0; flex: 1; min-height: 0; }
+  .box { border: 1.2px solid #b9cfeb; background: linear-gradient(180deg,#f5f9ff,#ffffff); border-radius: 4mm; padding: 5mm 5.5mm; position: relative; display: flex; flex-direction: column; }
+  .box h2 { display: flex; align-items: center; gap: 2.5mm; margin: 0 0 2.5mm; color: #004b91; font-size: 11pt; text-transform: uppercase; font-weight: 800; }
+  .box h2 img { width: 6mm; height: 6mm; }
+  .box ul { margin: 0; padding-left: 4.2mm; }
+  .box li { font-size: 9.3pt; line-height: 1.5; margin-bottom: 2mm; color: #2d3852; }
+  .box li b { color: #0f2c5a; }
+  .arch { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; margin-top: 2mm; }
+  .node { border: 1px solid #c9d9ee; background: #fff; border-radius: 2mm; padding: 2mm; text-align: center; font-size: 7.4pt; font-weight: 700; color: #123c70; }
+  .node small { display: block; font-weight: 400; color: #68738a; font-size: 6.4pt; }
+  .arrow { color: #00529c; text-align: center; font-size: 10pt; line-height: 1; }
+  .visuals { display: grid; grid-template-columns: 1.25fr 1.25fr .75fr; gap: 4mm; padding: 4mm 10mm 0; height: 92mm; flex: none; }
+  .figure { border: 1px solid #d8e3f2; border-radius: 3mm; overflow: hidden; background: #fff; position: relative; }
+  .figure img.shot { width: 100%; height: 72mm; object-fit: cover; object-position: top; display: block; }
+  .figure .cap { font-size: 7.4pt; padding: 2mm 3mm; color: #45516a; font-weight: 600; }
+  .figure.qr { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3mm; text-align: center; background: linear-gradient(180deg,#f4f8ff,#fff); }
+  .figure.qr img { width: 34mm; height: 34mm; }
+  .figure.qr p { font-size: 7pt; color: #45516a; margin: 1.5mm 0 0; line-height: 1.4; }
+  .cert { position: relative; padding: 3mm; display: flex; flex-direction: column; }
+  .cert .ribbon { background: #6c4cf1; color: #fff; font-size: 7pt; font-weight: 800; padding: 1mm 2mm; border-radius: 2mm; align-self: flex-start; }
+  .cert h3 { font-size: 11pt; margin: 2mm 0 1mm; color: #004b91; text-align: center; text-transform: uppercase; }
+  .cert p { font-size: 7pt; text-align: center; margin: 0; color: #68738a; }
+  .cert .name { font-size: 14pt; font-weight: 800; color: #6c4cf1; text-align: center; margin: 2mm 0; }
+  .cert .course { font-size: 9pt; font-weight: 700; color: #004b91; text-align: center; }
+  .cert .meta { display: flex; justify-content: space-between; font-size: 6.4pt; color: #68738a; margin-top: auto; }
+  .footer { position: static; left: 0; right: 0; bottom: 0; height: 14mm; flex: none; background: linear-gradient(90deg,#004b91,#0067b8); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 10mm; font-size: 8pt; }
+  .footer span { opacity: .92; }
+  .pill { display: inline-block; background: #e8f1fc; color: #00529c; border-radius: 10mm; padding: .6mm 2.2mm; font-size: 7pt; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="header">
+    <div class="logo-box"><img src="assets/haui-logo.svg" alt="HaUI"></div>
+    <div class="school">
+      <h1>ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI</h1>
+      <h2>KHOA CÔNG NGHỆ THÔNG TIN</h2>
+      <p>Đồ án tốt nghiệp đại học · Ngành Công nghệ thông tin · Khóa 2021–2026</p>
+    </div>
+  </header>
+  <section class="title-block">
+    <div class="kicker">Nền tảng học trực tuyến · Chứng chỉ số · Blockchain</div>
+    <h1>Xây dựng nền tảng học trực tuyến Edu-Bchain<br>ứng dụng công nghệ Blockchain</h1>
+    <p class="sub">Học tập minh bạch · Chứng chỉ có thể kiểm chứng · Bằng chứng trên Ethereum Sepolia</p>
+    <div class="author">
+      <span>Sinh viên: <strong>Nguyễn Quốc Tuấn</strong> · MSSV 2021601564 · Lớp 2021DHCNTT02</span>
+      <span>GVHD: <strong>TS. Lê Thị Anh</strong></span>
+    </div>
+  </section>
+  <main class="grid">
+    <div class="box">
+      <h2><img src="assets/icons/target.svg" alt="">Đặt vấn đề</h2>
+      <ul>
+        <li>Chứng chỉ học trực tuyến phụ thuộc một máy chủ trung tâm, khó xác minh độc lập và dễ bị sửa đổi.</li>
+        <li>Người tuyển dụng cần một cách kiểm tra nhanh, công khai và không phụ thuộc vào cổng tra cứu riêng.</li>
+        <li>Cần một nền tảng học tập đầy đủ, đồng thời tạo bằng chứng toàn vẹn cho kết quả học tập.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><img src="assets/icons/book-open.svg" alt="">Mục tiêu đề tài</h2>
+      <ul>
+        <li>Xây dựng nền tảng học trực tuyến cho <b>người học, giảng viên, quản trị viên</b>.</li>
+        <li>Quản lý chương, bài học, ngân hàng câu hỏi, bài tập, ghi chú, hỏi đáp và thông báo.</li>
+        <li>Cấp chứng chỉ NFT ERC-721/ERC-5192, xác minh công khai, thu hồi và xuất PDF có QR.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><img src="assets/icons/layers-3.svg" alt="">Kiến trúc & công nghệ</h2>
+      <div class="arch">
+        <div class="node">Next.js 16<small>React · TypeScript</small></div>
+        <div class="node">Rust Axum<small>API · Worker · SQLx</small></div>
+        <div class="node">PostgreSQL 16<small>18 → 39 bảng</small></div>
+        <div class="node">Sepolia 11155111<small>ERC-721 · ERC-5192 · ERC-20</small></div>
+        <div class="node">S3 / MinIO<small>Avatar · tài nguyên · bài tập</small></div>
+        <div class="node">SMTP / Mailpit<small>Email giao dịch · outbox</small></div>
+      </div>
+      <ul style="margin-top:2mm">
+        <li>Bảo mật: Argon2id, session hash, 2FA TOTP, email token, presigned URL.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><img src="assets/icons/shield-check.svg" alt="">Quy trình cấp & xác minh</h2>
+      <ul>
+        <li><b>Học → thi → bài tập → đủ điều kiện</b>; backend kiểm tra và tạo certificate + job trong cùng transaction.</li>
+        <li>Worker lưu raw transaction, ký bằng ví issuer, gửi lên Sepolia, chờ đủ xác nhận.</li>
+        <li>Trang xác minh đối chiếu digest Keccak-256, ownerOf, trạng thái Locked và metadata on-chain.</li>
+        <li>Thu hồi có duyệt; QR và PDF chứng chỉ tải trực tiếp.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><img src="assets/icons/award.svg" alt="">Kết quả đạt được</h2>
+      <ul>
+        <li>Ba vai trò, 39 bảng dữ liệu, hơn 100 endpoint; 10 integration test Rust + 3 test Solidity.</li>
+        <li>Chứng chỉ NFT thật trên Sepolia; mint/revoke/paid course có transaction hash.</li>
+        <li>Chức năng nâng cao: chương, quiz nhiều loại, timer, bài tập S3, coupon, doanh thu, batch, portfolio.</li>
+        <li>Kiểm thử live: S3/MinIO, SMTP/Mailpit, 2FA, PDF và giao diện trình duyệt.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><img src="assets/icons/graduation-cap.svg" alt="">Kết luận & hướng phát triển</h2>
+      <ul>
+        <li>Blockchain tạo lớp bằng chứng trung lập; dữ liệu học tập và PII vẫn nằm ngoài chuỗi.</li>
+        <li>Hạn chế: chưa có KMS/multisig, bump gas, antivirus, kiểm thử tải lớn và automated E2E đầy đủ.</li>
+        <li>Hướng phát triển: mobile app, AI hỗ trợ học tập, EIP-1271, IPFS, vận hành đa instance.</li>
+      </ul>
+    </div>
+  </main>
+  <section class="visuals">
+    <div class="figure">
+      <img class="shot" src="assets/screens/03-course-detail.jpg" alt="">
+      <div class="cap">Giao diện khóa học: chương, tiến độ, ví và chứng chỉ</div>
+    </div>
+    <div class="figure cert">
+      <span class="ribbon">CHỨNG CHỈ NFT</span>
+      <h3>Chứng chỉ hoàn thành</h3>
+      <p>Edu-Bchain cấp cho</p>
+      <div class="name">TRẦN HOÀNG NAM</div>
+      <div class="course">Nhập môn Blockchain</div>
+      <div class="meta"><span>ERC-721 · ERC-5192</span><span>Sepolia · 11155111</span></div>
+    </div>
+    <div class="figure qr">
+      <img src="assets/diagrams/contract-qr.png" alt="QR contract">
+      <p><b>Quét QR</b><br>Hợp đồng chứng chỉ<br>trên Sepolia Etherscan</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <span>Đồ án tốt nghiệp 2026 · Khoa Công nghệ thông tin · Đại học Công nghiệp Hà Nội</span>
+    <span>Edu-Bchain · Solidity / Rust / Next.js</span>
+  </footer>
+</div>
+</body>
+</html>

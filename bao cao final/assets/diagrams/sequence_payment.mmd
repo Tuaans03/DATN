@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant L as Người học
+  participant UI as Next.js
+  participant M as MetaMask
+  participant T as EduToken (ERC-20)
+  participant A as Rust API
+  participant D as PostgreSQL
+  L->>UI: Nhập mã giảm giá
+  UI->>A: POST /courses/{id}/coupon
+  A-->>UI: giá gốc, giảm, giá cuối
+  L->>UI: Mua khóa học
+  UI->>M: transfer(treasury, final_price)
+  M->>T: Giao dịch ERC-20
+  T-->>M: Receipt sau xác nhận
+  UI->>A: POST /enroll + tx_hash + coupon_code
+  A->>A: Xác minh receipt, Transfer event, số xác nhận
+  A->>D: Ghi enrollment + payment + coupon redemption
+  A-->>UI: Ghi danh thành công

@@ -1,4 +1,4 @@
-use edu_bchain_api::{AppState, Config, app, chain, seed};
+use edu_bchain_api::{AppState, Config, app, chain, mail, seed};
 use sqlx::postgres::PgPoolOptions;
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -26,6 +26,10 @@ async fn main() -> anyhow::Result<()> {
         if let Err(e) = chain::worker(worker_state).await {
             tracing::error!(error=%e,"Blockchain worker stopped");
         }
+    });
+    let mail_state = state.clone();
+    tokio::spawn(async move {
+        mail::worker(mail_state.db.clone(), mail_state.mailer.clone()).await;
     });
     let bind = std::env::var("BIND_ADDRESS").unwrap_or("127.0.0.1:8080".into());
     let listener = tokio::net::TcpListener::bind(&bind).await?;

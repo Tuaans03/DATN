@@ -1,0 +1,728 @@
+{
+  "headings": [
+    {
+      "level": 1,
+      "text": "MỞ ĐẦU"
+    },
+    {
+      "level": 2,
+      "text": "1. Lý do chọn đề tài"
+    },
+    {
+      "level": 2,
+      "text": "2. Mục tiêu của đề tài"
+    },
+    {
+      "level": 2,
+      "text": "3. Đối tượng và phạm vi nghiên cứu"
+    },
+    {
+      "level": 2,
+      "text": "4. Phương pháp thực hiện"
+    },
+    {
+      "level": 2,
+      "text": "5. Bố cục báo cáo"
+    },
+    {
+      "level": 1,
+      "text": "CHƯƠNG 1. CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN"
+    },
+    {
+      "level": 2,
+      "text": "1.1. Tổng quan về học trực tuyến và chứng chỉ số"
+    },
+    {
+      "level": 3,
+      "text": "1.1.1. Sự phát triển của học trực tuyến"
+    },
+    {
+      "level": 3,
+      "text": "1.1.2. Chứng chỉ số và các thách thức"
+    },
+    {
+      "level": 3,
+      "text": "1.1.3. Yêu cầu đối với một nền tảng có chứng chỉ Blockchain"
+    },
+    {
+      "level": 2,
+      "text": "1.2. Blockchain và Ethereum"
+    },
+    {
+      "level": 3,
+      "text": "1.2.1. Khái niệm Blockchain"
+    },
+    {
+      "level": 3,
+      "text": "1.2.2. Ethereum và máy ảo EVM"
+    },
+    {
+      "level": 3,
+      "text": "1.2.3. Hàm băm và tính toàn vẹn"
+    },
+    {
+      "level": 3,
+      "text": "1.2.4. Hợp đồng thông minh và nguyên tắc thiết kế"
+    },
+    {
+      "level": 2,
+      "text": "1.3. Token, NFT và Soulbound Token"
+    },
+    {
+      "level": 3,
+      "text": "1.3.1. ERC-20"
+    },
+    {
+      "level": 3,
+      "text": "1.3.2. ERC-721"
+    },
+    {
+      "level": 3,
+      "text": "1.3.3. ERC-5192 và Soulbound Token"
+    },
+    {
+      "level": 3,
+      "text": "1.3.4. Metadata và khả năng hiển thị"
+    },
+    {
+      "level": 2,
+      "text": "1.4. Công nghệ xây dựng hệ thống"
+    },
+    {
+      "level": 3,
+      "text": "1.4.1. Next.js, React và TypeScript"
+    },
+    {
+      "level": 3,
+      "text": "1.4.2. Rust, Axum và Tokio"
+    },
+    {
+      "level": 3,
+      "text": "1.4.3. PostgreSQL và thiết kế dữ liệu"
+    },
+    {
+      "level": 3,
+      "text": "1.4.4. Solidity và OpenZeppelin"
+    },
+    {
+      "level": 3,
+      "text": "1.4.5. Ethers.js, MetaMask và EIP-191"
+    },
+    {
+      "level": 3,
+      "text": "1.4.6. S3, SMTP và các dịch vụ hạ tầng"
+    },
+    {
+      "level": 2,
+      "text": "1.5. Các giải pháp và nghiên cứu liên quan"
+    },
+    {
+      "level": 2,
+      "text": "1.6. Kết luận chương"
+    },
+    {
+      "level": 1,
+      "text": "CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG"
+    },
+    {
+      "level": 2,
+      "text": "2.1. Phân tích yêu cầu"
+    },
+    {
+      "level": 3,
+      "text": "2.1.1. Tác nhân và mô hình use case"
+    },
+    {
+      "level": 3,
+      "text": "2.1.2. Yêu cầu chức năng"
+    },
+    {
+      "level": 3,
+      "text": "2.1.3. Yêu cầu phi chức năng"
+    },
+    {
+      "level": 3,
+      "text": "2.1.4. Tiêu chí nghiệm thu"
+    },
+    {
+      "level": 2,
+      "text": "2.2. Kiến trúc tổng thể"
+    },
+    {
+      "level": 3,
+      "text": "2.2.1. Các thành phần chính"
+    },
+    {
+      "level": 3,
+      "text": "2.2.2. Lý do lựa chọn kiến trúc"
+    },
+    {
+      "level": 3,
+      "text": "2.2.3. Sơ đồ triển khai"
+    },
+    {
+      "level": 2,
+      "text": "2.3. Thiết kế dữ liệu"
+    },
+    {
+      "level": 3,
+      "text": "2.3.1. Mô hình dữ liệu lõi"
+    },
+    {
+      "level": 3,
+      "text": "2.3.2. Mô hình dữ liệu kiểm tra và bài tập"
+    },
+    {
+      "level": 3,
+      "text": "2.3.3. Ràng buộc và chỉ mục"
+    },
+    {
+      "level": 3,
+      "text": "2.3.4. Vòng đời dữ liệu"
+    },
+    {
+      "level": 2,
+      "text": "2.4. Thiết kế API và phân quyền"
+    },
+    {
+      "level": 3,
+      "text": "2.4.1. Quy ước REST"
+    },
+    {
+      "level": 3,
+      "text": "2.4.2. Xác thực và phiên"
+    },
+    {
+      "level": 3,
+      "text": "2.4.3. Phân quyền"
+    },
+    {
+      "level": 3,
+      "text": "2.4.4. Lỗi, rate limit và audit"
+    },
+    {
+      "level": 2,
+      "text": "2.5. Thiết kế hợp đồng thông minh"
+    },
+    {
+      "level": 3,
+      "text": "2.5.1. CertificateRegistry"
+    },
+    {
+      "level": 3,
+      "text": "2.5.2. EduToken"
+    },
+    {
+      "level": 3,
+      "text": "2.5.3. Chuẩn hóa payload và digest"
+    },
+    {
+      "level": 3,
+      "text": "2.5.4. Sự kiện và lỗi"
+    },
+    {
+      "level": 2,
+      "text": "2.6. Thiết kế các luồng nghiệp vụ"
+    },
+    {
+      "level": 3,
+      "text": "2.6.1. Luồng ghi danh"
+    },
+    {
+      "level": 3,
+      "text": "2.6.2. Luồng học và kiểm tra"
+    },
+    {
+      "level": 3,
+      "text": "2.6.3. Luồng cấp chứng chỉ"
+    },
+    {
+      "level": 3,
+      "text": "2.6.4. Luồng xác minh và thu hồi"
+    },
+    {
+      "level": 3,
+      "text": "2.6.5. Luồng thanh toán EDU và mã giảm giá"
+    },
+    {
+      "level": 3,
+      "text": "2.6.6. Luồng bài tập và S3"
+    },
+    {
+      "level": 3,
+      "text": "2.6.7. Luồng 2FA và email"
+    },
+    {
+      "level": 2,
+      "text": "2.7. Thiết kế giao diện"
+    },
+    {
+      "level": 3,
+      "text": "2.7.1. Sitemap theo vai trò"
+    },
+    {
+      "level": 3,
+      "text": "2.7.2. Hệ thống thiết kế"
+    },
+    {
+      "level": 3,
+      "text": "2.7.3. Các màn hình tiêu biểu"
+    },
+    {
+      "level": 2,
+      "text": "2.8. Bảo mật và threat model"
+    },
+    {
+      "level": 3,
+      "text": "2.8.1. Tài sản cần bảo vệ"
+    },
+    {
+      "level": 3,
+      "text": "2.8.2. Biện pháp kiểm soát"
+    },
+    {
+      "level": 3,
+      "text": "2.8.3. Mô hình mối đe dọa"
+    },
+    {
+      "level": 3,
+      "text": "2.8.4. Giới hạn bảo mật"
+    },
+    {
+      "level": 2,
+      "text": "2.9. Kết luận chương"
+    },
+    {
+      "level": 1,
+      "text": "CHƯƠNG 3. TRIỂN KHAI, KIỂM THỬ VÀ ĐÁNH GIÁ"
+    },
+    {
+      "level": 2,
+      "text": "3.1. Môi trường triển khai"
+    },
+    {
+      "level": 3,
+      "text": "3.1.1. Cấu hình phần cứng và phần mềm"
+    },
+    {
+      "level": 3,
+      "text": "3.1.2. Cấu hình môi trường"
+    },
+    {
+      "level": 2,
+      "text": "3.2. Triển khai Backend"
+    },
+    {
+      "level": 3,
+      "text": "3.2.1. Cấu trúc module"
+    },
+    {
+      "level": 3,
+      "text": "3.2.2. Migration và dữ liệu"
+    },
+    {
+      "level": 3,
+      "text": "3.2.3. Worker giao dịch"
+    },
+    {
+      "level": 3,
+      "text": "3.2.4. Worker email"
+    },
+    {
+      "level": 3,
+      "text": "3.2.5. Lưu trữ S3"
+    },
+    {
+      "level": 2,
+      "text": "3.3. Triển khai Frontend"
+    },
+    {
+      "level": 3,
+      "text": "3.3.1. App Router và proxy"
+    },
+    {
+      "level": 3,
+      "text": "3.3.2. Thành phần giao diện"
+    },
+    {
+      "level": 3,
+      "text": "3.3.3. Các trang mới"
+    },
+    {
+      "level": 3,
+      "text": "3.3.4. Tương tác ví và thanh toán"
+    },
+    {
+      "level": 2,
+      "text": "3.4. Triển khai hợp đồng và Sepolia"
+    },
+    {
+      "level": 3,
+      "text": "3.4.1. Biên dịch và kiểm thử"
+    },
+    {
+      "level": 3,
+      "text": "3.4.2. Triển khai"
+    },
+    {
+      "level": 3,
+      "text": "3.4.3. Kiểm tra môi trường"
+    },
+    {
+      "level": 2,
+      "text": "3.5. Kết quả chức năng"
+    },
+    {
+      "level": 3,
+      "text": "3.5.1. Trang chủ và khám phá khóa học"
+    },
+    {
+      "level": 3,
+      "text": "3.5.2. Chi tiết khóa học và chương học"
+    },
+    {
+      "level": 3,
+      "text": "3.5.3. Bài kiểm tra nhiều loại câu hỏi"
+    },
+    {
+      "level": 3,
+      "text": "3.5.4. Bài tập và chấm điểm"
+    },
+    {
+      "level": 3,
+      "text": "3.5.5. Ghi chú, bookmark và sổ điểm"
+    },
+    {
+      "level": 3,
+      "text": "3.5.6. Hỏi đáp và thông báo khóa học"
+    },
+    {
+      "level": 3,
+      "text": "3.5.7. Bảo mật tài khoản và 2FA"
+    },
+    {
+      "level": 3,
+      "text": "3.5.8. Hồ sơ giảng viên và portfolio"
+    },
+    {
+      "level": 3,
+      "text": "3.5.9. PDF chứng chỉ"
+    },
+    {
+      "level": 3,
+      "text": "3.5.10. Mã giảm giá, duyệt khóa học và quản trị"
+    },
+    {
+      "level": 3,
+      "text": "3.5.11. Các màn hình quản trị và vận hành"
+    },
+    {
+      "level": 3,
+      "text": "3.5.12. Xác minh công khai"
+    },
+    {
+      "level": 3,
+      "text": "3.5.13. Thanh toán EDU và NFT trên Sepolia"
+    },
+    {
+      "level": 2,
+      "text": "3.6. Kiểm thử"
+    },
+    {
+      "level": 3,
+      "text": "3.6.1. Kiểm thử tự động"
+    },
+    {
+      "level": 3,
+      "text": "3.6.2. Kiểm thử chức năng mới"
+    },
+    {
+      "level": 3,
+      "text": "3.6.3. Kiểm thử trên Sepolia"
+    },
+    {
+      "level": 3,
+      "text": "3.6.4. Kiểm thử giao diện"
+    },
+    {
+      "level": 2,
+      "text": "3.7. Đánh giá"
+    },
+    {
+      "level": 3,
+      "text": "3.7.1. Ưu điểm"
+    },
+    {
+      "level": 3,
+      "text": "3.7.2. Hạn chế"
+    },
+    {
+      "level": 3,
+      "text": "3.7.3. So sánh với giải pháp truyền thống"
+    },
+    {
+      "level": 3,
+      "text": "3.7.4. Đánh giá kết quả so với mục tiêu"
+    },
+    {
+      "level": 2,
+      "text": "3.8. Hướng phát triển"
+    },
+    {
+      "level": 2,
+      "text": "3.9. Kết luận chương"
+    },
+    {
+      "level": 1,
+      "text": "KẾT LUẬN"
+    },
+    {
+      "level": 1,
+      "text": "TÀI LIỆU THAM KHẢO"
+    },
+    {
+      "level": 1,
+      "text": "PHỤ LỤC A. HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY"
+    },
+    {
+      "level": 2,
+      "text": "A.1. Yêu cầu"
+    },
+    {
+      "level": 2,
+      "text": "A.2. Cài đặt"
+    },
+    {
+      "level": 2,
+      "text": "A.3. S3 và SMTP local"
+    },
+    {
+      "level": 2,
+      "text": "A.4. Kiểm tra"
+    },
+    {
+      "level": 1,
+      "text": "PHỤ LỤC B. DANH SÁCH API TIÊU BIỂU"
+    },
+    {
+      "level": 1,
+      "text": "PHỤ LỤC C. KẾT QUẢ KIỂM THỬ VÀ GIAO DỊCH"
+    },
+    {
+      "level": 2,
+      "text": "C.1. Kết quả test"
+    },
+    {
+      "level": 2,
+      "text": "C.2. Giao dịch Sepolia"
+    },
+    {
+      "level": 2,
+      "text": "C.3. Ghi chú"
+    },
+    {
+      "level": 1,
+      "text": "PHỤ LỤC D. MÃ NGUỒN TIÊU BIỂU"
+    },
+    {
+      "level": 2,
+      "text": "D.1. Chuẩn hóa payload chứng chỉ (Rust)"
+    },
+    {
+      "level": 2,
+      "text": "D.2. Khóa chuyển nhượng NFT (Solidity)"
+    },
+    {
+      "level": 2,
+      "text": "D.3. Kiểm tra thanh toán EDU (Rust)"
+    }
+  ],
+  "figures": [
+    {
+      "number": "2.1",
+      "caption": "Sơ đồ use case tổng quát của nền tảng Edu-Bchain"
+    },
+    {
+      "number": "2.2",
+      "caption": "Kiến trúc tổng thể của nền tảng Edu-Bchain"
+    },
+    {
+      "number": "2.3",
+      "caption": "Sơ đồ triển khai môi trường phát triển và mạng Sepolia"
+    },
+    {
+      "number": "2.4",
+      "caption": "ERD các thực thể lõi: người dùng, khóa học, ghi danh, chứng chỉ và thanh toán"
+    },
+    {
+      "number": "2.5",
+      "caption": "ERD nhóm kiểm tra, bài tập, hỏi đáp và thành tích"
+    },
+    {
+      "number": "2.6",
+      "caption": "Luồng cấp chứng chỉ NFT qua outbox worker và Sepolia"
+    },
+    {
+      "number": "2.7",
+      "caption": "Luồng áp dụng mã giảm giá và thanh toán EDU"
+    },
+    {
+      "number": "2.8",
+      "caption": "Luồng nộp bài tập qua S3 và chấm điểm"
+    },
+    {
+      "number": "2.9",
+      "caption": "Luồng thiết lập và đăng nhập với 2FA TOTP"
+    },
+    {
+      "number": "3.1",
+      "caption": "Trang chủ dành cho người học sau khi đăng nhập"
+    },
+    {
+      "number": "3.2",
+      "caption": "Trang khám phá khóa học với bộ lọc và tìm kiếm"
+    },
+    {
+      "number": "3.3",
+      "caption": "Chi tiết khóa học có chương, bài học và panel ghi danh"
+    },
+    {
+      "number": "3.4",
+      "caption": "Bài kiểm tra có timer, câu nhiều đáp án và thông tin độ khó"
+    },
+    {
+      "number": "3.5",
+      "caption": "Trang bài tập đã được chấm điểm và phản hồi"
+    },
+    {
+      "number": "3.6",
+      "caption": "Trang ghi chú và bài học đã lưu"
+    },
+    {
+      "number": "3.7",
+      "caption": "Sổ điểm, tiến độ và thành tích của người học"
+    },
+    {
+      "number": "3.8",
+      "caption": "Thread hỏi đáp có câu trả lời của giảng viên"
+    },
+    {
+      "number": "3.9",
+      "caption": "Thiết lập 2FA bằng QR và quản lý phiên đăng nhập"
+    },
+    {
+      "number": "3.10",
+      "caption": "Hồ sơ công khai của giảng viên"
+    },
+    {
+      "number": "3.11",
+      "caption": "Chứng chỉ PDF có QR và thông tin xác minh"
+    },
+    {
+      "number": "3.12",
+      "caption": "Quản lý mã giảm giá của giảng viên"
+    },
+    {
+      "number": "3.13",
+      "caption": "Admin duyệt khóa học chờ xuất bản"
+    },
+    {
+      "number": "3.14",
+      "caption": "Dashboard quản lý đào tạo của giảng viên"
+    },
+    {
+      "number": "3.15",
+      "caption": "Trình soạn khóa học với 12 bài học"
+    },
+    {
+      "number": "3.16",
+      "caption": "Phân tích đào tạo: khóa học, học viên, tỷ lệ đạt"
+    },
+    {
+      "number": "3.17",
+      "caption": "Sức khỏe hệ thống: chain, contract, issuer, worker, queue"
+    },
+    {
+      "number": "3.18",
+      "caption": "Danh sách chứng chỉ và trạng thái giao dịch"
+    },
+    {
+      "number": "3.19",
+      "caption": "Xác minh chứng chỉ hợp lệ"
+    },
+    {
+      "number": "3.20",
+      "caption": "Xác minh chứng chỉ đã thu hồi"
+    },
+    {
+      "number": "3.21",
+      "caption": "Thanh toán khóa học bằng token EDU"
+    },
+    {
+      "number": "3.22",
+      "caption": "Chứng chỉ NFT và metadata trên Sepolia"
+    }
+  ],
+  "tables": [
+    {
+      "number": "2.1",
+      "caption": "Yêu cầu chức năng theo vai trò"
+    },
+    {
+      "number": "2.2",
+      "caption": "Yêu cầu phi chức năng và cách đáp ứng"
+    },
+    {
+      "number": "2.3",
+      "caption": "Nhóm API theo module nghiệp vụ"
+    },
+    {
+      "number": "2.4",
+      "caption": "Các hàm chính của CertificateRegistry"
+    },
+    {
+      "number": "2.5",
+      "caption": "Mô hình mối đe dọa và biện pháp kiểm soát"
+    },
+    {
+      "number": "3.1",
+      "caption": "Môi trường phát triển và kiểm thử"
+    },
+    {
+      "number": "3.2",
+      "caption": "Kết quả kiểm thử tích hợp Rust"
+    },
+    {
+      "number": "3.3",
+      "caption": "Kết quả kiểm thử hợp đồng Solidity"
+    },
+    {
+      "number": "3.4",
+      "caption": "Kịch bản kiểm thử chức năng mới"
+    },
+    {
+      "number": "3.5",
+      "caption": "Bằng chứng giao dịch trên Sepolia"
+    },
+    {
+      "number": "3.6",
+      "caption": "So sánh chứng chỉ truyền thống và Edu-Bchain"
+    },
+    {
+      "number": "A.1",
+      "caption": "Tài khoản demo"
+    },
+    {
+      "number": "B.1",
+      "caption": "Danh sách API tiêu biểu"
+    },
+    {
+      "number": "C.1",
+      "caption": "Tổng hợp kết quả kiểm thử"
+    },
+    {
+      "number": "C.2",
+      "caption": "Giao dịch Sepolia tiêu biểu"
+    }
+  ]
+}

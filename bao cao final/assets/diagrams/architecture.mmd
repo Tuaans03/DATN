@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph Client["Trình duyệt"]
+    UI["Next.js App Router<br/>Giao diện 3 vai trò"]
+    MM["MetaMask / ví EOA"]
+  end
+  subgraph Edge["Next.js server"]
+    Proxy["Route Handler /api<br/>proxy cookie same-origin"]
+  end
+  subgraph Backend["Rust Axum API"]
+    API["REST API<br/>phân quyền theo vai trò"]
+    Worker["Outbox worker<br/>k ý và gửi giao dịch"]
+    Mail["Email worker<br/>gửi qua SMTP"]
+  end
+  subgraph Data["Lưu trữ"]
+    PG[("PostgreSQL<br/>18 → 39 bảng")]
+    S3[("S3 bucket<br/>avatar, tài nguyên, file bài tập")]
+  end
+  subgraph Chain["Ethereum Sepolia 11155111"]
+    RPC["JSON-RPC"]
+    NFT["CertificateRegistry<br/>ERC-721 + ERC-5192"]
+    EDU["EduToken<br/>ERC-20"]
+  end
+  SMTP["SMTP server / Mailpit"]
+  UI -->|HTTPS cookie| Proxy
+  Proxy -->|REST| API
+  API --> PG
+  API --> S3
+  API -->|đọc chứng chỉ| RPC
+  Worker --> PG
+  Worker -->|ký, gửi, receipt| RPC
+  Mail --> PG
+  Mail --> SMTP
+  RPC --> NFT
+  RPC --> EDU
+  MM -->|ký giao dịch| UI
+  MM -->|transfer EDU| EDU
+  UI -->|hiển thị QR / PDF| NFT
