@@ -234,7 +234,12 @@ pub async fn manage(
     auth::manager(&u)?;
     let (page, limit, offset) = q.bounds();
     let admin = u.role == "admin";
-    let rows:Vec<Value>=sqlx::query_scalar("SELECT row_to_json(t) FROM (SELECT ce.id,ce.course_title,ce.score,ce.issued_at,ce.status,ce.tx_hash,ce.revoke_tx_hash,ce.revoke_reason,ce.recipient_address,ce.chain_key AS token_id_hex,u.name AS learner_name,(SELECT last_error FROM blockchain_jobs WHERE certificate_id=ce.id ORDER BY created_at DESC LIMIT 1) AS last_error FROM certificates ce JOIN courses c ON c.id=ce.course_id JOIN users u ON u.id=ce.user_id WHERE $1 OR c.instructor_id=$2 ORDER BY ce.issued_at DESC LIMIT $3 OFFSET $4) t").bind(admin).bind(u.id).bind(limit).bind(offset).fetch_all(&s.db).await?;
+    let rows:Vec<Value>=sqlx::query_scalar("SELECT row_to_json(t) FROM (SELECT ce.id,ce.course_title,ce.score,ce.issued_at,ce.status,ce.tx_hash,ce.revoke_tx_hash,ce.revoke_reason,ce.recipient_address,ce.chain_key AS token_id_hex,u.name AS learner_name,(SELECT last_error FROM blockchain_jobs WHERE certificate_id=ce.id ORDER BY created_at DESC LIMIT 1) AS last_error,
+         (SELECT json_build_object('id',r.id,'reason',r.reason,'created_at',r.created_at)
+          FROM certificate_revocation_requests r
+          WHERE r.certificate_id=ce.id AND r.status='pending'
+          ORDER BY r.created_at DESC LIMIT 1) AS pending_revocation
+         FROM certificates ce JOIN courses c ON c.id=ce.course_id JOIN users u ON u.id=ce.user_id WHERE $1 OR c.instructor_id=$2 ORDER BY ce.issued_at DESC LIMIT $3 OFFSET $4) t").bind(admin).bind(u.id).bind(limit).bind(offset).fetch_all(&s.db).await?;
     let total: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM certificates ce JOIN courses c ON c.id=ce.course_id WHERE $1 OR c.instructor_id=$2",
     )
@@ -256,6 +261,7 @@ pub async fn revoke(
     Path(id): Path<Uuid>,
     Json(r): Json<Revocation>,
 ) -> Result<Json<Value>> {
+    auth::admin(&u)?;
     let reason = auth::text(&r.reason, 10, 1000, "Lý do thu hồi")?;
     let c = sqlx::query_as::<_, Certificate>("SELECT * FROM certificates WHERE id=$1")
         .bind(id)
@@ -493,6 +499,14 @@ pub async fn request_revocation(
          FROM users WHERE role='admin' AND active",
     )
     .bind(format!("Giảng viên {} đề nghị thu hồi một chứng chỉ: {reason}", u.name))
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        "INSERT INTO audit_logs(actor_id,action,entity_id,details) VALUES($1,'certificate.revocation_requested',$2,$3)",
+    )
+    .bind(u.id)
+    .bind(id)
+    .bind(json!({"reason":reason}))
     .execute(&mut *tx)
     .await?;
     tx.commit().await?;

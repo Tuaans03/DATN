@@ -141,8 +141,10 @@ Token EDU hiện tại là token testnet, không phải tài sản thật. Ví h
 | --- | --- | --- | --- |
 | POST | `/courses/{id}/certificate` | Student đủ điều kiện | Tạo chứng chỉ + outbox nguyên tử; trả id hiện có khi gọi lặp |
 | GET | `/my/certificates` | Đăng nhập | Chứng chỉ của tài khoản hiện tại |
-| GET | `/manage/certificates?page&limit` | Instructor/Admin | `{items,total,page,limit}`; kèm last_error gần nhất và tên học viên |
-| POST | `/certificates/{id}/revoke` | Chủ quản/Admin | `{reason:"Lý do ít nhất 10 ký tự"}`; chỉ khi đã confirmed |
+| GET | `/manage/certificates?page&limit` | Instructor/Admin | `{items,total,page,limit}`; kèm last_error, tên học viên và `pending_revocation` nếu có |
+| POST | `/certificates/{id}/revocation-request` | Chủ quản/Admin | `{reason:"Lý do ít nhất 10 ký tự"}`; tạo đề nghị chờ admin duyệt |
+| POST | `/admin/revocations/{id}` | Admin | `{approve:true,note?:string}`; duyệt mới đưa job revoke vào outbox |
+| POST | `/certificates/{id}/revoke` | Admin | `{reason:"Lý do ít nhất 10 ký tự"}`; thu hồi trực tiếp, chỉ khi đã confirmed |
 | POST | `/certificates/{id}/retry` | Chủ quản/Admin | Chỉ công việc failed vì giao dịch đã revert sau xác nhận |
 | GET | `/verify/{id}` | Công khai | Đối chiếu bản ghi với registry Sepolia đáng tin, không trả tên/email người học |
 

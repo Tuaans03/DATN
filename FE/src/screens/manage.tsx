@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { PageTitle, Require, Notice, Loading, Empty, Status, Pager } from '@/components/ui';
 import { useToast } from '@/components/toast';
+import { useSession } from '@/components/session';
 import { api, useLoad, useAction, post, put, date } from '@/lib/api';
 import type { Course, Detail, Certificate, Question, Lesson, User, Paginated } from '@/lib/types';
 
@@ -175,7 +176,9 @@ function ManageContent() {
     [reason, setReason] = useState(''),
     a = useAction(),
     toast = useToast(),
-    router = useRouter();
+    router = useRouter(),
+    { user } = useSession();
+  const isAdmin = user?.role === 'admin';
   function create(e: FormEvent) {
     e.preventDefault();
     void a.run(async () => {
@@ -363,6 +366,11 @@ function ManageContent() {
                       <small>{c.course_title}</small>
                       {c.last_error && <small className="error-text">{c.last_error}</small>}
                       {c.revoke_reason && <small>Lý do thu hồi: {c.revoke_reason}</small>}
+                      {c.pending_revocation && (
+                        <small className="warn-text">
+                          Đang chờ admin duyệt: {c.pending_revocation.reason}
+                        </small>
+                      )}
                     </td>
                     <td>{c.score}</td>
                     <td>
@@ -373,7 +381,7 @@ function ManageContent() {
                         <Link className="text-link" href={'/verify/' + c.id}>
                           Xác minh
                         </Link>
-                        {c.status === 'confirmed' && (
+                        {c.status === 'confirmed' && !c.pending_revocation && (
                           <button
                             className="button small-button danger"
                             onClick={() => {
@@ -382,8 +390,11 @@ function ManageContent() {
                               setRevoke(c.id);
                             }}
                           >
-                            Thu hồi
+                            {isAdmin ? 'Thu hồi' : 'Gửi thu hồi'}
                           </button>
+                        )}
+                        {c.pending_revocation && (
+                          <span className="badge warn">Chờ admin duyệt</span>
                         )}
                         {c.status === 'failed' && (
                           <button
@@ -429,18 +440,31 @@ function ManageContent() {
         </Modal>
       )}
       {revoke && (
-        <Modal title="Yêu cầu thu hồi chứng chỉ" close={() => setRevoke(null)}>
+        <Modal
+          title={isAdmin ? 'Thu hồi chứng chỉ' : 'Gửi đề nghị thu hồi'}
+          close={() => setRevoke(null)}
+        >
           <p>
-            Thu hồi được ghi bằng giao dịch trên Sepolia. Chứng chỉ không được khôi phục bằng cách
-            sửa dữ liệu.
+            {isAdmin
+              ? 'Giao dịch thu hồi sẽ được gửi lên Sepolia ngay sau khi xác nhận. Chứng chỉ không được khôi phục bằng cách sửa dữ liệu.'
+              : 'Đề nghị sẽ được gửi tới quản trị viên. Chứng chỉ chỉ bị thu hồi sau khi admin duyệt và giao dịch trên Sepolia được xác nhận.'}
           </p>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void a.run(async () => {
-                await post('/certificates/' + revoke + '/revoke', { reason });
+                await post(
+                  '/certificates/' +
+                    revoke +
+                    (isAdmin ? '/revoke' : '/revocation-request'),
+                  { reason },
+                );
                 setRevoke(null);
-                toast('Đã gửi yêu cầu thu hồi chứng chỉ.');
+                toast(
+                  isAdmin
+                    ? 'Đã gửi giao dịch thu hồi chứng chỉ.'
+                    : 'Đã gửi đề nghị thu hồi, đang chờ admin duyệt.',
+                );
                 refresh();
               });
             }}
@@ -458,7 +482,7 @@ function ManageContent() {
             </label>
             <Notice message={a.error} />
             <button className="button danger" disabled={a.busy}>
-              Xác nhận yêu cầu thu hồi
+              {isAdmin ? 'Xác nhận thu hồi' : 'Gửi đề nghị'}
             </button>
           </form>
         </Modal>

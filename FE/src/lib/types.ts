@@ -75,6 +75,11 @@ export type Certificate = {
   learner_name?: string;
   last_error?: string | null;
   revoke_reason?: string | null;
+  pending_revocation?: {
+    id: string;
+    reason: string;
+    created_at: string;
+  } | null;
 };
 export type Detail = {
   course: Course;

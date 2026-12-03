@@ -101,13 +101,14 @@ Hai tài khoản demo NFT được tạo bởi `npm run demo:certificate`; email
 ### Phần 5 — Chống sửa dữ liệu và thu hồi (2 phút)
 
 1. Giảng viên đăng nhập, mở “Quản lý đào tạo”.
-2. Chỉ ra chứng chỉ đã xác nhận và nút thu hồi.
-3. Mở sẵn chứng chỉ đã thu hồi để đối chiếu:
+2. Chỉ ra chứng chỉ đã xác nhận, bấm “Gửi thu hồi” và nhập lý do.
+3. Đăng nhập admin, mở “Thu hồi chứng chỉ”, chỉ ra đề nghị đang chờ và bấm “Duyệt”.
+4. Mở sẵn chứng chỉ đã thu hồi để đối chiếu:
    - Certificate: `1a3448fe-0fbe-488f-bc26-93eab91494e3`
    - Mint: [0x50c6a889…fc2edb](https://sepolia.etherscan.io/tx/0x50c6a889b4cbf13dcea58143c794c09ea068acb405d382734459b62e86fc2edb)
    - Revoke: [0xcdfd4929…781fbc](https://sepolia.etherscan.io/tx/0xcdfd49290e494245aa5701c24b92878d6c8bcee1691235e1d5dc96a89f781fbc)
-4. Trang verify hiển thị “Đã thu hồi”, NFT vẫn thuộc ví và vẫn locked; metadata chuyển REVOKED.
-5. Giải thích: dữ liệu DB bị sửa sẽ bị phát hiện vì hash payload không khớp; registry ngoài danh sách tin cậy bị từ chối.
+5. Trang verify hiển thị “Đã thu hồi”, NFT vẫn thuộc ví và vẫn locked; metadata chuyển REVOKED.
+6. Giải thích: dữ liệu DB bị sửa sẽ bị phát hiện vì hash payload không khớp; registry ngoài danh sách tin cậy bị từ chối.
 
 ### Phần 6 — Vận hành (1 phút)
 

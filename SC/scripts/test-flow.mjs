@@ -260,9 +260,20 @@ try {
   );
   await call(
     'POST',
-    `/certificates/${cert}/revoke`,
+    `/certificates/${cert}/revocation-request`,
     { reason: 'Integration test: issuer revocation after restart.' },
     teacher,
+  );
+  const pendingRevocations = (await call('GET', '/admin/revocations', undefined, admin)).data;
+  const pendingRevocation = pendingRevocations.find(
+    (item) => item.certificate_id === cert && item.status === 'pending',
+  );
+  assert.ok(pendingRevocation, 'Teacher revocation request must be pending');
+  await call(
+    'POST',
+    `/admin/revocations/${pendingRevocation.id}`,
+    { approve: true, note: 'Integration test approval.' },
+    admin,
   );
   proof = await wait(async () => {
     const p = (await call('GET', '/verify/' + cert)).data;

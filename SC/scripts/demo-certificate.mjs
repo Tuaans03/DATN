@@ -59,6 +59,12 @@ const teacher = (
     password: be.DEMO_PASSWORD,
   })
 ).cookie;
+const admin = (
+  await call('POST', '/auth/login', {
+    email: 'admin@edubchain.local',
+    password: be.DEMO_PASSWORD,
+  })
+).cookie;
 const learner = (
   await call('POST', '/auth/register', {
     name: 'Học viên Demo NFT',
@@ -164,9 +170,20 @@ const report = {
 if (shouldRevoke) {
   await call(
     'POST',
-    `/certificates/${certificate}/revoke`,
+    `/certificates/${certificate}/revocation-request`,
     { reason: 'Trình diễn thu hồi chứng chỉ Edu-Bchain trên Sepolia.' },
     teacher,
+  );
+  const pendingRevocations = (await call('GET', '/admin/revocations', undefined, admin)).data;
+  const pendingRevocation = pendingRevocations.find(
+    (item) => item.certificate_id === certificate && item.status === 'pending',
+  );
+  assert.ok(pendingRevocation, 'Teacher revocation request must be pending');
+  await call(
+    'POST',
+    `/admin/revocations/${pendingRevocation.id}`,
+    { approve: true, note: 'Duyệt thu hồi trong kịch bản demo.' },
+    admin,
   );
   const revoked = await wait(async () => {
     const current = (await call('GET', '/verify/' + certificate)).data;

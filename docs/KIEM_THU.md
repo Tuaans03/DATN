@@ -180,7 +180,7 @@ Tài khoản mới `e2e-1795420622164@edubchain.local` được tạo trực ti�
 6. Liên kết ví EOA mới bằng challenge + chữ ký EIP-191 qua API (cùng luồng backend mà nút MetaMask sử dụng).
 7. Bấm “Yêu cầu cấp chứng chỉ” trên giao diện; worker ký và gửi giao dịch thật.
 8. Chờ trạng thái `submitted → confirmed`; trang xác minh hiển thị hợp lệ, owner đúng ví, `locked=true`.
-9. Giảng viên thu hồi chứng chỉ qua giao diện; worker gửi giao dịch revoke thật.
+9. Giảng viên gửi đề nghị thu hồi; admin duyệt trong màn Thu hồi chứng chỉ; worker gửi giao dịch revoke thật.
 10. Trang xác minh chuyển “Đã thu hồi”; NFT vẫn thuộc ví, vẫn khóa, metadata REVOKED.
 11. Thông báo của học viên có 4 bản ghi: liên kết ví, nhận yêu cầu, cấp thành công, thu hồi; đánh dấu đã đọc cập nhật badge ngay.
 

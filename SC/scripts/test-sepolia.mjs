@@ -251,9 +251,20 @@ try {
   console.log('Sepolia: modified certificate data rejected; original restored.');
   await call(
     'POST',
-    `/certificates/${certificate}/revoke`,
+    `/certificates/${certificate}/revocation-request`,
     { reason: 'Kiểm thử thu hồi chứng chỉ trên Sepolia công khai.' },
     teacher,
+  );
+  const pendingRevocations = (await call('GET', '/admin/revocations', undefined, admin)).data;
+  const pendingRevocation = pendingRevocations.find(
+    (item) => item.certificate_id === certificate && item.status === 'pending',
+  );
+  assert.ok(pendingRevocation, 'Teacher revocation request must be pending');
+  await call(
+    'POST',
+    `/admin/revocations/${pendingRevocation.id}`,
+    { approve: true, note: 'Sepolia test approval.' },
+    admin,
   );
   report.phase = 'revocation_pending';
   save();

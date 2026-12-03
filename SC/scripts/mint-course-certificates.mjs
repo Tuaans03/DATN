@@ -76,6 +76,13 @@ const teacher = (
   })
 ).cookie;
 assert.ok(teacher, 'Teacher login failed');
+const admin = (
+  await call('POST', '/auth/login', {
+    email: 'admin@edubchain.local',
+    password: be.DEMO_PASSWORD,
+  })
+).cookie;
+assert.ok(admin, 'Admin login failed');
 const managed = (await call('GET', '/courses?manage=true', undefined, teacher)).data;
 const report = {
   chainId: 11155111,
@@ -157,9 +164,21 @@ try {
   assert.ok(revokeTarget, 'Solidity certificate missing');
   await call(
     'POST',
-    `/certificates/${revokeTarget.certificateId}/revoke`,
+    `/certificates/${revokeTarget.certificateId}/revocation-request`,
     { reason: 'Trình diễn thu hồi chứng chỉ khóa Solidity sau khi xác nhận trên Sepolia.' },
     teacher,
+  );
+  const pendingRevocations = (await call('GET', '/admin/revocations', undefined, admin)).data;
+  const pendingRevocation = pendingRevocations.find(
+    (item) =>
+      item.certificate_id === revokeTarget.certificateId && item.status === 'pending',
+  );
+  assert.ok(pendingRevocation, 'Teacher revocation request must be pending');
+  await call(
+    'POST',
+    `/admin/revocations/${pendingRevocation.id}`,
+    { approve: true, note: 'Duyệt thu hồi trong kịch bản demo.' },
+    admin,
   );
   const revoked = await wait(async () => {
     const current = (await call('GET', '/verify/' + revokeTarget.certificateId)).data;

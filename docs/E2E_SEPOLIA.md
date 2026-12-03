@@ -14,7 +14,7 @@ Thao tác bằng trình duyệt Chrome trên bản production build Next.js tạ
 4. Bấm yêu cầu cấp chứng chỉ; worker Rust ký, lưu outbox và gửi giao dịch `issue` lên Sepolia.
 5. Bấm kiểm tra lại; trang chứng chỉ hiển thị “Xác minh hợp lệ” và liên kết transaction cấp.
 6. Đăng xuất, đăng nhập giảng viên, tìm đúng chứng chỉ và gửi yêu cầu thu hồi kèm lý do.
-7. Chờ đủ xác nhận, bấm kiểm tra lại; trang hiển thị “Đã thu hồi” và cả hai transaction hash.
+7. Đăng nhập admin, mở “Thu hồi chứng chỉ”, duyệt đề nghị; chờ đủ xác nhận, bấm kiểm tra lại; trang hiển thị “Đã thu hồi” và cả hai transaction hash.
 
 Mã chứng chỉ: `95a89dc5-ef07-40cc-aecf-ed1469d4ad6d`. Hợp đồng: `0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E`.
 
