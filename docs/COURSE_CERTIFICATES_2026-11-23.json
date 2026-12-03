@@ -1,0 +1,64 @@
+{
+  "chainId": 11155111,
+  "contract": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+  "startedAt": "2026-11-23T12:31:36.634Z",
+  "certificates": [
+    {
+      "courseTitle": "Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh",
+      "learnerName": "Học viên Blockchain Demo",
+      "learnerEmail": "cert-blockchain-1795437096406@edubchain.local",
+      "certificateId": "af826926-617e-4b5b-ad6d-8c279b9608b5",
+      "wallet": "0xa1c4c41f6c7167edb460375db5e7f2ce47a031b7",
+      "quizScore": 100,
+      "status": "confirmed",
+      "issueTx": "0x49946d60f4b73f252d6a98e2d5ad07237cd609bee420cafed03989fd865d2131",
+      "tokenId": "85538773960757490612245506492688780291412707632279471555777599566446330392806",
+      "locked": true,
+      "owner": "0xa1c4c41f6c7167edb460375db5e7f2ce47a031b7"
+    },
+    {
+      "courseTitle": "Solidity thực chiến: Viết Smart Contract an toàn",
+      "learnerName": "Học viên Solidity Demo",
+      "learnerEmail": "cert-solidity-1795437096406@edubchain.local",
+      "certificateId": "816f706e-0fe5-47b7-8b59-d3a746dcb959",
+      "wallet": "0xda88f9870e8fa1b2fc51e8a276f8f5f25c4add32",
+      "quizScore": 100,
+      "status": "revoked",
+      "issueTx": "0x9015a7ec29625358a0da8270d5f257bea24a16e08793412f0feb0f02816aff96",
+      "tokenId": "104012439618478137421268961822711875761922774664357199552069825369529818862629",
+      "locked": true,
+      "owner": "0xda88f9870e8fa1b2fc51e8a276f8f5f25c4add32",
+      "revokeTx": "0x95f78e64ab5c7be8284d753f05898ebd2313c1a16b7f9a7b9aed256189cc3888",
+      "revokedOwner": "0xda88f9870e8fa1b2fc51e8a276f8f5f25c4add32",
+      "revokedLocked": true
+    },
+    {
+      "courseTitle": "Xây dựng DApp với Next.js và Ethereum",
+      "learnerName": "Học viên DApp Demo",
+      "learnerEmail": "cert-dapp-1795437096406@edubchain.local",
+      "certificateId": "13461571-d695-4616-8b24-711ce3dcc3d8",
+      "wallet": "0xecec6316f5496ed946a75449ab143bf57b940002",
+      "quizScore": 100,
+      "status": "confirmed",
+      "issueTx": "0xa7e57fd1262b956a2a8ef8e9471a777a2964239f5cc4cf5086c28ec2647f16f3",
+      "tokenId": "31841278310797910969680616134885457502538882895546475320184945625573439128920",
+      "locked": true,
+      "owner": "0xecec6316f5496ed946a75449ab143bf57b940002"
+    },
+    {
+      "courseTitle": "Bảo mật Web3 và quản lý tài sản số",
+      "learnerName": "Học viên Bảo mật Demo",
+      "learnerEmail": "cert-security-1795437096406@edubchain.local",
+      "certificateId": "fb5e079f-6249-4b40-a290-1fe6f9b41817",
+      "wallet": "0xc169ab7b50fa705f3fd8f1b8414b4d35165bf95a",
+      "quizScore": 100,
+      "status": "confirmed",
+      "issueTx": "0x5c876c0ab8549268ae6177f4ef5c2f95b6ab809d7a8ca5373ce1a8be11bc4e91",
+      "tokenId": "68723444392818332276236647839373160966274801880061195895865768185799563348531",
+      "locked": true,
+      "owner": "0xc169ab7b50fa705f3fd8f1b8414b4d35165bf95a"
+    }
+  ],
+  "phase": "passed",
+  "finishedAt": "2026-11-23T12:34:51.473Z"
+}

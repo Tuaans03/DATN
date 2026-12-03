@@ -1,0 +1,139 @@
+{
+  "chainId": 11155111,
+  "contract": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+  "databaseName": "edubchain_sepolia_test",
+  "startedAt": "2026-11-23T06:54:40.448Z",
+  "certificateId": "cc1923da-96ec-4f88-92a3-3ae86c669a8a",
+  "courseId": "82d4fd27-ecc4-470d-a5e6-de5969433ced",
+  "phase": "passed",
+  "issueTransaction": "0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2",
+  "issueEvidence": {
+    "hash": "0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2",
+    "to": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "issue",
+    "status": 1,
+    "blockNumber": 12194072,
+    "blockHash": "0x3b192f897427253c2e13cda30114c7fe11a176d2154de92c0a07562a7107f31d",
+    "confirmationsAtCheck": 2,
+    "event": {
+      "name": "CertificateIssued",
+      "address": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+      "logIndex": 555,
+      "certificateKey": "0x5926a4d8f5232ab874376852607babf581c6edac15c1b8465d31d07e10bb753b",
+      "digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+      "issuer": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "nftMint": {
+      "recipient": "0xd88Cb99C852e0B898e7CF0872b00fbF1C2eC71a6",
+      "tokenId": "40324121447937619199656618701273528526227147758385964701704344702034061784379",
+      "events": [
+        "Transfer",
+        "Locked"
+      ]
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2"
+  },
+  "nft": {
+    "tokenId": "40324121447937619199656618701273528526227147758385964701704344702034061784379",
+    "owner": "0xd88Cb99C852e0B898e7CF0872b00fbF1C2eC71a6",
+    "locked": true,
+    "transferRejected": true,
+    "metadataStatus": "VALID"
+  },
+  "validProof": {
+    "block_number": 12194072,
+    "chain_id": 11155111,
+    "chain_key": "0x5926a4d8f5232ab874376852607babf581c6edac15c1b8465d31d07e10bb753b",
+    "computed_digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+    "contract_address": "0xf5be3bb63c113c0976d05a82ce4d6fa46253b7bc",
+    "course_title": "Kiểm thử chứng chỉ Sepolia",
+    "digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+    "error": null,
+    "id": "cc1923da-96ec-4f88-92a3-3ae86c669a8a",
+    "integrity": true,
+    "issued_at": "2026-11-23T06:54:42Z",
+    "nft": {
+      "locked": true,
+      "owner": "0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6",
+      "token_uri": "data:application/json;base64,eyJuYW1lIjoiRWR1LUJjaGFpbiBDZXJ0aWZpY2F0ZSIsImRlc2NyaXB0aW9uIjoiRVJDLTcyMSAvIEVSQy01MTkyIG5vbi10cmFuc2ZlcmFibGUgbGVhcm5pbmcgY2VydGlmaWNhdGUuIENoZWNrIHJldm9jYXRpb24gYW5kIGNyZWRlbnRpYWwgZGlnZXN0IGJlZm9yZSByZWx5aW5nIG9uIGl0LiIsImltYWdlIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0k0TURBaUlHaGxhV2RvZEQwaU5UQXdJaUIyYVdWM1FtOTRQU0l3SURBZ09EQXdJRFV3TUNJK1BISmxZM1FnZDJsa2RHZzlJamd3TUNJZ2FHVnBaMmgwUFNJMU1EQWlJSEo0UFNJeU5DSWdabWxzYkQwaUl6TXdNak0wWkNJdlBqeHlaV04wSUhnOUlqSTBJaUI1UFNJeU5DSWdkMmxrZEdnOUlqYzFNaUlnYUdWcFoyaDBQU0kwTlRJaUlISjRQU0l4TmlJZ1ptbHNiRDBpYm05dVpTSWdjM1J5YjJ0bFBTSWpZMlJsTlRrMElpOCtQSFJsZUhRZ2VEMGlOakFpSUhrOUlqa3dJaUJtYVd4c1BTSWpZMlJsTlRrMElpQm1iMjUwTFdaaGJXbHNlVDBpYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzF6YVhwbFBTSXlOaUkrUlVSVkxVSkRTRUZKVGlBdklGTlBWVXhDVDFWT1JDQkRSVkpVU1VaSlEwRlVSVHd2ZEdWNGRENDhkR1Y0ZENCNFBTSTJNQ0lnZVQwaU1qSXdJaUJtYVd4c1BTSjNhR2wwWlNJZ1ptOXVkQzFtWVcxcGJIazlJbk5oYm5NdGMyVnlhV1lpSUdadmJuUXRjMmw2WlQwaU5EUWlQbFpGVWtsR1NVRkNURVVnVEVWQlVrNUpUa2M4TDNSbGVIUStQSFJsZUhRZ2VEMGlOakFpSUhrOUlqTXdNQ0lnWm1sc2JEMGlJMk5rWlRVNU5DSWdabTl1ZEMxbVlXMXBiSGs5SW5OaGJuTXRjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlNamdpUGxaQlRFbEVJQzhnVGs5T0xWUlNRVTVUUmtWU1FVSk1SVHd2ZEdWNGRENDhkR1Y0ZENCNFBTSTJNQ0lnZVQwaU16ZzFJaUJtYVd4c1BTSWpZekZpTm1RMUlpQm1iMjUwTFdaaGJXbHNlVDBpYlc5dWIzTndZV05sSWlCbWIyNTBMWE5wZW1VOUlqRXpJajR3ZURVNU1qWmhOR1E0WmpVeU16SmhZamczTkRNM05qZzFNall3TjJKaFltWTFPREZqTm1Wa1lXTXhOV014WWpnME5qVmtNekZrTURkbE1UQmlZamMxTTJJOEwzUmxlSFErUEM5emRtYysiLCJhdHRyaWJ1dGVzIjpbeyJ0cmFpdF90eXBlIjoiU3RhdHVzIiwidmFsdWUiOiJWQUxJRCJ9LHsidHJhaXRfdHlwZSI6IlN0YW5kYXJkIiwidmFsdWUiOiJFUkMtNTE5MiJ9LHsidHJhaXRfdHlwZSI6IkRpZ2VzdCIsInZhbHVlIjoiMHg2OGQ0NTBjMTM5YWQ0NTEwMjRmMmZhZjAwNGE3MWZiZTBhYjlkZWUyYzc5NzkzMDEwMTAwNmRiZTEzY2UyODRjIn1dfQ=="
+    },
+    "onchain": {
+      "confirmations": 2,
+      "digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+      "issued_at": 1795416900,
+      "issuer": "0x7f27bde4b3c9a322fc2fc8626b7c6341576603c2",
+      "revoked": false
+    },
+    "payload": "{\"version\":2,\"certificate_id\":\"cc1923da-96ec-4f88-92a3-3ae86c669a8a\",\"learner_ref\":\"ef162ab6f28d1d74e78bf1d2e0d29afe26ef5cd831109bd92dedbec181351688\",\"course_id\":\"82d4fd27-ecc4-470d-a5e6-de5969433ced\",\"course_title\":\"Kiểm thử chứng chỉ Sepolia\",\"score\":100,\"issued_at\":\"2026-11-23T06:54:42Z\",\"chain_id\":11155111,\"contract_address\":\"0xf5be3bb63c113c0976d05a82ce4d6fa46253b7bc\",\"recipient_address\":\"0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6\"}",
+    "recipient_address": "0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6",
+    "revoke_tx_hash": null,
+    "standard": "ERC-721 / ERC-5192",
+    "status": "confirmed",
+    "token_id": "40324121447937619199656618701273528526227147758385964701704344702034061784379",
+    "trusted_registry": true,
+    "tx_hash": "0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2",
+    "verification": "valid"
+  },
+  "revocationEvidence": {
+    "hash": "0x0f37007ddc760c6b05374f816e727747a5d8d7b716b91f24559ca584913e1d94",
+    "to": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "revoke",
+    "status": 1,
+    "blockNumber": 12194075,
+    "blockHash": "0x267f782d23f8b034679d77ce56ebbb56df8c34c525c9f899346b6d598cbb8027",
+    "confirmationsAtCheck": 2,
+    "event": {
+      "name": "CertificateRevoked",
+      "address": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+      "logIndex": 213,
+      "certificateKey": "0x5926a4d8f5232ab874376852607babf581c6edac15c1b8465d31d07e10bb753b",
+      "by": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0x0f37007ddc760c6b05374f816e727747a5d8d7b716b91f24559ca584913e1d94"
+  },
+  "revocationTransaction": "0x0f37007ddc760c6b05374f816e727747a5d8d7b716b91f24559ca584913e1d94",
+  "revokedNft": {
+    "tokenId": "40324121447937619199656618701273528526227147758385964701704344702034061784379",
+    "owner": "0xd88Cb99C852e0B898e7CF0872b00fbF1C2eC71a6",
+    "locked": true,
+    "transferRejected": true,
+    "metadataStatus": "REVOKED"
+  },
+  "revokedProof": {
+    "block_number": 12194075,
+    "chain_id": 11155111,
+    "chain_key": "0x5926a4d8f5232ab874376852607babf581c6edac15c1b8465d31d07e10bb753b",
+    "computed_digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+    "contract_address": "0xf5be3bb63c113c0976d05a82ce4d6fa46253b7bc",
+    "course_title": "Kiểm thử chứng chỉ Sepolia",
+    "digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+    "error": null,
+    "id": "cc1923da-96ec-4f88-92a3-3ae86c669a8a",
+    "integrity": true,
+    "issued_at": "2026-11-23T06:54:42Z",
+    "nft": {
+      "locked": true,
+      "owner": "0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6",
+      "token_uri": "data:application/json;base64,eyJuYW1lIjoiRWR1LUJjaGFpbiBDZXJ0aWZpY2F0ZSIsImRlc2NyaXB0aW9uIjoiRVJDLTcyMSAvIEVSQy01MTkyIG5vbi10cmFuc2ZlcmFibGUgbGVhcm5pbmcgY2VydGlmaWNhdGUuIENoZWNrIHJldm9jYXRpb24gYW5kIGNyZWRlbnRpYWwgZGlnZXN0IGJlZm9yZSByZWx5aW5nIG9uIGl0LiIsImltYWdlIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0k0TURBaUlHaGxhV2RvZEQwaU5UQXdJaUIyYVdWM1FtOTRQU0l3SURBZ09EQXdJRFV3TUNJK1BISmxZM1FnZDJsa2RHZzlJamd3TUNJZ2FHVnBaMmgwUFNJMU1EQWlJSEo0UFNJeU5DSWdabWxzYkQwaUl6TXdNak0wWkNJdlBqeHlaV04wSUhnOUlqSTBJaUI1UFNJeU5DSWdkMmxrZEdnOUlqYzFNaUlnYUdWcFoyaDBQU0kwTlRJaUlISjRQU0l4TmlJZ1ptbHNiRDBpYm05dVpTSWdjM1J5YjJ0bFBTSWpZMlJsTlRrMElpOCtQSFJsZUhRZ2VEMGlOakFpSUhrOUlqa3dJaUJtYVd4c1BTSWpZMlJsTlRrMElpQm1iMjUwTFdaaGJXbHNlVDBpYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzF6YVhwbFBTSXlOaUkrUlVSVkxVSkRTRUZKVGlBdklGTlBWVXhDVDFWT1JDQkRSVkpVU1VaSlEwRlVSVHd2ZEdWNGRENDhkR1Y0ZENCNFBTSTJNQ0lnZVQwaU1qSXdJaUJtYVd4c1BTSjNhR2wwWlNJZ1ptOXVkQzFtWVcxcGJIazlJbk5oYm5NdGMyVnlhV1lpSUdadmJuUXRjMmw2WlQwaU5EUWlQbFpGVWtsR1NVRkNURVVnVEVWQlVrNUpUa2M4TDNSbGVIUStQSFJsZUhRZ2VEMGlOakFpSUhrOUlqTXdNQ0lnWm1sc2JEMGlJMk5rWlRVNU5DSWdabTl1ZEMxbVlXMXBiSGs5SW5OaGJuTXRjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlNamdpUGxKRlZrOUxSVVFnTHlCT1QwNHRWRkpCVGxOR1JWSkJRa3hGUEM5MFpYaDBQangwWlhoMElIZzlJall3SWlCNVBTSXpPRFVpSUdacGJHdzlJaU5qTVdJMlpEVWlJR1p2Ym5RdFptRnRhV3g1UFNKdGIyNXZjM0JoWTJVaUlHWnZiblF0YzJsNlpUMGlNVE1pUGpCNE5Ua3lObUUwWkRobU5USXpNbUZpT0RjME16YzJPRFV5TmpBM1ltRmlaalU0TVdNMlpXUmhZekUxWXpGaU9EUTJOV1F6TVdRd04yVXhNR0ppTnpVellqd3ZkR1Y0ZEQ0OEwzTjJaejQ9IiwiYXR0cmlidXRlcyI6W3sidHJhaXRfdHlwZSI6IlN0YXR1cyIsInZhbHVlIjoiUkVWT0tFRCJ9LHsidHJhaXRfdHlwZSI6IlN0YW5kYXJkIiwidmFsdWUiOiJFUkMtNTE5MiJ9LHsidHJhaXRfdHlwZSI6IkRpZ2VzdCIsInZhbHVlIjoiMHg2OGQ0NTBjMTM5YWQ0NTEwMjRmMmZhZjAwNGE3MWZiZTBhYjlkZWUyYzc5NzkzMDEwMTAwNmRiZTEzY2UyODRjIn1dfQ=="
+    },
+    "onchain": {
+      "confirmations": 2,
+      "digest": "0x68d450c139ad451024f2faf004a71fbe0ab9dee2c797930101006dbe13ce284c",
+      "issued_at": 1795416900,
+      "issuer": "0x7f27bde4b3c9a322fc2fc8626b7c6341576603c2",
+      "revoked": true
+    },
+    "payload": "{\"version\":2,\"certificate_id\":\"cc1923da-96ec-4f88-92a3-3ae86c669a8a\",\"learner_ref\":\"ef162ab6f28d1d74e78bf1d2e0d29afe26ef5cd831109bd92dedbec181351688\",\"course_id\":\"82d4fd27-ecc4-470d-a5e6-de5969433ced\",\"course_title\":\"Kiểm thử chứng chỉ Sepolia\",\"score\":100,\"issued_at\":\"2026-11-23T06:54:42Z\",\"chain_id\":11155111,\"contract_address\":\"0xf5be3bb63c113c0976d05a82ce4d6fa46253b7bc\",\"recipient_address\":\"0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6\"}",
+    "recipient_address": "0xd88cb99c852e0b898e7cf0872b00fbf1c2ec71a6",
+    "revoke_tx_hash": "0x0f37007ddc760c6b05374f816e727747a5d8d7b716b91f24559ca584913e1d94",
+    "standard": "ERC-721 / ERC-5192",
+    "status": "revoked",
+    "token_id": "40324121447937619199656618701273528526227147758385964701704344702034061784379",
+    "trusted_registry": true,
+    "tx_hash": "0x899e15f6edb8c17f2a2f67717adee37a063fdcc35b0bc640cc51ef4fb1dedec2",
+    "verification": "revoked"
+  },
+  "finishedAt": "2026-11-23T06:55:53.120Z"
+}

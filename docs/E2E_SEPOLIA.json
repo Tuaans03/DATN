@@ -1,0 +1,71 @@
+{
+  "chainId": 11155111,
+  "contractAddress": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+  "certificateId": "95a89dc5-ef07-40cc-aecf-ed1469d4ad6d",
+  "testType": "Browser UI → Next.js API proxy → Rust API → PostgreSQL outbox → Sepolia Smart Contract",
+  "database": "edubchain_sepolia_test",
+  "phase": "passed",
+  "verifiedAt": "2026-10-30T04:25:28.493Z",
+  "stepsPassed": [
+    "register in UI",
+    "enroll in UI",
+    "complete lesson in UI",
+    "submit quiz in UI: 100/100",
+    "request certificate in UI",
+    "UI shows valid certificate",
+    "receipt/calldata/canonical block/event validated against Sepolia",
+    "instructor requests revocation in UI",
+    "UI shows revoked with both transaction links",
+    "revoke calldata and CertificateRevoked log checked on Sepolia"
+  ],
+  "validBeforeRevocation": true,
+  "issue": {
+    "hash": "0xa8d57844239b12a04aeb8cc6599571352ca30c656a8f5a40524f2d4479b40586",
+    "to": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "issue",
+    "status": 1,
+    "blockNumber": 12024269,
+    "blockHash": "0xa956e6b05d35044d06a6a964414bfce6e8b9309f7297454f191256978307890c",
+    "confirmationsAtCheck": 7,
+    "event": {
+      "name": "CertificateIssued",
+      "address": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+      "logIndex": 146,
+      "certificateKey": "0x28f9ba90298f25f2afbb136b91e79c126af94175eb06b5bf5bf2866f46bb1818",
+      "digest": "0x0f846993dcfec74d84d087fabf3a11e1eee9206af6f3675eb8638c834b80954a",
+      "issuer": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0xa8d57844239b12a04aeb8cc6599571352ca30c656a8f5a40524f2d4479b40586"
+  },
+  "screenshots": {
+    "valid": "evidence/sepolia-ui-valid.jpg",
+    "revoked": "evidence/sepolia-ui-revoked.jpg"
+  },
+  "finishedAt": "2026-10-30T04:26:42.359Z",
+  "finalVerification": "revoked",
+  "revocation": {
+    "hash": "0xd7ec692fc9f4c11c748d9326ea6d2b4d87542d49ae68fbc6172c44f79c64ac4e",
+    "to": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "revoke",
+    "status": 1,
+    "blockNumber": 12024278,
+    "blockHash": "0x8e3cb4864d0e4d0e0c20193161718ad12b2d3df5c7b19f6ebcbf4baf6c293e38",
+    "confirmationsAtCheck": 4,
+    "event": {
+      "name": "CertificateRevoked",
+      "address": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+      "logIndex": 143,
+      "certificateKey": "0x28f9ba90298f25f2afbb136b91e79c126af94175eb06b5bf5bf2866f46bb1818",
+      "by": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0xd7ec692fc9f4c11c748d9326ea6d2b4d87542d49ae68fbc6172c44f79c64ac4e"
+  },
+  "finalOnchain": {
+    "digest": "0x0f846993dcfec74d84d087fabf3a11e1eee9206af6f3675eb8638c834b80954a",
+    "issuer": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "revoked": true
+  },
+  "negativeCheck": "A real issue transaction with an incorrect certificate key was rejected"
+}

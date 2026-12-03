@@ -1,0 +1,22 @@
+{
+  "name": "edu-bchain",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix FE run dev",
+    "build": "npm --prefix FE run build",
+    "typecheck": "npm --prefix FE run typecheck",
+    "test:contracts": "npm --prefix SC test",
+    "compile:contracts": "npm --prefix SC run compile",
+    "test:api": "cd BE && cargo test",
+    "test:chain-flow": "node SC/scripts/test-flow.mjs",
+    "test:sepolia": "npm --prefix SC run test:sepolia",
+    "check:env": "npm --prefix SC run check:env",
+    "demo:certificate": "npm --prefix SC run demo:certificate",
+    "seed:courses": "node scripts/seed-courses.mjs",
+    "seed:course-activity": "node scripts/seed-course-activity.mjs",
+    "seed:reviews": "node scripts/seed-reviews.mjs",
+    "mint:course-certificates": "npm --prefix SC run mint:course-certificates",
+    "paid-course-demo": "npm --prefix SC run paid-course-demo"
+  }
+}

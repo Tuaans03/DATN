@@ -1,0 +1,13 @@
+{
+  "chainId": 11155111,
+  "address": "0xf2eCf86615F48799165282f94A919EC3c378e6Aa",
+  "owner": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+  "symbol": "EDU",
+  "decimals": 18,
+  "initialSupply": "1000000000000000000000000",
+  "transactionHash": "0x3f33f9f58b5b790c4f5661dab9fd336cf0888aa5b5346ba052558e9b995c2c84",
+  "compiler": "0.8.38+commit.1835d247.Emscripten.clang",
+  "status": "confirmed",
+  "blockNumber": 12195840,
+  "blockHash": "0xfb64a70ad41703ac8a03f32a11f59ddd560596f58144b589e42e8b255df01e9b"
+}

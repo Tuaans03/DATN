@@ -1,0 +1,36 @@
+{
+  "chainId": 11155111,
+  "network": "Ethereum Sepolia",
+  "contractAddress": "0xc3c448F306E95133Eb9863627de55D3DE2Cbbe4E",
+  "owner": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+  "compiler": "0.8.38+commit.1835d247.Emscripten.clang",
+  "verifiedAt": "2026-10-30T04:19:54.839Z",
+  "certificateId": "67c46774-a310-46c6-9ca9-5735a92922ab",
+  "testDatabase": "edubchain_sepolia_test",
+  "result": "passed",
+  "verifiedValidBeforeRevocation": true,
+  "finalVerification": "revoked",
+  "transactions": {
+    "deployment": {
+      "hash": "0x04d0cc4ae59a0ce377b88c30cbca32aba728a9831370bb7d207d461f5cb2409f",
+      "blockNumber": 12024233,
+      "status": 1,
+      "confirmationsAtCheck": 15,
+      "explorer": "https://sepolia.etherscan.io/tx/0x04d0cc4ae59a0ce377b88c30cbca32aba728a9831370bb7d207d461f5cb2409f"
+    },
+    "issue": {
+      "hash": "0x91275142bab4fe7dc33b0a9a90875ab9ffaf6a69e0d774460558db48b2dd5697",
+      "blockNumber": 12024241,
+      "status": 1,
+      "confirmationsAtCheck": 7,
+      "explorer": "https://sepolia.etherscan.io/tx/0x91275142bab4fe7dc33b0a9a90875ab9ffaf6a69e0d774460558db48b2dd5697"
+    },
+    "revocation": {
+      "hash": "0x72810df84ffc95a20e422722700b1e2c80fe39b977e3717c08abca4d5f54837b",
+      "blockNumber": 12024244,
+      "status": 1,
+      "confirmationsAtCheck": 4,
+      "explorer": "https://sepolia.etherscan.io/tx/0x72810df84ffc95a20e422722700b1e2c80fe39b977e3717c08abca4d5f54837b"
+    }
+  }
+}

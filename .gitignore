@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+BE/target/
+SC/artifacts/
+SC/deployments/*.json
+.DS_Store
+*.log
+playwright-report/
+test-results/
+*.tsbuildinfo

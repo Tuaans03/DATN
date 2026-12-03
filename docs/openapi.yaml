@@ -1,0 +1,1542 @@
+openapi: 3.1.0
+info:
+  title: Edu-Bchain API
+  version: 1.1.0
+  description: |
+    API Rust Axum cho nền tảng học trực tuyến Edu-Bchain.
+    Xác thực bằng cookie phiên HttpOnly `edu_session`. Trình duyệt gọi cùng origin
+    qua Route Handler Next.js; CLI có thể gọi trực tiếp `http://127.0.0.1:8080/api`.
+servers:
+  - url: http://127.0.0.1:8080/api
+    description: Local development
+tags:
+  - name: Auth
+  - name: Profile
+  - name: Wallet
+  - name: Courses
+  - name: Learning
+  - name: Certificates
+  - name: Management
+  - name: Admin
+  - name: Public
+security:
+  - cookieAuth: []
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: edu_session
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    Ok:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+    Id:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string
+          format: uuid
+    PageMeta:
+      type: object
+      required: [total, page, limit]
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+    User:
+      type: object
+      required: [id, email, name, role, active]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [student, instructor, admin]
+        active:
+          type: boolean
+    UserPage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/User'
+    Credentials:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    Registration:
+      type: object
+      required: [email, password, name]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        name:
+          type: string
+    CourseInput:
+      type: object
+      required: [title, description, category, level, pass_score]
+      properties:
+        title:
+          type: string
+          minLength: 4
+          maxLength: 160
+        description:
+          type: string
+          minLength: 10
+          maxLength: 10000
+        category:
+          type: string
+          minLength: 2
+          maxLength: 60
+        level:
+          type: string
+          minLength: 2
+          maxLength: 50
+        pass_score:
+          type: integer
+          minimum: 1
+          maximum: 100
+        price_tokens:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          description: 0 means free; otherwise paid in EDU tokens.
+    Course:
+      allOf:
+        - $ref: '#/components/schemas/CourseInput'
+        - type: object
+          required: [id, instructor_id, published]
+          properties:
+            id:
+              type: string
+              format: uuid
+            instructor_id:
+              type: string
+              format: uuid
+            instructor_name:
+              type: string
+            published:
+              type: boolean
+            lesson_count:
+              type: integer
+            student_count:
+              type: integer
+            rating_average:
+              type: [number, 'null']
+            rating_count:
+              type: integer
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+        reviewer_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ReviewPage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/Review'
+            average:
+              type: number
+            distribution:
+              type: object
+              additionalProperties:
+                type: integer
+    LessonInput:
+      type: object
+      required: [title, content, position]
+      properties:
+        title:
+          type: string
+          minLength: 2
+          maxLength: 160
+        content:
+          type: string
+          minLength: 10
+          maxLength: 50000
+        video_url:
+          type: [string, 'null']
+          description: HTTPS URL, optional
+        position:
+          type: integer
+          minimum: 1
+          maximum: 10000
+    Lesson:
+      allOf:
+        - $ref: '#/components/schemas/LessonInput'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            course_id:
+              type: string
+              format: uuid
+            completed:
+              type: boolean
+    QuestionInput:
+      type: object
+      required: [prompt, options, correct_index]
+      properties:
+        prompt:
+          type: string
+          minLength: 4
+          maxLength: 2000
+        options:
+          type: array
+          minItems: 2
+          maxItems: 6
+          items:
+            type: string
+        correct_index:
+          type: integer
+          minimum: 0
+    Question:
+      allOf:
+        - $ref: '#/components/schemas/QuestionInput'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            course_id:
+              type: string
+              format: uuid
+    QuizQuestion:
+      type: object
+      required: [id, prompt, options]
+      properties:
+        id:
+          type: string
+          format: uuid
+        prompt:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+    Submission:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: object
+          additionalProperties:
+            type: integer
+    QuizResult:
+      type: object
+      required: [id, score, passed, attempts_remaining]
+      properties:
+        id:
+          type: string
+          format: uuid
+        score:
+          type: integer
+        passed:
+          type: boolean
+        attempts_remaining:
+          type: integer
+    Certificate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        course_title:
+          type: string
+        score:
+          type: integer
+        issued_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [queued, submitted, confirmed, revocation_pending, revoked, failed]
+        tx_hash:
+          type: [string, 'null']
+        revoke_tx_hash:
+          type: [string, 'null']
+        contract_address:
+          type: string
+        recipient_address:
+          type: [string, 'null']
+        token_id_hex:
+          type: string
+    CertificatePage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/Certificate'
+    Wallet:
+      type: object
+      properties:
+        wallet:
+          oneOf:
+            - type: 'null'
+            - type: object
+              properties:
+                address:
+                  type: string
+                verified_at:
+                  type: string
+                  format: date-time
+        chain_id:
+          type: integer
+          enum: [11155111]
+    Challenge:
+      type: object
+      required: [challenge_id, message, expires_at]
+      properties:
+        challenge_id:
+          type: string
+          format: uuid
+        message:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+    Proof:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_title:
+          type: string
+        issued_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+        verification:
+          type: string
+          enum: [valid, tampered, revoked, pending, not_on_chain, unavailable, untrusted_registry]
+        payload:
+          type: string
+        digest:
+          type: string
+        computed_digest:
+          type: string
+        integrity:
+          type: boolean
+        trusted_registry:
+          type: boolean
+        chain_key:
+          type: string
+        chain_id:
+          type: integer
+        contract_address:
+          type: string
+        tx_hash:
+          type: [string, 'null']
+        revoke_tx_hash:
+          type: [string, 'null']
+        recipient_address:
+          type: [string, 'null']
+        token_id:
+          type: [string, 'null']
+        standard:
+          type: string
+        onchain:
+          type: [object, 'null']
+        nft:
+          type: [object, 'null']
+        error:
+          type: [string, 'null']
+    SystemHealth:
+      type: object
+      properties:
+        chain:
+          type: object
+        worker:
+          type: [object, 'null']
+        stats:
+          type: object
+        config:
+          type: object
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        certificate_id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [issue, revoke]
+        state:
+          type: string
+          enum: [queued, submitted, done, failed]
+        attempts:
+          type: integer
+        last_error:
+          type: [string, 'null']
+        tx_hash:
+          type: [string, 'null']
+        course_title:
+          type: string
+        learner_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    JobPage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/Job'
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        link:
+          type: [string, 'null']
+        read_at:
+          type: [string, 'null']
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+    NotificationPage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/Notification'
+            unread:
+              type: integer
+    PublicStats:
+      type: object
+      properties:
+        courses:
+          type: integer
+        lessons:
+          type: integer
+        students:
+          type: integer
+        certificates:
+          type: integer
+        certificates_confirmed:
+          type: integer
+    Analytics:
+      type: object
+      properties:
+        totals:
+          type: object
+        pass_rate:
+          type: integer
+        courses:
+          type: array
+          items:
+            type: object
+        monthly:
+          type: array
+          items:
+            type: object
+    QuizReview:
+      type: object
+      properties:
+        attempt_id:
+          type: string
+          format: uuid
+        score:
+          type: integer
+        passed:
+          type: boolean
+        pass_score:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        attempts_remaining:
+          type: integer
+        questions:
+          type: array
+          items:
+            type: object
+paths:
+  /health:
+    get:
+      tags: [Public]
+      summary: Health check
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  chain_id:
+                    type: integer
+  /public/stats:
+    get:
+      tags: [Public]
+      summary: Public platform counters
+      security: []
+      responses:
+        '200':
+          description: Counters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicStats'
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a student account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      responses:
+        '200':
+          description: User + session cookie
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '409':
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+      responses:
+        '200':
+          description: User + session cookie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Invalid credentials
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout current session
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok'
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Not logged in
+  /my/profile:
+    put:
+      tags: [Profile]
+      summary: Update display name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+      responses:
+        '200':
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /my/password:
+    put:
+      tags: [Profile]
+      summary: Change password and rotate session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password:
+                  type: string
+                new_password:
+                  type: string
+                  minLength: 10
+                  maxLength: 128
+      responses:
+        '200':
+          description: Updated user + new session cookie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Wrong current password or invalid new password
+  /my/notifications:
+    get:
+      tags: [Profile]
+      summary: Current user notifications
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Page of notifications
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPage'
+  /my/notifications/unread-count:
+    get:
+      tags: [Profile]
+      summary: Unread notification count
+      responses:
+        '200':
+          description: Count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  unread:
+                    type: integer
+  /my/notifications/read-all:
+    post:
+      tags: [Profile]
+      summary: Mark all notifications read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok'
+  /my/notifications/{id}/read:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Profile]
+      summary: Mark one notification read
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Notification not found for this user
+  /my/wallet:
+    get:
+      tags: [Wallet]
+      summary: Linked wallet of current student
+      responses:
+        '200':
+          description: Wallet or null
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wallet'
+  /my/wallet/challenge:
+    post:
+      tags: [Wallet]
+      summary: Create a one-time EIP-191 linking challenge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [address]
+              properties:
+                address:
+                  type: string
+      responses:
+        '200':
+          description: Challenge
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Challenge'
+  /my/wallet/verify:
+    post:
+      tags: [Wallet]
+      summary: Verify wallet signature
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challenge_id, signature]
+              properties:
+                challenge_id:
+                  type: string
+                  format: uuid
+                signature:
+                  type: string
+      responses:
+        '200':
+          description: Verified wallet
+        '400':
+          description: Invalid or expired challenge
+        '409':
+          description: Wallet already linked to another account
+  /courses:
+    get:
+      tags: [Courses]
+      summary: List published courses, or managed courses with manage=true
+      security: []
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: manage
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+    post:
+      tags: [Courses]
+      summary: Create a draft course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '200':
+          description: Created id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+  /courses/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Courses]
+      summary: Course detail
+      security: []
+      responses:
+        '200':
+          description: Course detail
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  course:
+                    $ref: '#/components/schemas/Course'
+                  lessons:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Lesson'
+                  enrolled:
+                    type: boolean
+                  can_manage:
+                    type: boolean
+                  wishlisted:
+                    type: boolean
+                  attempts:
+                    type: array
+                    items:
+                      type: object
+                  certificate:
+                    oneOf:
+                      - type: 'null'
+                      - $ref: '#/components/schemas/Certificate'
+    put:
+      tags: [Courses]
+      summary: Update draft course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/price:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [Courses]
+      summary: Update token price (also works for published courses)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [price_tokens]
+              properties:
+                price_tokens:
+                  type: integer
+                  minimum: 0
+                  maximum: 1000000
+      responses:
+        '200':
+          description: OK
+  /token/info:
+    get:
+      tags: [Public]
+      summary: Configured EDU token and treasury
+      security: []
+      responses:
+        '200':
+          description: Token info or configured=false
+  /courses/{id}/publish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Courses]
+      summary: Publish or hide a course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [published]
+              properties:
+                published:
+                  type: boolean
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/lessons:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Courses]
+      summary: Add a lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonInput'
+      responses:
+        '200':
+          description: Created id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+  /lessons/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Learning]
+      summary: Read a lesson (enrolled student or course manager)
+      responses:
+        '200':
+          description: Lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+    put:
+      tags: [Courses]
+      summary: Update a lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonInput'
+      responses:
+        '200':
+          description: OK
+    delete:
+      tags: [Courses]
+      summary: Delete a lesson from a draft without enrollments
+      responses:
+        '200':
+          description: OK
+  /lessons/{id}/complete:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Learning]
+      summary: Mark lesson complete (idempotent)
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/questions:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Courses]
+      summary: List questions with correct answers (manager only)
+      responses:
+        '200':
+          description: Questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Question'
+    post:
+      tags: [Courses]
+      summary: Add a question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionInput'
+      responses:
+        '200':
+          description: Created id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+  /questions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [Courses]
+      summary: Update a question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionInput'
+      responses:
+        '200':
+          description: OK
+    delete:
+      tags: [Courses]
+      summary: Delete a question from a draft without enrollments
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/enroll:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Learning]
+      summary: Enroll as student
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payment_tx_hash:
+                  type: string
+                  description: Required for paid courses; Sepolia tx hash of the EDU transfer to treasury.
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/quiz:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Learning]
+      summary: Get quiz questions without correct answers
+      responses:
+        '200':
+          description: Questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuizQuestion'
+    post:
+      tags: [Learning]
+      summary: Submit quiz
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submission'
+      responses:
+        '200':
+          description: Result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizResult'
+  /courses/{id}/quiz/review:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Learning]
+      summary: Review the latest attempt after passing or exhausting attempts
+      responses:
+        '200':
+          description: Snapshot with correct answers and selected options
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizReview'
+        '400':
+          description: No attempt, or retry attempts remain and the learner has not passed
+  /courses/{id}/reviews:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Courses]
+      summary: Public course reviews and rating summary
+      security: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Reviews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewPage'
+    post:
+      tags: [Courses]
+      summary: Create or update own review (enrolled student)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating, comment]
+              properties:
+                rating:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+                comment:
+                  type: string
+                  minLength: 3
+                  maxLength: 1000
+      responses:
+        '200':
+          description: Review
+    delete:
+      tags: [Courses]
+      summary: Delete own review
+      responses:
+        '200':
+          description: OK
+  /courses/{id}/wishlist:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Courses]
+      summary: Save course to wishlist
+      responses:
+        '200':
+          description: OK
+    delete:
+      tags: [Courses]
+      summary: Remove course from wishlist
+      responses:
+        '200':
+          description: OK
+  /my/wishlist:
+    get:
+      tags: [Courses]
+      summary: Current student saved courses
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /courses/{id}/students:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Management]
+      summary: Course learner progress
+      responses:
+        '200':
+          description: Learners
+  /my/learning:
+    get:
+      tags: [Learning]
+      summary: Current learner courses and progress
+      responses:
+        '200':
+          description: Courses
+  /my/certificates:
+    get:
+      tags: [Certificates]
+      summary: Current learner certificates
+      responses:
+        '200':
+          description: Certificates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Certificate'
+  /courses/{id}/certificate:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Certificates]
+      summary: Request a certificate (idempotent)
+      responses:
+        '200':
+          description: Certificate id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '503':
+          description: Registry not configured
+  /certificates/{id}/revoke:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Certificates]
+      summary: Request revocation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason:
+                  type: string
+                  minLength: 10
+                  maxLength: 1000
+      responses:
+        '200':
+          description: OK
+  /certificates/{id}/retry:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Certificates]
+      summary: Retry a failed blockchain job
+      responses:
+        '200':
+          description: OK
+  /verify/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Public]
+      summary: Public certificate verification
+      security: []
+      responses:
+        '200':
+          description: Proof
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proof'
+        '404':
+          description: Not found
+  /manage/overview:
+    get:
+      tags: [Management]
+      summary: Manager dashboard counters
+      responses:
+        '200':
+          description: Counters
+  /manage/certificates:
+    get:
+      tags: [Management]
+      summary: Certificates in managed courses
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CertificatePage'
+  /manage/system:
+    get:
+      tags: [Management]
+      summary: Chain, issuer, worker and queue health
+      responses:
+        '200':
+          description: Health snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemHealth'
+  /manage/analytics:
+    get:
+      tags: [Management]
+      summary: Course and learner analytics
+      responses:
+        '200':
+          description: Analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analytics'
+  /manage/jobs:
+    get:
+      tags: [Management]
+      summary: Blockchain jobs
+      parameters:
+        - name: state
+          in: query
+          schema:
+            type: string
+            enum: [queued, submitted, done, failed]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobPage'
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: List users
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPage'
+  /admin/users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [Admin]
+      summary: Update role and active status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role, active]
+              properties:
+                role:
+                  type: string
+                  enum: [student, instructor, admin]
+                active:
+                  type: boolean
+      responses:
+        '200':
+          description: OK
+  /admin/audit:
+    get:
+      tags: [Admin]
+      summary: Audit log
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: action
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Page
+  /admin/audit/export:
+    get:
+      tags: [Admin]
+      summary: Export audit log as CSV
+      parameters:
+        - name: action
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: CSV file
+          content:
+            text/csv:
+              schema:
+                type: string
+        '403':
+          description: Admin only

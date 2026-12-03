@@ -1,0 +1,29 @@
+{
+  "name": "edu-bchain-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy:sepolia": "node scripts/deploy.mjs",
+    "deploy:token:sepolia": "node scripts/deploy-token.mjs",
+    "set-issuer": "node scripts/set-issuer.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:sepolia": "node scripts/test-sepolia.mjs",
+    "demo:certificate": "node scripts/demo-certificate.mjs",
+    "mint:course-certificates": "node scripts/mint-course-certificates.mjs",
+    "paid-course-demo": "node scripts/paid-course-demo.mjs",
+    "check:env": "node scripts/check-env.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.16.0",
+    "solc": "0.8.38"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "pg": "^8.23.1"
+  }
+}

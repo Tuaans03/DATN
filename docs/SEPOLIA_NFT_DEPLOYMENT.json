@@ -1,0 +1,75 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "standard": "ERC-721 / ERC-5192",
+  "contractAddress": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+  "owner": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+  "compiler": "0.8.38+commit.1835d247.Emscripten.clang",
+  "deploymentTransaction": "0xf4a9bbccf3dd2066d88c93a02fccc2efada4b161e5f2a4749c7142840f494d3e",
+  "deploymentBlock": 12024890,
+  "result": "passed",
+  "certificateId": "7f5d6a17-b02a-4a52-ad75-690549c6cf61",
+  "nft": {
+    "tokenId": "75348521022254007070529102213725545621159377351403062002784778230149562026154",
+    "owner": "0xd7fF77aAC7a20B93e1da1ec5bf1f3850ceA9E6cc",
+    "locked": true,
+    "transferRejected": true,
+    "metadataStatus": "VALID"
+  },
+  "revokedNft": {
+    "tokenId": "75348521022254007070529102213725545621159377351403062002784778230149562026154",
+    "owner": "0xd7fF77aAC7a20B93e1da1ec5bf1f3850ceA9E6cc",
+    "locked": true,
+    "transferRejected": true,
+    "metadataStatus": "REVOKED"
+  },
+  "issue": {
+    "hash": "0x7623e7d70c009cec6abfd03b3bea3b21db6060f8c7efc6315065c2cd6e3e0c51",
+    "to": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "issue",
+    "status": 1,
+    "blockNumber": 12024898,
+    "blockHash": "0x0a7e2e17a8ea62e0334b7d5e2a697ade6c1ad66353eab2741035e9fa66a03527",
+    "confirmationsAtCheck": 21,
+    "event": {
+      "name": "CertificateIssued",
+      "address": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+      "logIndex": 245,
+      "certificateKey": "0xa695c068359e89b327bff0eeadeaa3ee49d114ff1ff7cbba156da0b4f7a4c8aa",
+      "digest": "0x09b07a56acf9c8f943564be422b63495de5dc542799d60ebc2de49a68f0facc4",
+      "issuer": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "nftMint": {
+      "recipient": "0xd7fF77aAC7a20B93e1da1ec5bf1f3850ceA9E6cc",
+      "tokenId": "75348521022254007070529102213725545621159377351403062002784778230149562026154",
+      "events": [
+        "Transfer",
+        "Locked"
+      ]
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0x7623e7d70c009cec6abfd03b3bea3b21db6060f8c7efc6315065c2cd6e3e0c51"
+  },
+  "revocation": {
+    "hash": "0xe80e48215c1aa9b9b97b7b644819c3741a3e022ba0dc537cfa9bb6f52fd928f2",
+    "to": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+    "from": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2",
+    "method": "revoke",
+    "status": 1,
+    "blockNumber": 12024901,
+    "blockHash": "0x0ce4eb9c21ee95282dc98a1748cf001c63b5478e801ab98fb26ea55066441108",
+    "confirmationsAtCheck": 2,
+    "event": {
+      "name": "CertificateRevoked",
+      "address": "0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc",
+      "logIndex": 258,
+      "certificateKey": "0xa695c068359e89b327bff0eeadeaa3ee49d114ff1ff7cbba156da0b4f7a4c8aa",
+      "by": "0x7F27BDe4B3C9A322fC2FC8626B7c6341576603c2"
+    },
+    "explorer": "https://sepolia.etherscan.io/tx/0xe80e48215c1aa9b9b97b7b644819c3741a3e022ba0dc537cfa9bb6f52fd928f2"
+  },
+  "validBeforeRevocation": "valid",
+  "finalVerification": "revoked",
+  "testDatabase": "edubchain_sepolia_test",
+  "finishedAt": "2026-10-30T06:32:11.894Z"
+}
