@@ -28,6 +28,10 @@ NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8080/ws
 
 Production để trống; frontend dùng `wss://<host>/ws` qua Caddy.
 
+## Deploy VPS dùng chung
+
+Xem [deploy/PROD.md](../deploy/PROD.md). Nếu 80/443 đã có Nginx của app khác, thêm `deploy/nginx-edubchain.conf` và dùng certbot; không chạy Caddy và không sửa app cũ.
+
 ## Caddy
 
 ```caddyfile

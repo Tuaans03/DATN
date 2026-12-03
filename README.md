@@ -64,6 +64,8 @@ make seed   # lần đầu
 make dev    # DB + API + web
 ```
 
+Triển khai demo lên VPS dùng chung (Nginx sẵn có, không đụng app khác): xem [deploy/PROD.md](deploy/PROD.md).
+
 Hoặc chạy toàn bộ bằng container:
 
 ```sh
