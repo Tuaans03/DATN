@@ -87,9 +87,18 @@ curl -s -b /tmp/admin.cookie http://127.0.0.1:8080/api/manage/scanner
 Không chạy service `caddy` nếu Nginx đang giữ 80/443. Thêm vhost riêng:
 
 ```sh
-cp deploy/nginx-edubchain.conf /etc/nginx/conf.d/edubchain.conf
+# 1. Bật vhost HTTP tạm để certbot giải challenge.
+cp deploy/nginx-edubchain-http.conf /etc/nginx/sites-available/edubchain
+ln -sf /etc/nginx/sites-available/edubchain /etc/nginx/sites-enabled/edubchain
 nginx -t && systemctl reload nginx
-certbot --nginx -d 163-223-211-178.sslip.io
+
+# 2. Xin cert (webroot dùng chung với app cũ).
+certbot certonly --webroot -w /var/www/letsencrypt \
+  -d 163-223-211-178.sslip.io --non-interactive --agree-tos \
+  --register-unsafely-without-email
+
+# 3. Thay bằng vhost HTTPS đầy đủ, route /ws thẳng Rust API.
+cp deploy/nginx-edubchain.conf /etc/nginx/sites-available/edubchain
 nginx -t && systemctl reload nginx
 ```
 
