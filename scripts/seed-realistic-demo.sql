@@ -30,6 +30,11 @@ UPDATE users SET headline='Kỹ sư Blockchain · Giảng viên Edu-Bchain',
   public_slug='nguyen-minh-anh',portfolio_public=true
 WHERE email='teacher@edubchain.local';
 
+INSERT INTO users (id,email,name,role,password_hash,email_verified,created_at)
+SELECT '00000000-0000-0000-0000-000000000105','hà.nguyen@edubchain.local','Nguyễn Thu Hà','admin',password_hash,true,now()-interval '300 days'
+FROM users WHERE email='admin@edubchain.local'
+ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,role='admin',email_verified=true;
+
 -- ---------- learners used for reviews and social proof ----------
 INSERT INTO users (id,email,name,role,password_hash,email_verified,created_at)
 SELECT v.id::uuid,v.email,v.name,'student',s.password_hash,true,now()-(v.days::int||' days')::interval
@@ -54,7 +59,7 @@ ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,role='student',email_verifi
 UPDATE courses c SET instructor_id=u.id,
   description=$desc$Khóa học nền tảng dành cho người mới: hiểu vì sao blockchain tồn tại, cách dữ liệu được xác thực, cách ví và chữ ký hoạt động, rồi đi đến smart contract, NFT và những giới hạn thực tế của công nghệ. Mỗi bài có ví dụ liên hệ với hệ thống chứng chỉ Edu-Bchain, giúp người học phân biệt rõ dữ liệu ngoài chuỗi và bằng chứng trên chuỗi.$desc$,
   cover_url='https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1600&q=80',
-  price_tokens=0,quiz_question_count=5,quiz_time_limit_minutes=20,randomize_questions=true,randomize_options=true,
+  price_tokens=199,quiz_question_count=5,quiz_time_limit_minutes=20,randomize_questions=true,randomize_options=true,
   pass_score=70,published=true,approval_status='approved',created_at=now()-interval '34 days'
 FROM users u WHERE c.title='Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh' AND u.email='teacher@edubchain.local';
 
@@ -89,6 +94,11 @@ FROM users u WHERE c.title='Nhập môn Blockchain' AND u.email='teacher@edubcha
 -- Hide the two thin legacy duplicates. They remain in the DB for old links.
 UPDATE courses SET published=false,approval_status='draft'
 WHERE title IN ('Smart Contract với Solidity','Phát triển ứng dụng Web3','Ứng dụng Blockchain trong giáo dục');
+
+DELETE FROM courses
+WHERE title IN ('Smart Contract với Solidity','Phát triển ứng dụng Web3') AND published=false;
+
+UPDATE users SET active=false WHERE email='anhdung.trinh@example.com';
 
 -- ---------- chapters ----------
 INSERT INTO course_sections (id,course_id,title,position)
@@ -223,3 +233,69 @@ FROM courses c, users u WHERE r.course_id=c.id AND r.user_id=u.id AND c.title='S
 
 UPDATE course_reviews r SET instructor_reply='Cảm ơn em. Checklist trong bài cuối có thể dùng trực tiếp cho buổi review nội bộ.',replied_at=now()-interval '5 days'
 FROM courses c, users u WHERE r.course_id=c.id AND r.user_id=u.id AND c.title='Bảo mật Web3 và quản lý tài sản số' AND u.email='haiyen.vu@example.com';
+
+
+-- ---------- verified EDU payments for revenue screens ----------
+INSERT INTO course_payments
+ (id,user_id,course_id,tx_hash,amount_tokens,token_address,payer_address,block_number,created_at,original_price_tokens,discount_tokens)
+SELECT gen_random_uuid(),u.id,c.id,
+  '0x'||md5('demo-payment-'||c.title||u.email),
+  c.price_tokens,'0xf2eCf86615F48799165282f94A919EC3c378e6Aa',
+  '0x'||substr(md5('demo-payer-'||u.email),1,40),
+  12262000+(abs(hashtext(u.email||c.title))%4000),
+  now()-(v.days||' days')::interval,c.price_tokens,0
+FROM (VALUES
+ ('Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','ngocanh.nguyen@example.com',68),
+ ('Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','minhtuan.do@example.com',54),
+ ('Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','haiyen.vu@example.com',39),
+ ('Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','giabao.hoang@example.com',21),
+ ('Solidity thực chiến: Viết Smart Contract an toàn','duchuy.tran@example.com',47),
+ ('Solidity thực chiến: Viết Smart Contract an toàn','thutrang.le@example.com',33),
+ ('Solidity thực chiến: Viết Smart Contract an toàn','quockhanh.pham@example.com',18),
+ ('Bảo mật Web3 và quản lý tài sản số','ngocanh.nguyen@example.com',26),
+ ('Bảo mật Web3 và quản lý tài sản số','minhtuan.do@example.com',11)
+) AS v(course_title,email,days)
+JOIN courses c ON c.title=v.course_title
+JOIN users u ON u.email=v.email
+ON CONFLICT (user_id,course_id) DO NOTHING;
+
+-- Spread and enrich the audit trail so the admin screen has a believable timeline.
+UPDATE audit_logs SET created_at=now()-((id%28)||' days')::interval
+WHERE created_at>now()-interval '1 day';
+
+INSERT INTO audit_logs (actor_id,action,entity_id,details,created_at)
+SELECT u.id,v.action,c.id,v.details::jsonb,now()-(v.days||' days')::interval
+FROM (VALUES
+ ('linh.pham@edubchain.local','course.created','Solidity thực chiến: Viết Smart Contract an toàn','{"lessons":12,"chapters":4}',31),
+ ('bao.tran@edubchain.local','course.cover_updated','Xây dựng DApp với Next.js và Ethereum','{"media":"cover"}',23),
+ ('mai.le@edubchain.local','course.published','Bảo mật Web3 và quản lý tài sản số','{"approval":"approved"}',12)
+) AS v(email,action,course_title,details,days)
+JOIN users u ON u.email=v.email
+JOIN courses c ON c.title=v.course_title
+WHERE NOT EXISTS (SELECT 1 FROM audit_logs a WHERE a.action=v.action AND a.entity_id=c.id);
+
+-- ---------- quiz attempts for realistic pass-rate analytics ----------
+INSERT INTO quiz_attempts (id,user_id,course_id,score,passed,snapshot,created_at,started_at,submitted_at,time_spent_seconds)
+SELECT v.id::uuid,u.id,c.id,v.score,v.score>=70,'{}'::jsonb,
+  now()-(v.days||' days')::interval,
+  now()-(v.days||' days')::interval-interval '22 minutes',
+  now()-(v.days||' days')::interval,
+  900+(v.score*3)
+FROM (VALUES
+ ('00000000-0000-0000-0000-000000000401','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','ngocanh.nguyen@example.com',100,41),
+ ('00000000-0000-0000-0000-000000000402','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','minhtuan.do@example.com',92,37),
+ ('00000000-0000-0000-0000-000000000403','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','haiyen.vu@example.com',88,33),
+ ('00000000-0000-0000-0000-000000000404','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','giabao.hoang@example.com',76,28),
+ ('00000000-0000-0000-0000-000000000405','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','duchuy.tran@example.com',72,24),
+ ('00000000-0000-0000-0000-000000000406','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','thutrang.le@example.com',64,20),
+ ('00000000-0000-0000-0000-000000000407','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','quockhanh.pham@example.com',58,16),
+ ('00000000-0000-0000-0000-000000000408','Blockchain căn bản: Từ sổ cái đến hợp đồng thông minh','thanhha.bui@example.com',96,11),
+ ('00000000-0000-0000-0000-000000000409','Nhập môn Blockchain','minhkhoa.ngo@example.com',100,18),
+ ('00000000-0000-0000-0000-000000000410','Nhập môn Blockchain','thaovy.dang@example.com',90,14),
+ ('00000000-0000-0000-0000-000000000411','Nhập môn Blockchain','anhdung.trinh@example.com',80,9),
+ ('00000000-0000-0000-0000-000000000412','Nhập môn Blockchain','phuongthao.mai@example.com',70,6),
+ ('00000000-0000-0000-0000-000000000413','Nhập môn Blockchain','ngocanh.nguyen@example.com',60,4)
+) AS v(id,course_title,email,score,days)
+JOIN courses c ON c.title=v.course_title
+JOIN users u ON u.email=v.email
+ON CONFLICT (id) DO NOTHING;
