@@ -1,0 +1,7 @@
+FROM debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY edu-bchain-api /usr/local/bin/edu-bchain-api
+EXPOSE 8080
+CMD ["edu-bchain-api"]
