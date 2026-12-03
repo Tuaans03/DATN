@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useMemo, useState, FormEvent } from 'react';
 import {
   Search,
   BookOpen,
@@ -34,9 +34,16 @@ import { useSession } from '@/components/session';
 import { useToast } from '@/components/toast';
 import QRCode from 'qrcode';
 
+function normalizeSearch(value: string) {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
 export function SearchScreen({ initial }: { initial: string }) {
   const [query, setQuery] = useState(initial);
-  const [term, setTerm] = useState(initial);
   const data = useLoad<{
     courses: Course[];
     lessons: { id: string; title: string; course_id: string; course_title: string }[];
@@ -45,13 +52,38 @@ export function SearchScreen({ initial }: { initial: string }) {
       name: string;
       headline: string | null;
       avatar_key: string | null;
+      avatar_url?: string | null;
       course_count: number;
     }[];
-  }>(term.trim().length >= 2 ? '/search?q=' + encodeURIComponent(term) : null);
+  }>('/search?q=');
+
+  const normalized = normalizeSearch(query.trim());
+  const filtered = useMemo(() => {
+    if (!data.data) return null;
+    if (!normalized) return data.data;
+    const match = (...values: (string | null | undefined)[]) =>
+      values.some((value) => value && normalizeSearch(value).includes(normalized));
+    return {
+      courses: data.data.courses.filter((course) =>
+        match(course.title, course.description, course.category, course.instructor_name),
+      ),
+      lessons: data.data.lessons.filter((lesson) =>
+        match(lesson.title, lesson.course_title),
+      ),
+      instructors: data.data.instructors.filter((instructor) =>
+        match(instructor.name, instructor.headline),
+      ),
+    };
+  }, [data.data, normalized]);
+
   function submit(e: FormEvent) {
     e.preventDefault();
-    setTerm(query);
   }
+
+  const total = filtered
+    ? filtered.courses.length + filtered.lessons.length + filtered.instructors.length
+    : 0;
+
   return (
     <>
       <PageTitle
@@ -66,21 +98,29 @@ export function SearchScreen({ initial }: { initial: string }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Ví dụ: blockchain, Solidity, chứng chỉ…"
           autoFocus
+          aria-label="Tìm khóa học, bài học hoặc giảng viên"
         />
-        <button className="button small-button">Tìm</button>
+        <button className="button small-button" type="submit">
+          Tìm
+        </button>
       </form>
+      <p className="search-hint" aria-live="polite">
+        {normalized
+          ? `${total} gợi ý cho “${query.trim()}” — cập nhật ngay khi bạn gõ.`
+          : 'Đang hiển thị toàn bộ khóa học, bài học và giảng viên. Gõ để lọc gợi ý.'}
+      </p>
       <Notice message={data.error} />
       {data.loading ? (
         <Loading />
-      ) : data.data ? (
+      ) : filtered ? (
         <div className="search-results">
           <section className="panel">
             <h2>
-              <BookOpen size={20} /> Khóa học
+              <BookOpen size={20} /> Khóa học ({filtered.courses.length})
             </h2>
-            {data.data.courses.length ? (
+            {filtered.courses.length ? (
               <div className="course-grid compact">
-                {data.data.courses.map((course, index) => (
+                {filtered.courses.map((course, index) => (
                   <CourseCard key={course.id} course={course} index={index} />
                 ))}
               </div>
@@ -90,11 +130,11 @@ export function SearchScreen({ initial }: { initial: string }) {
           </section>
           <section className="panel">
             <h2>
-              <GraduationCap size={20} /> Bài học
+              <GraduationCap size={20} /> Bài học ({filtered.lessons.length})
             </h2>
-            {data.data.lessons.length ? (
+            {filtered.lessons.length ? (
               <div className="simple-list">
-                {data.data.lessons.map((lesson) => (
+                {filtered.lessons.map((lesson) => (
                   <div className="simple-row" key={lesson.id}>
                     <div>
                       <strong>{lesson.title}</strong>
@@ -112,11 +152,11 @@ export function SearchScreen({ initial }: { initial: string }) {
           </section>
           <section className="panel">
             <h2>
-              <Users size={20} /> Giảng viên
+              <Users size={20} /> Giảng viên ({filtered.instructors.length})
             </h2>
-            {data.data.instructors.length ? (
+            {filtered.instructors.length ? (
               <div className="simple-list">
-                {data.data.instructors.map((instructor) => (
+                {filtered.instructors.map((instructor) => (
                   <div className="simple-row" key={instructor.id}>
                     <div>
                       <strong>{instructor.name}</strong>
@@ -137,7 +177,6 @@ export function SearchScreen({ initial }: { initial: string }) {
     </>
   );
 }
-
 export function NotesScreen() {
   const [tab, setTab] = useState<'notes' | 'bookmarks'>('notes');
   const notes = useLoad<Note[]>('/my/notes');

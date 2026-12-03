@@ -4051,8 +4051,13 @@ tr:last-child td {
 .recovery-box { background: #fff9e8; border: 1px solid #f0dfae; border-radius: 10px; padding: 13px; margin-top: 14px; }
 .recovery-box div { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .recovery-box code { background: #fff; border: 1px solid #eadfbf; border-radius: 5px; padding: 3px 7px; }
-.search-box.wide { max-width: 760px; margin-bottom: 22px; }
+.search-box.wide { max-width: 760px; margin-bottom: 8px; }
 .search-box.wide input { flex: 1; }
+.search-hint {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0 0 22px;
+}
 .search-results { display: flex; flex-direction: column; gap: 18px; }
 .course-grid.compact { grid-template-columns: repeat(3, 1fr); }
 .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
