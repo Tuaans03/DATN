@@ -113,7 +113,10 @@ Tạo thêm bộ khóa học demo đầy đủ (4 khóa, mỗi khóa 12 bài + 6
 npm run seed:courses
 npm run seed:course-activity
 npm run seed:reviews
+make seed-realistic   # ảnh bìa, 4 giảng viên, chương học, đánh giá và Q&A
 ```
+
+`make seed-realistic` đọc `be.env`/`BE/.env` để kết nối PostgreSQL; chạy lại nhiều lần vẫn idempotent.
 
 Cấp chứng chỉ thật cho 4 khóa mới (tùy chọn, dùng ETH Sepolia):
 

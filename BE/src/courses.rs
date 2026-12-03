@@ -60,7 +60,18 @@ pub async fn list(
     let admin = user.as_ref().is_some_and(|u| u.role == "admin");
     let search = q.q.unwrap_or_default();
     let search = auth::text(&search, 0, 100, "Từ khóa")?;
-    let rows:Vec<Value>=sqlx::query_scalar("SELECT row_to_json(t) FROM (SELECT c.id,c.title,c.description,c.category,c.level,c.published,c.approval_status,c.review_note,c.cover_key,c.pass_score,c.price_tokens,c.quiz_question_count,c.quiz_time_limit_minutes,c.randomize_questions,c.randomize_options,c.require_assignments,c.instructor_id,u.name AS instructor_name,(SELECT count(*) FROM lessons WHERE course_id=c.id) AS lesson_count,(SELECT count(*) FROM enrollments WHERE course_id=c.id) AS student_count,(SELECT round(avg(rating)::numeric,1) FROM course_reviews cr WHERE cr.course_id=c.id) AS rating_average,(SELECT count(*) FROM course_reviews cr WHERE cr.course_id=c.id) AS rating_count FROM courses c JOIN users u ON u.id=c.instructor_id WHERE (CASE WHEN $1 THEN ($2 OR c.instructor_id=$3) ELSE c.published END) AND (c.title ILIKE '%'||$4||'%' OR c.category ILIKE '%'||$4||'%') ORDER BY c.created_at DESC LIMIT 200) t").bind(managing).bind(admin).bind(uid).bind(search).fetch_all(&s.db).await?;
+    let mut rows:Vec<Value>=sqlx::query_scalar("SELECT row_to_json(t) FROM (SELECT c.id,c.title,c.description,c.category,c.level,c.published,c.approval_status,c.review_note,c.cover_key,c.cover_url,c.pass_score,c.price_tokens,c.quiz_question_count,c.quiz_time_limit_minutes,c.randomize_questions,c.randomize_options,c.require_assignments,c.instructor_id,u.name AS instructor_name,(SELECT count(*) FROM lessons WHERE course_id=c.id) AS lesson_count,(SELECT count(*) FROM enrollments WHERE course_id=c.id) AS student_count,(SELECT round(avg(rating)::numeric,1) FROM course_reviews cr WHERE cr.course_id=c.id) AS rating_average,(SELECT count(*) FROM course_reviews cr WHERE cr.course_id=c.id) AS rating_count FROM courses c JOIN users u ON u.id=c.instructor_id WHERE (CASE WHEN $1 THEN ($2 OR c.instructor_id=$3) ELSE c.published END) AND (c.title ILIKE '%'||$4||'%' OR c.category ILIKE '%'||$4||'%') ORDER BY c.created_at DESC LIMIT 200) t").bind(managing).bind(admin).bind(uid).bind(search).fetch_all(&s.db).await?;
+    for course in &mut rows {
+        if course["cover_url"].is_null() {
+            if let Some(key) = course["cover_key"].as_str() {
+                if !key.is_empty() {
+                    if let Ok(url) = s.storage.presign_get(key, 3600).await {
+                        course["cover_url"] = json!(url);
+                    }
+                }
+            }
+        }
+    }
     Ok(Json(json!(rows)))
 }
 pub async fn detail(
@@ -591,7 +602,7 @@ pub async fn recommended(State(s): State<AppState>, user: Option<User>) -> Resul
                GROUP BY c.category
              )
              SELECT row_to_json(t) FROM (
-               SELECT c.id,c.title,c.description,c.category,c.level,c.price_tokens,c.cover_key,
+               SELECT c.id,c.title,c.description,c.category,c.level,c.price_tokens,c.cover_key,c.cover_url,
                       u.name AS instructor_name,
                       (SELECT count(*) FROM lessons l WHERE l.course_id=c.id) AS lesson_count,
                       (SELECT count(*) FROM enrollments e WHERE e.course_id=c.id) AS student_count,
@@ -612,7 +623,7 @@ pub async fn recommended(State(s): State<AppState>, user: Option<User>) -> Resul
     } else {
         sqlx::query_scalar(
             "SELECT row_to_json(t) FROM (
-               SELECT c.id,c.title,c.description,c.category,c.level,c.price_tokens,c.cover_key,
+               SELECT c.id,c.title,c.description,c.category,c.level,c.price_tokens,c.cover_key,c.cover_url,
                       u.name AS instructor_name,
                       (SELECT count(*) FROM lessons l WHERE l.course_id=c.id) AS lesson_count,
                       (SELECT count(*) FROM enrollments e WHERE e.course_id=c.id) AS student_count,

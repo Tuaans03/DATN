@@ -158,16 +158,26 @@ export function Status({ value }: { value: string }) {
 export function CourseCard({ course, index = 0 }: { course: Course; index?: number }) {
   return (
     <Link className="course-card" href={'/courses/' + course.id}>
-      <div className={'course-art art-' + (index % 3)}>
-        <div className="art-grid" />
-        <span className="art-label">EDU / {course.category.toUpperCase()}</span>
-        <div className="cube-scene">
-          <div className="cube a" />
-          <div className="cube b" />
-          <div className="cube c" />
-          <div className="orbit" />
-        </div>
-        <span className="art-bottom">LEARN. BUILD. VERIFY.</span>
+      <div className={'course-art art-' + (index % 3) + (course.cover_url ? ' has-cover' : '')}>
+        {course.cover_url ? (
+          <>
+            <img className="course-art-img" src={course.cover_url} alt="" loading="lazy" />
+            <span className="cover-shade" />
+            <span className="art-label cover-label">EDU / {course.category.toUpperCase()}</span>
+          </>
+        ) : (
+          <>
+            <div className="art-grid" />
+            <span className="art-label">EDU / {course.category.toUpperCase()}</span>
+            <div className="cube-scene">
+              <div className="cube a" />
+              <div className="cube b" />
+              <div className="cube c" />
+              <div className="orbit" />
+            </div>
+            <span className="art-bottom">LEARN. BUILD. VERIFY.</span>
+          </>
+        )}
         <span className="course-level">{course.level}</span>
       </div>
       <div className="course-body">

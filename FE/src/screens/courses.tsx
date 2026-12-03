@@ -118,7 +118,7 @@ export function Catalog() {
       ) : (
         <>
           <div className="results-label">
-            {visible.length} khóa học <span>· Học miễn phí, theo nhịp của bạn</span>
+            {visible.length} khóa học <span>· Nhiều cấp độ, học theo nhịp của bạn</span>
           </div>
           <div className="course-grid">
             {visible.map((c, i) => (

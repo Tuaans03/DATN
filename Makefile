@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help db seed seed-courses seed-course-activity seed-reviews be fe dev check-env test test-api test-contracts test-flow typecheck build check demo-cert demo-cert-revoked mint-course-certificates paid-course-demo test-sepolia
+.PHONY: help db seed seed-courses seed-course-activity seed-reviews seed-realistic be fe dev check-env test test-api test-contracts test-flow typecheck build check demo-cert demo-cert-revoked mint-course-certificates paid-course-demo test-sepolia
 
 help:
 	@echo "make db           - start PostgreSQL with Docker Compose"
@@ -8,6 +8,7 @@ help:
 	@echo "make seed-courses - create 4 rich courses with 12 lessons each"
 	@echo "make seed-course-activity - add realistic enrollments and quiz activity"
 	@echo "make seed-reviews   - add realistic course reviews"
+	@echo "make seed-realistic - enrich catalogue with instructors, covers, chapters and reviews"
 	@echo "make be           - run Rust API on 127.0.0.1:8080"
 	@echo "make fe           - run Next.js on 127.0.0.1:3000"
 	@echo "make dev          - run database, API and web together"
@@ -33,6 +34,9 @@ seed-courses:
 
 seed-course-activity:
 	node scripts/seed-course-activity.mjs
+
+seed-realistic:
+	@set -a; . ./BE/.env; set +a; psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/seed-realistic-demo.sql
 
 seed-reviews:
 	node scripts/seed-reviews.mjs

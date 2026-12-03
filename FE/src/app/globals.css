@@ -777,6 +777,27 @@ footer {
   overflow: hidden;
   background: #e8e2f0;
 }
+.course-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b0618b0 0%, #0b06180d 42%, #0b0618a6 100%);
+}
+.cover-label {
+  color: #fff;
+  z-index: 3;
+  text-shadow: 0 1px 8px #00000080;
+}
+.course-art.has-cover .course-level {
+  z-index: 3;
+  background: #ffffffd9;
+}
 .art-label {
   position: absolute;
   left: 18px;
