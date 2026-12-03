@@ -4,6 +4,15 @@
 
 Source gồm Next.js + TypeScript, API Rust (Axum + SQLx), PostgreSQL và Smart Contract Solidity. Mạng đích duy nhất là **Ethereum Sepolia, chain ID 11155111**.
 
+## Demo trực tuyến
+
+- Web: <https://163-223-211-178.sslip.io>
+- Health: <https://163-223-211-178.sslip.io/api/health>
+- WSS: `wss://163-223-211-178.sslip.io/ws`
+- Tài khoản seed: `admin@edubchain.local`, `teacher@edubchain.local`, `student@edubchain.local` (mật khẩu do người triển khai đặt trong `DEMO_PASSWORD`).
+
+Hạ tầng demo chạy cùng Nginx với một ứng dụng khác; chỉ thêm vhost riêng, không sửa ứng dụng cũ. Hướng dẫn tại [deploy/PROD.md](deploy/PROD.md).
+
 ## Chức năng hiện có
 
 - Đăng ký, đăng nhập bằng phiên HttpOnly; phân quyền quản trị viên, giảng viên, người học.

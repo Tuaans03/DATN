@@ -291,6 +291,7 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 | `test:chain-flow` sau nâng cấp | Đạt |
 | WSS notification + replay chain event | Đạt (Node WS + browser) |
 | Chain scanner index + reconcile + heartbeat | Đạt (event thật Sepolia) |
+| Triển khai VPS dùng chung + TLS/WSS | Đạt (163-223-211-178.sslip.io) |
 
 
 ## Giao dịch Sepolia ngày 03/12/2026

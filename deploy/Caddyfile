@@ -1,18 +1,15 @@
-# Replace demo.example.com with your domain; DNS A record must point to the VPS.
-demo.example.com {
+# Production reverse proxy. DEMO_DOMAIN is provided by compose (or the environment).
+# sslip.io example: 163-223-211-178.sslip.io resolves to 163.223.211.178.
+{$DEMO_DOMAIN} {
     encode zstd gzip
 
-    # WebSocket must bypass the Next.js proxy and go straight to Rust.
+    # WebSocket upgrade must bypass the Next.js proxy and go straight to Rust.
     handle /ws* {
-        reverse_proxy 127.0.0.1:8080
+        reverse_proxy be:8080
     }
 
-    # Next.js Route Handler proxies /api/* to Rust and keeps cookies same-origin.
-    handle /api/* {
-        reverse_proxy 127.0.0.1:3000
-    }
-
+    # Next.js Route Handlers proxy /api/* to Rust and keep cookies same-origin.
     handle {
-        reverse_proxy 127.0.0.1:3000
+        reverse_proxy fe:3000
     }
 }

@@ -172,14 +172,35 @@ impl Config {
 }
 
 fn decode_key(value: &str) -> anyhow::Result<[u8; 32]> {
-    let raw = base64::engine::general_purpose::STANDARD
-        .decode(value.trim())
-        .or_else(|_| hex::decode(value.trim()))
-        .map_err(|_| anyhow::anyhow!("APP_ENCRYPTION_KEY must be base64 or hex"))?;
+    let trimmed = value.trim();
+    // A 64-character hex key is also valid base64, so prefer hex when it is unambiguous.
+    let raw = if trimmed.len() == 64 && trimmed.chars().all(|c| c.is_ascii_hexdigit()) {
+        hex::decode(trimmed)
+            .map_err(|_| anyhow::anyhow!("APP_ENCRYPTION_KEY must be base64 or hex"))?
+    } else {
+        base64::engine::general_purpose::STANDARD
+            .decode(trimmed)
+            .or_else(|_| hex::decode(trimmed))
+            .map_err(|_| anyhow::anyhow!("APP_ENCRYPTION_KEY must be base64 or hex"))?
+    };
     anyhow::ensure!(raw.len() == 32, "APP_ENCRYPTION_KEY must be 32 bytes");
     let mut key = [0u8; 32];
     key.copy_from_slice(&raw);
     Ok(key)
+}
+
+#[cfg(test)]
+mod key_tests {
+    use super::decode_key;
+    use base64::Engine;
+
+    #[test]
+    fn accepts_hex_and_base64_keys() {
+        let hex_key = "11".repeat(32);
+        assert_eq!(decode_key(&hex_key).unwrap(), [0x11; 32]);
+        let base64_key = base64::engine::general_purpose::STANDARD.encode([0x22; 32]);
+        assert_eq!(decode_key(&base64_key).unwrap(), [0x22; 32]);
+    }
 }
 
 type LoginLimits = Arc<Mutex<HashMap<String, (u32, Instant)>>>;
