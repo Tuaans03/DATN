@@ -158,6 +158,26 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 3. WSS: mở chuông thông báo; giải thích `pg_notify` → Rust `/ws` → badge/toast, có replay chain event khi reconnect.
 4. Kết luận: hệ thống chạy thật trên Sepolia; S3 (Cloudflare R2) và SMTP Gmail đã bật và test thành công.
 
+### Phương án B — test E2E thật 3 role
+
+Chỉ chạy khi có thời gian và chấp nhận dùng gas Sepolia:
+
+```bash
+cd "/Users/24h/Documents/vs code/DATN"
+SEED_API_URL=https://163-223-211-178.sslip.io \
+SEED_ORIGIN=https://163-223-211-178.sslip.io \
+npm run test:role-tx
+```
+
+Script tạo 2 học viên mới, mint 2 NFT, sau đó:
+
+- Admin thu hồi trực tiếp chứng chỉ A.
+- Giảng viên gửi đề nghị thu hồi chứng chỉ B.
+- Admin duyệt đề nghị B; worker gửi revoke.
+- Kiểm tra `/verify` cả A và B chuyển `revoked`; NFT vẫn trong ví, `locked=true`.
+
+Không dùng chứng chỉ demo `1a6436...` cho nhánh duyệt nếu muốn giữ nó valid.
+
 ### Phương án dự phòng
 
 - RPC/Sepolia lỗi: dùng ảnh trong báo cáo và trang `/manage/system` (scanner đã index event cũ), không thao tác mint mới.
