@@ -217,6 +217,13 @@ SMTP_FROM=no-reply@edubchain.local
 SMTP_TLS=true
 ```
 
+Lưu ý Gmail/Google Workspace:
+
+- Code dùng `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_TLS=true`, không dùng `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`.
+- Phải dùng **App Password 16 ký tự** (bỏ khoảng trắng), không dùng mật khẩu đăng nhập Google thường.
+- `SMTP_FROM` phải trùng tài khoản Gmail gửi.
+- Nếu Gmail trả `535 5.7.8 Username and Password not accepted`, App Password đã sai/hết hiệu lực hoặc tài khoản chưa bật 2-Step Verification.
+
 Lưu ý:
 
 - `S3_ENDPOINT` phải là URL trình duyệt truy cập được, không dùng `http://minio:9000` nếu trình duyệt không vào được.
