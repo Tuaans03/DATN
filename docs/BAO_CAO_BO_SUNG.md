@@ -27,11 +27,10 @@ Ba file mô tả đúng kiến trúc và phần lớn chức năng đang có. C�
 
 ### P0 — ảnh hưởng trực tiếp buổi demo
 
-1. **S3 chưa bật; SMTP đã bật**
+1. **S3 và SMTP đã bật**
    - SMTP Gmail đã cấu hình và test gửi thành công tới `nguyenquoctuan.work@gmail.com` (worker báo `sent`).
-   - S3 vẫn trống: `/uploads` trả `503`; email verification giờ hoạt động, upload thì chưa.
-   - Ảnh hưởng: không demo được upload avatar/tài nguyên. Đăng ký mới có thể nhận email xác minh nếu địa chỉ thật.
-   - Cách xử lý cho ngày mai: dùng tài khoản seed cho luồng học; chỉ demo upload nếu cấu hình S3 public.
+   - S3 Cloudflare R2 đã cấu hình bucket `edubchain-media`; upload ảnh qua API trả URL presigned và tải lại được (HTTP 200).
+   - Có thể demo upload avatar/cover/tài nguyên; email verification hoạt động với địa chỉ thật.
 
 2. **`student@edubchain.local` đang bật 2FA**
    - Đăng nhập sẽ trả `two_factor_required`.
@@ -204,11 +203,11 @@ APP_ENV=production
 ### 4.2. S3/SMTP tùy chọn
 
 ```env
-S3_ENDPOINT=
-S3_REGION=us-east-1
-S3_BUCKET=
-S3_ACCESS_KEY_ID=
-S3_SECRET_ACCESS_KEY=
+S3_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+S3_REGION=auto
+S3_BUCKET=edubchain-media
+S3_ACCESS_KEY_ID=<R2_ACCESS_KEY>
+S3_SECRET_ACCESS_KEY=<R2_SECRET_KEY>
 
 SMTP_HOST=
 SMTP_PORT=587
@@ -227,7 +226,8 @@ Lưu ý Gmail/Google Workspace:
 
 Lưu ý:
 
-- `S3_ENDPOINT` phải là URL trình duyệt truy cập được, không dùng `http://minio:9000` nếu trình duyệt không vào được.
+- Với Cloudflare R2: `S3_REGION=auto`, endpoint dạng `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`; presigned URL truy cập trực tiếp được.
+- Với MinIO nội bộ: phải expose endpoint public, không dùng `http://minio:9000`.
 - Không bật S3/SMTP nếu chưa có endpoint public; để trống thì app vẫn chạy, upload trả 503 và email nằm outbox.
 - `APP_ENCRYPTION_KEY` phải là 32 byte base64 hoặc 64 ký tự hex. Nếu dùng hex, bản BE mới đã hỗ trợ.
 
@@ -265,5 +265,5 @@ curl -s https://163-223-211-178.sslip.io/api/verify/96f857c3-f3fe-4fac-a8e0-900e
 - **Thu hồi có xóa NFT không?** Không. NFT vẫn trong ví, vẫn locked; trạng thái revoked đổi metadata/verify.
 - **Ai được thu hồi?** Admin thu hồi trực tiếp; giảng viên gửi đề nghị, admin duyệt, worker mới gửi giao dịch.
 - **Nếu RPC lỗi?** Verify trả `unavailable`, không kết luận valid; outbox giữ job/raw tx để retry.
-- **Vì sao S3 tắt?** VPS demo chưa có endpoint S3 public; code đã kiểm thử local, báo cáo ghi rõ hạn chế.
+- **S3 dùng gì?** Cloudflare R2 bucket `edubchain-media`; API ký presigned URL, trình duyệt tải trực tiếp; không dùng MinIO nội bộ trên VPS.
 - **Điểm mạnh so với Web2?** Bằng chứng on-chain có thể đối chiếu độc lập, phát hiện sửa digest và trạng thái thu hồi.
