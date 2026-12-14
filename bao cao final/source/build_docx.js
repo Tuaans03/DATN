@@ -28,8 +28,11 @@ const tableCaptions = {
   rust_tests: 'Kết quả kiểm thử tích hợp Rust',
   solidity_tests: 'Kết quả kiểm thử hợp đồng Solidity',
   e2e_scenarios: 'Kịch bản kiểm thử chức năng mới',
+  uiux_tests: 'Kết quả kiểm thử giao diện và khả năng tiếp cận',
+  diverse_courses: 'Các khóa học bổ sung và mức độ đa dạng',
+  role_tx_tests: 'Kết quả kiểm thử luồng giao dịch theo vai trò',
   sepolia_evidence: 'Bằng chứng giao dịch trên Sepolia',
-  comparison: 'So sánh chứng chỉ truyền thống và Edu-Bchain',
+  comparison: 'So sánh Web2 thông thường và Edu-Bchain',
   demo_accounts: 'Tài khoản demo',
   api_list: 'Danh sách API tiêu biểu',
   test_summary: 'Tổng hợp kết quả kiểm thử',
@@ -113,7 +116,7 @@ function parseMarkdown(raw) {
   return blocks;
 }
 
-const raw = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8');
+const raw = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8').replace(/^\uFEFF/, '');
 const blocks = parseMarkdown(raw);
 const bodyStart = blocks.findIndex(
   (b) => b.type === 'h' && b.level === 1 && b.text === 'MỞ ĐẦU',
@@ -357,26 +360,26 @@ function tocLine(text, page, level) {
       new TextRun({
         text,
         bold: level === 1,
-        size: level === 1 ? 24 : 24,
+        size: 22,
       }),
-      new TextRun({ text: '\t', size: 24 }),
-      new TextRun({ text: String(page || '00'), bold: level === 1, size: 24 }),
+      new TextRun({ text: '\t', size: 22 }),
+      new TextRun({ text: String(page || '00'), bold: level === 1, size: 22 }),
     ],
     tabStops: [{ type: TabStopType.RIGHT, position: TEXT_WIDTH, leader: LeaderType.DOT }],
-    indent: { left: level === 1 ? 0 : level === 2 ? 360 : 720, firstLine: 0 },
-    spacing: { line: 300, after: 40 },
+    indent: { left: level === 1 ? 0 : 300, firstLine: 0 },
+    spacing: { line: 240, after: 10 },
   });
 }
 
 function listLine(text, page) {
   return new Paragraph({
     children: [
-      new TextRun({ text, size: 24 }),
-      new TextRun({ text: '\t', size: 24 }),
-      new TextRun({ text: String(page || '00'), size: 24 }),
+      new TextRun({ text, size: 22 }),
+      new TextRun({ text: '\t', size: 22 }),
+      new TextRun({ text: String(page || '00'), size: 22 }),
     ],
     tabStops: [{ type: TabStopType.RIGHT, position: TEXT_WIDTH, leader: LeaderType.DOT }],
-    spacing: { line: 300, after: 30 },
+    spacing: { line: 240, after: 10 },
   });
 }
 
@@ -507,6 +510,7 @@ function frontSection() {
   const children = [...thanks, new Paragraph({ children: [], pageBreakBefore: true })];
   children.push(heading({ type: 'h', level: 1, text: 'MỤC LỤC' }, false));
   for (const h of headings) {
+    if (h.level > 2) continue;
     children.push(tocLine(h.text, pageMap['H:' + h.level + ':' + h.text], h.level));
   }
   children.push(new Paragraph({ children: [], pageBreakBefore: true }));
@@ -528,7 +532,7 @@ function frontSection() {
       page: {
         size: { width: 11906, height: 16838 },
         margin: { top: 1417, right: 1134, bottom: 1417, left: 1984, header: 720, footer: 720, gutter: 0 },
-        pageNumbers: { start: 3, formatType: NumberFormat.LOWER_ROMAN },
+        pageNumbers: { start: 2, formatType: NumberFormat.LOWER_ROMAN },
       },
     },
     headers: {

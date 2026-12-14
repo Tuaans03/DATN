@@ -156,3 +156,11 @@ Batch ngày 23/11/2026: cấp chứng chỉ cho 4 khóa mới (4 mint) và thu h
 - Khóa trả phí: “Xây dựng DApp” 20 EDU; “Bảo mật Web3” 30 EDU.
 - E2E thanh toán: faucet 0.002 ETH + 100 EDU, học viên trả 20 EDU, backend xác minh, ghi danh và cấp chứng chỉ. Payment tx [0xce059958…e21933](https://sepolia.etherscan.io/tx/0xce059958b38d3aecd648d1d14fe0cd45530bf16b57470cf62ce75205ebe21933), mint [0x44e67bb4…162a76](https://sepolia.etherscan.io/tx/0x44e67bb414d5717544917810f3978d5197946556fe62336c0174caf9fc162a76).
 - Báo cáo: [PAID_COURSE_2026-11-23.json](PAID_COURSE_2026-11-23.json).
+
+## Kiểm thử vai trò đến giao dịch — 08/12/2026
+
+- Mint chứng chỉ học viên A: `0xd4cbf241a0ac7d1ba70120beea7148e6ddeba3d6e835af1e422cc90d01eaea64` (block 12294540).
+- Revoke chứng chỉ A bởi admin: `0xeab1522862191b1500ea4ed1fb042b32c4d4d26af78e24c1bf73162892a372b3` (block 12294555).
+- Mint chứng chỉ học viên B: `0xa76a4e9aaf2a245fab813ef63ace75d3e0883a3067e1e90b8ded94a6babe610a` (block 12294550).
+- Revoke chứng chỉ B sau đề nghị của giảng viên, admin duyệt: `0xe875bdd882776536b130b896c2660b5b22a076d7e55aa666a1f59cd9e89ba76d` (block 12294568).
+- Cả 4 receipt có `status=1`; `/verify` chuyển `valid → revoked`.

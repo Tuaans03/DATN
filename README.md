@@ -37,6 +37,8 @@ Hạ tầng demo chạy cùng Nginx với một ứng dụng khác; chỉ thêm 
 - **v2:** hồ sơ giảng viên, doanh thu, duyệt khóa học, danh mục, coupon, batch chứng chỉ, PDF có QR.
 - **v2:** portfolio công khai, badge/streak, 2FA TOTP, xác minh email/reset mật khẩu, quản lý phiên, SMTP outbox.
 - **v2:** WebSocket `/ws` đẩy notification/chain event realtime; scanner read-only quét `eth_getLogs`, đối soát chứng chỉ và chạy như service backup.
+- **v2:** lộ trình học tập `/pathway`, bảng lệnh nhanh `Ctrl/Cmd+K`, skip link, WCAG AA và tối ưu responsive tới 390 px.
+- **v2:** bộ dữ liệu 9 khóa học/81 bài học/25 video YouTube và script `test:role-tx` kiểm thử end-to-end đến giao dịch Sepolia cho học viên, giảng viên, admin.
 - Script kiểm tra môi trường an toàn, tạo chứng chỉ demo Sepolia và bộ kịch bản demo/bảo vệ.
 
 Không tạo giao dịch hoặc chứng chỉ Blockchain giả khi chưa cấu hình hợp đồng/ví. Nội dung khóa học và tài khoản demo được seed cục bộ; không phải dữ liệu của sinh viên thật.
@@ -113,6 +115,7 @@ Tạo thêm bộ khóa học demo đầy đủ (4 khóa, mỗi khóa 12 bài + 6
 npm run seed:courses
 npm run seed:course-activity
 npm run seed:reviews
+npm run seed:diverse   # 4 khóa mới, 30 bài, 25 video YouTube + tài khoản demo.learner không 2FA
 make seed-realistic   # ảnh bìa, 4 giảng viên, chương học, đánh giá và Q&A
 ```
 
@@ -145,8 +148,11 @@ Sau khi seed với `DEMO_PASSWORD=EduBchain@2026`:
 | --- | --- | --- |
 | Quản trị viên | admin@edubchain.local | EduBchain@2026 |
 | Giảng viên | teacher@edubchain.local | EduBchain@2026 |
-| Người học | student@edubchain.local | EduBchain@2026 |
+| Người học (có 2FA) | student@edubchain.local | EduBchain@2026 |
+| Học viên demo không 2FA | `demo.learner@edubchain.local` | `DemoLearner@2026` |
 | Học viên NFT demo | `demo-nft-<timestamp>@edubchain.local` | `DemoNft@2026` |
+
+`student@edubchain.local` đang bật 2FA; dùng `demo.learner@edubchain.local` cho demo live hoặc tắt 2FA trước khi bảo vệ. Tài khoản demo này được tạo bởi `npm run seed:diverse`.
 
 Chỉ dùng các tài khoản này để chạy đồ án cục bộ. Tài khoản tự đăng ký luôn là người học. Quản trị viên có thể cấp quyền giảng viên. Học viên NFT demo được tạo bởi `npm run demo:certificate`; xem email chính xác trong `SC/deployments/demo-certificate.json`.
 
@@ -221,6 +227,12 @@ npm start
 
 # Từ thư mục gốc, sau khi cài SC dependencies và tạo database test riêng
 TEST_DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/edubchain_flow_test npm run test:chain-flow
+
+# Bổ sung dữ liệu khóa học đa dạng (idempotent)
+npm run seed:diverse
+
+# E2E đến giao dịch Sepolia thật; chỉ chạy khi có API + issuer được cấu hình
+SEED_API_URL=https://your-demo SEED_ORIGIN=https://your-demo DEMO_PASSWORD=... npm run test:role-tx
 
 # Hoặc dùng Makefile
 make test

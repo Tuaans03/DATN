@@ -11,11 +11,13 @@
     "test:api": "cd BE && cargo test",
     "test:chain-flow": "node SC/scripts/test-flow.mjs",
     "test:sepolia": "npm --prefix SC run test:sepolia",
+    "test:role-tx": "node scripts/test-role-tx.mjs",
     "check:env": "npm --prefix SC run check:env",
     "demo:certificate": "npm --prefix SC run demo:certificate",
     "seed:courses": "node scripts/seed-courses.mjs",
     "seed:course-activity": "node scripts/seed-course-activity.mjs",
     "seed:reviews": "node scripts/seed-reviews.mjs",
+    "seed:diverse": "node scripts/seed-diverse-courses.mjs",
     "mint:course-certificates": "npm --prefix SC run mint:course-certificates",
     "paid-course-demo": "npm --prefix SC run paid-course-demo"
   }

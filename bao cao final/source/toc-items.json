@@ -45,6 +45,10 @@
       "text": "1.1.3. Yêu cầu đối với một nền tảng có chứng chỉ Blockchain"
     },
     {
+      "level": 3,
+      "text": "1.1.4. Web2, Blockchain và phạm vi giải quyết"
+    },
+    {
       "level": 2,
       "text": "1.2. Blockchain và Ethereum"
     },
@@ -429,6 +433,14 @@
       "text": "3.5.13. Thanh toán EDU và NFT trên Sepolia"
     },
     {
+      "level": 3,
+      "text": "3.5.14. Lộ trình học tập và bảng lệnh nhanh"
+    },
+    {
+      "level": 3,
+      "text": "3.5.15. Đa dạng hóa dữ liệu khóa học và video bài giảng"
+    },
+    {
       "level": 2,
       "text": "3.6. Kiểm thử"
     },
@@ -449,6 +461,10 @@
       "text": "3.6.4. Kiểm thử giao diện"
     },
     {
+      "level": 3,
+      "text": "3.6.5. Kiểm thử luồng giao dịch theo vai trò"
+    },
+    {
       "level": 2,
       "text": "3.7. Đánh giá"
     },
@@ -462,7 +478,7 @@
     },
     {
       "level": 3,
-      "text": "3.7.3. So sánh với giải pháp truyền thống"
+      "text": "3.7.3. So sánh Web2 thông thường và Edu-Bchain"
     },
     {
       "level": 3,
@@ -669,6 +685,30 @@
     {
       "number": "3.23",
       "caption": "Chứng chỉ NFT và metadata trên Sepolia"
+    },
+    {
+      "number": "3.24",
+      "caption": "Trang lộ trình học tập với tổng quan cá nhân và bước tiếp theo"
+    },
+    {
+      "number": "3.25",
+      "caption": "Huy hiệu, chuỗi ngày học và tiến độ theo lĩnh vực"
+    },
+    {
+      "number": "3.26",
+      "caption": "Bảng lệnh nhanh tìm khóa học, bài học và giảng viên"
+    },
+    {
+      "number": "3.27",
+      "caption": "Bài học có video YouTube nhúng trong trang học"
+    },
+    {
+      "number": "3.28",
+      "caption": "Lộ trình học tập trên mobile 390×844 với drawer và topbar rút gọn"
+    },
+    {
+      "number": "3.29",
+      "caption": "Trang xác minh công khai sau khi chứng chỉ bị thu hồi"
     }
   ],
   "tables": [
@@ -698,23 +738,35 @@
     },
     {
       "number": "3.2",
-      "caption": "Kết quả kiểm thử tích hợp Rust"
+      "caption": "Các khóa học bổ sung và mức độ đa dạng"
     },
     {
       "number": "3.3",
-      "caption": "Kết quả kiểm thử hợp đồng Solidity"
+      "caption": "Kết quả kiểm thử tích hợp Rust"
     },
     {
       "number": "3.4",
-      "caption": "Kịch bản kiểm thử chức năng mới"
+      "caption": "Kết quả kiểm thử hợp đồng Solidity"
     },
     {
       "number": "3.5",
-      "caption": "Bằng chứng giao dịch trên Sepolia"
+      "caption": "Kịch bản kiểm thử chức năng mới"
     },
     {
       "number": "3.6",
-      "caption": "So sánh chứng chỉ truyền thống và Edu-Bchain"
+      "caption": "Bằng chứng giao dịch trên Sepolia"
+    },
+    {
+      "number": "3.7",
+      "caption": "Kết quả kiểm thử giao diện và khả năng tiếp cận"
+    },
+    {
+      "number": "3.8",
+      "caption": "Kết quả kiểm thử luồng giao dịch theo vai trò"
+    },
+    {
+      "number": "3.9",
+      "caption": "So sánh Web2 thông thường và Edu-Bchain"
     },
     {
       "number": "A.1",

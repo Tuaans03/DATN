@@ -1,8 +1,10 @@
-> Cập nhật: kết quả nâng cấp NFT hiện hành xem [NFT.md](NFT.md); các giao dịch registry v1 bên dưới được giữ nguyên làm lịch sử kiểm thử.
+﻿> Cập nhật: kết quả nâng cấp NFT hiện hành xem [NFT.md](NFT.md); các giao dịch registry v1 bên dưới được giữ nguyên làm lịch sử kiểm thử.
 
 # Kết quả kiểm chứng source
 
 Ngày thực hiện: **30/10/2026**, môi trường macOS ARM64, Node.js v22.23.2, Rust 1.99.1, PostgreSQL 16.15.
+
+> Tài liệu giữ các mốc lịch sử 30/10, 23/11 và 03/12/2026. Số liệu hiện hành của đợt 08/12/2026 nằm ở các mục **“Bổ sung dữ liệu khóa học”** và **“Kiểm thử luồng giao dịch theo vai trò”** cuối tài liệu; các số 4 khóa/10 bài/3 học viên ở mục lịch sử không phải số liệu hiện tại.
 
 ## Kiểm tra tự động đã chạy
 
@@ -285,8 +287,8 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 | Coupon, preview giá, redemption | Đạt |
 | Duyệt khóa học, danh mục, batch CSV | Đạt |
 | 2FA TOTP, recovery codes, login challenge | Đạt |
-| Email xác minh/reset qua Mailpit | Đạt |
-| S3 upload/presigned URL qua MinIO | Đạt |
+| Email xác minh/reset qua Mailpit | Đạt local |
+| S3 upload/presigned URL qua MinIO | Đạt local (demo VPS chưa bật S3) |
 | PDF chứng chỉ có QR | Đạt |
 | `test:chain-flow` sau nâng cấp | Đạt |
 | WSS notification + replay chain event | Đạt (Node WS + browser) |
@@ -301,3 +303,54 @@ Sau batch, DB demo có 7 chứng chỉ (4 confirmed, 3 revoked) trên 5 khóa h�
 - Revoke: `0x15bfecc4dbcd399c1693fc47e0fc23c9233c91c59168e8769ff0ce373a7fb3ad`.
 - Luồng: học → chấm điểm → yêu cầu → mint → xác minh → phát hiện sửa dữ liệu → restart → thu hồi.
 - Báo cáo JSON: [SEPOLIA_TEST_2026-12-03.json](SEPOLIA_TEST_2026-12-03.json).
+
+## Kiểm thử UI/UX ngày 08/12/2026
+
+Bổ sung lộ trình học tập (`/pathway`), bảng lệnh nhanh `Ctrl/Cmd+K`, skip link và chuẩn hóa khả năng tiếp cận.
+
+| Hạng mục | Cách kiểm tra | Kết quả |
+| --- | --- | --- |
+| Desktop 1440×900 | 12 route: home, courses, pathway, learning, transcript, certificates, wishlist, notes, search, verify, profile, security | HTTP 200, không tràn ngang, 1 `aria-current="page"` mỗi trang |
+| Tablet 768×820 | home, courses, pathway, transcript | Không tràn ngang |
+| Vai trò giảng viên/quản trị | 5 route manage + 6 route admin | HTTP 200, không tràn ngang |
+| Mobile 390×844 | home, courses, pathway, transcript; mở/đóng drawer | Không tràn ngang, menu hoạt động |
+| Bảng lệnh nhanh | Ctrl/Cmd+K, gõ “blockchain”, “solidity”, mũi tên, Enter, Esc | Tìm đúng khóa/bài/giảng viên; trả focus |
+| Bàn phím | Tab tới skip link, Enter vào `main`, focus ring | Đạt |
+| Lighthouse | home, courses, pathway | 100 Accessibility / 100 Best Practices / 100 SEO |
+| Tương phản màu | axe `color-contrast` sau khi chỉnh token màu | Đạt WCAG AA |
+| Thứ tự heading | catalog có heading ẩn cho danh sách khóa học | Đạt |
+| Build | `npm run typecheck`, `npm run build` | Đạt, 31 route |
+| Reduced motion | `prefers-reduced-motion: reduce` | Tắt animation credential/tag |
+
+Ảnh minh chứng: `bao cao final/assets/screens/15-pathway.jpg`, `16-pathway-achievements.jpg`, `17-command-palette.jpg`, `18-mobile-pathway.jpg`.
+
+Ghi chú: script Chrome headless/Puppeteer và Lighthouse chạy cục bộ; lỗi 401 khi kiểm tra phiên và lỗi WebSocket khi proxy test không route `/ws` là dự kiến. Chưa kiểm thử Safari/Firefox và chưa chạy Lighthouse mobile có throttling.
+
+## Bổ sung dữ liệu khóa học ngày 08/12/2026
+
+- Chạy `npm run seed:diverse` (idempotent, tạo qua API, admin duyệt).
+- Bổ sung 4 khóa: UI/UX thực chiến (Thiết kế, 8 bài, 8 video), Phân tích dữ liệu học tập (Dữ liệu, 8 bài, 6 video, 99 EDU), AI ứng dụng trong giáo dục (AI, 8 bài, 6 video), Thuyết trình và bảo vệ đồ án (Kỹ năng, 6 bài, 5 video).
+- Tổng dữ liệu công khai sau seed: **9 khóa học, 81 bài học, 16 học viên, 3 chứng chỉ**.
+- Video dùng link YouTube đã kiểm tra oEmbed; frontend chuyển sang `youtube-nocookie.com/embed`, chỉ nhận HTTPS và có liên kết mở trực tiếp.
+
+## Kiểm thử luồng giao dịch theo vai trò ngày 08/12/2026
+
+Chạy `npm run test:role-tx` với API demo và Sepolia. Script tạo 2 học viên mới, admin xác minh email, học viên tự tạo ví ethers và ký EIP-191; private key không gửi lên server.
+
+| Vai trò | Luồng | Kết quả |
+| --- | --- | --- |
+| Học viên A | Đăng ký → xác minh → liên kết ví → ghi danh → 3 bài → quiz 100 → yêu cầu chứng chỉ | Mint tx `0xd4cbf241a0ac7d1ba70120beea7148e6ddeba3d6e835af1e422cc90d01eaea64` |
+| Quản trị viên | Duyệt khóa học → xem hệ thống → thu hồi trực tiếp chứng chỉ A | Revoke tx `0xeab1522862191b1500ea4ed1fb042b32c4d4d26af78e24c1bf73162892a372b3` |
+| Học viên B | Đăng ký → xác minh → liên kết ví → ghi danh → quiz 100 → yêu cầu chứng chỉ | Mint tx `0xa76a4e9aaf2a245fab813ef63ace75d3e0883a3067e1e90b8ded94a6babe610a` |
+| Giảng viên | Tạo/duyệt nội dung → gradebook → đề nghị thu hồi chứng chỉ B | Request `dc34777d-376e-495e-a62e-c78ec4ca06b5` |
+| Quản trị viên duyệt | Duyệt đề nghị thu hồi → worker revoke | Revoke tx `0xe875bdd882776536b130b896c2660b5b22a076d7e55aa666a1f59cd9e89ba76d` |
+| Xác minh | `/verify/{id}` trước/sau thu hồi | `valid` → `revoked`, `onchain.revoked=true` |
+
+- Chứng chỉ A: `96f857c3-f3fe-4fac-a8e0-900eab457308`; chứng chỉ B: `1aafec41-dcf3-40f5-a836-e716493ef8e3`.
+- Cả 4 giao dịch đạt tối thiểu 2 xác nhận; worker heartbeat bình thường.
+- Ảnh minh chứng: `bao cao final/assets/screens/19-learning-youtube.jpg`, `20-verify-revoked.jpg`; bản sao trong `docs/evidence/`.
+
+- Receipt RPC: cả 4 giao dịch có `status=1`; block lần lượt `12294540`, `12294550`, `12294555`, `12294568`. Gas thực tế: mint ~469.152, revoke ~33.192; thời gian request → confirmed khoảng 2–3 phút.
+
+- Báo cáo JSON đầy đủ: [ROLE_TX_2026-12-08.json](ROLE_TX_2026-12-08.json).
+

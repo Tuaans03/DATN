@@ -32,9 +32,14 @@ Tài khoản demo:
 | --- | --- | --- |
 | Quản trị viên | admin@edubchain.local | `EduBchain@2026` |
 | Giảng viên | teacher@edubchain.local | `EduBchain@2026` |
-| Người học | student@edubchain.local | `EduBchain@2026` |
+| Người học (có 2FA) | student@edubchain.local | `EduBchain@2026` |
+| Học viên demo không 2FA | `demo.learner@edubchain.local` | `DemoLearner@2026` |
 | Học viên NFT demo (valid) | `demo-nft-1795417017436@edubchain.local` | `DemoNft@2026` |
 | Học viên NFT demo (revoked) | `demo-nft-1795417482224@edubchain.local` | `DemoNft@2026` |
+
+> `student@edubchain.local` đang bật 2FA nên khi đăng nhập sẽ hỏi mã TOTP. Dùng tài khoản `demo.learner@edubchain.local` cho demo live, hoặc tắt 2FA trước khi bảo vệ. Tài khoản demo đã xác minh email, không 2FA; có thể ghi danh khóa học để minh họa pathway.
+>
+> Demo VPS hiện chưa cấu hình S3: upload ảnh bìa/avatar sẽ trả 503. Các phần S3/MinIO trong báo cáo là kiểm thử local; khi demo upload, chạy API với MinIO local hoặc cấu hình S3 trên VPS.
 
 Hai tài khoản demo NFT được tạo bởi `npm run demo:certificate`; email thay đổi nếu chạy lại script. Xem mã chính xác trong `SC/deployments/demo-certificate.json` và `SC/deployments/demo-certificate-revoked.json`.
 
@@ -234,3 +239,20 @@ docker compose stop db
 ```
 
 Không xóa database demo nếu còn cần bằng chứng. Database test có thể giữ lại để tra cứu.
+
+## Dữ liệu khóa học mở rộng (08/12/2026)
+
+Chạy `npm run seed:diverse` để bổ sung 4 khóa học: UI/UX thực chiến, Phân tích dữ liệu học tập, AI ứng dụng trong giáo dục và Thuyết trình bảo vệ đồ án. Bộ dữ liệu có 30 bài, 20 câu hỏi và 25 video YouTube; tổng catalogue demo là 9 khóa/81 bài.
+
+## Kiểm thử giao dịch theo vai trò
+
+Chạy `npm run test:role-tx` với API đang hoạt động và cấu hình Sepolia. Script tạo học viên mới, xác minh email qua admin, liên kết ví bằng chữ ký EIP-191, học/quiz, yêu cầu chứng chỉ; sau đó admin thu hồi trực tiếp và giảng viên đề nghị thu hồi để admin duyệt. Kết quả mong đợi: 2 mint tx + 2 revoke tx, `/verify` chuyển từ `valid` sang `revoked`.
+
+## Checklist trước bảo vệ (08/12/2026)
+
+- Đăng nhập thử `demo.learner@edubchain.local` / `DemoLearner@2026` (không 2FA); không dùng `student@edubchain.local` nếu chưa có mã TOTP.
+- Kiểm tra `/manage/system`: chain ID 11155111, issuer authorized, worker heartbeat, queue trống.
+- Chạy `cd SC && npm run check:env` để kiểm tra contract/issuer mà không in private key.
+- Không demo upload ảnh bìa/avatar trên VPS nếu S3 chưa cấu hình; dùng local MinIO hoặc bỏ qua bước này.
+- Mở sẵn `/verify` với một chứng chỉ valid/revoked; chuẩn bị tx hash trong `docs/ROLE_TX_2026-12-08.json`.
+- Nếu demo `test:role-tx`, nhớ đây là giao dịch thật trên Sepolia và sẽ tạo thêm user/chứng chỉ; chỉ chạy khi có ETH testnet.
