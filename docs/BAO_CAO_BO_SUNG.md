@@ -27,10 +27,11 @@ Ba file mô tả đúng kiến trúc và phần lớn chức năng đang có. C�
 
 ### P0 — ảnh hưởng trực tiếp buổi demo
 
-1. **S3/SMTP trên production chưa bật**
-   - Hiện trạng: `/uploads` trả `503`; email nằm trong outbox.
-   - Ảnh hưởng: không demo được upload avatar/tài nguyên, đăng ký mới không nhận được email xác minh.
-   - Cách xử lý cho ngày mai: dùng tài khoản seed `demo.learner@edubchain.local`; không bấm upload. Nếu cần demo đầy đủ, cấu hình S3/SMTP thật hoặc MinIO/Mailpit có URL public.
+1. **S3 chưa bật; SMTP đã bật**
+   - SMTP Gmail đã cấu hình và test gửi thành công tới `nguyenquoctuan.work@gmail.com` (worker báo `sent`).
+   - S3 vẫn trống: `/uploads` trả `503`; email verification giờ hoạt động, upload thì chưa.
+   - Ảnh hưởng: không demo được upload avatar/tài nguyên. Đăng ký mới có thể nhận email xác minh nếu địa chỉ thật.
+   - Cách xử lý cho ngày mai: dùng tài khoản seed cho luồng học; chỉ demo upload nếu cấu hình S3 public.
 
 2. **`student@edubchain.local` đang bật 2FA**
    - Đăng nhập sẽ trả `two_factor_required`.
