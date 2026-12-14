@@ -30,10 +30,12 @@ import {
   Megaphone,
   FileSpreadsheet,
   KeyRound,
+  Route,
 } from 'lucide-react';
 import { useSession } from './session';
 import { Notifications } from './notifications';
 import { Realtime } from './realtime';
+import { CommandPalette } from './command';
 export function Shell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useSession(),
     path = usePathname(),
@@ -44,6 +46,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: '/', label: 'Tổng quan', icon: LayoutDashboard },
     { href: '/courses', label: 'Khám phá khóa học', icon: BookOpen },
     { href: '/learning', label: 'Khóa học của tôi', icon: GraduationCap },
+    { href: '/pathway', label: 'Lộ trình học tập', icon: Route },
     { href: '/wishlist', label: 'Khóa học đã lưu', icon: Heart },
     { href: '/certificates', label: 'Chứng chỉ của tôi', icon: Award },
     { href: '/verify', label: 'Xác minh chứng chỉ', icon: ShieldCheck },
@@ -55,6 +58,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     '/': 'Tổng quan',
     '/courses': 'Khám phá khóa học',
     '/learning': 'Khóa học của tôi',
+    '/pathway': 'Lộ trình học tập',
     '/wishlist': 'Khóa học đã lưu',
     '/certificates': 'Chứng chỉ của tôi',
     '/verify': 'Xác minh chứng chỉ',
@@ -80,16 +84,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Bỏ qua điều hướng, đến nội dung chính
+      </a>
+      <CommandPalette />
       <Realtime />
       <button
         className="mobile-toggle icon-button"
         onClick={() => setOpen(!open)}
-        aria-label="Mở điều hướng"
+        aria-label={open ? 'Đóng điều hướng' : 'Mở điều hướng'}
+        aria-expanded={open}
+        aria-controls="sidebar"
       >
         {open ? <X /> : <Menu />}
       </button>
       {open && <div className="sidebar-backdrop" onClick={() => setOpen(false)} />}
-      <aside className={'sidebar ' + (open ? 'is-open' : '')}>
+      <aside id="sidebar" className={'sidebar ' + (open ? 'is-open' : '')}>
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-mark">
             <Blocks size={25} />
@@ -100,12 +110,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <div className="nav-caption">KHÔNG GIAN HỌC TẬP</div>
-        <nav>
+        <nav aria-label="Điều hướng học tập">
           {links.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
               onClick={() => setOpen(false)}
+              aria-current={
+                (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined
+              }
               className={
                 'nav-item ' +
                 ((href === '/' ? path === '/' : path.startsWith(href)) ? 'active' : '')
@@ -238,19 +251,39 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="workspace">
         <header className="topbar">
           <div className="breadcrumb">
-            Không gian học tập
-            <ChevronRight size={14} />
+            <span className="crumb-root">Không gian học tập</span>
+            <ChevronRight size={14} className="crumb-sep" />
             <strong>{titles[path] || 'Edu-Bchain'}</strong>
           </div>
           <div className="topbar-right">
             <span className="testnet-pill">TESTNET</span>
+            <button
+              className="command-trigger"
+              onClick={() => window.dispatchEvent(new Event('edu:command'))}
+              aria-label="Mở bảng lệnh nhanh"
+              title="Tìm kiếm và điều hướng nhanh (Ctrl K)"
+            >
+              <Search size={17} />
+              <span>Tìm kiếm</span>
+              <kbd>Ctrl K</kbd>
+            </button>
             {user ? (
               <>
                 <Notifications />
-                <Link href="/settings/security" className="icon-button" title="Bảo mật tài khoản">
+                <Link
+                  href="/settings/security"
+                  className="icon-button"
+                  title="Bảo mật tài khoản"
+                  aria-current={path === '/settings/security' ? 'page' : undefined}
+                >
                   <KeyRound size={18} />
                 </Link>
-                <Link href="/profile" className="user-profile" title="Hồ sơ cá nhân">
+                <Link
+                  href="/profile"
+                  className="user-profile"
+                  title="Hồ sơ cá nhân"
+                  aria-current={path === '/profile' ? 'page' : undefined}
+                >
                   <span className="avatar">{user.name.split(' ').at(-1)?.[0]}</span>
                   <span>
                     <strong>{user.name}</strong>
@@ -286,7 +319,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {error}
           </div>
         )}
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <footer>
           <span>© 2026 Edu-Bchain · Học tập với niềm tin.</span>
           <span>

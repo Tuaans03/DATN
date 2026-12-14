@@ -1,0 +1,485 @@
+[
+  {
+    "title": "Thiết kế trải nghiệm học tập: UI/UX thực chiến",
+    "description": "Khóa học dành cho người làm sản phẩm giáo dục và đội thiết kế: từ nghiên cứu người học, wireframe, design system, accessibility đến portfolio. Bài học gắn với các màn hình thật của Edu-Bchain: catalog, trang học, quiz, chứng chỉ và dashboard quản trị.\n\nSau khóa học, người học có thể đọc một yêu cầu sản phẩm, chuyển thành luồng sử dụng, kiểm thử với người học thật và trình bày quyết định thiết kế bằng bằng chứng.",
+    "category": "Thiết kế",
+    "level": "Cơ bản",
+    "pass_score": 70,
+    "price_tokens": 0,
+    "quiz_question_count": 5,
+    "quiz_time_limit_minutes": 20,
+    "randomize_questions": true,
+    "randomize_options": true,
+    "cover_source": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1600&q=80",
+    "lessons": [
+      {
+        "title": "Tư duy thiết kế lấy người học làm trung tâm",
+        "video_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "content": "Thiết kế lấy người học làm trung tâm không bắt đầu bằng màu sắc hay component, mà bằng câu hỏi: người học đang cố hoàn thành việc gì, họ gặp khó khăn ở đâu và thành công trông như thế nào? Một màn hình đẹp nhưng khiến người học không biết bấm vào đâu vẫn là thiết kế thất bại.\n\nTrong Edu-Bchain, mỗi màn hình cần trả lời một mục tiêu cụ thể: catalog giúp chọn khóa phù hợp, trang học giúp tiến bộ từng bài, quiz giúp kiểm tra hiểu biết, chứng chỉ giúp xác minh thành quả. Khi thiết kế, hãy viết mục tiêu đó thành một câu trước khi vẽ bất kỳ khung nào."
+      },
+      {
+        "title": "Nghiên cứu người học: phỏng vấn, quan sát và bài toán thật",
+        "video_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "content": "Phỏng vấn người học không phải để hỏi họ thích màu gì. Hãy hỏi về lần học gần nhất: họ mở trang nào, bị kẹt ở đâu, bỏ cuộc vì lý do gì và đã thử cách nào khác. Câu hỏi về hành vi trong quá khứ đáng tin hơn câu hỏi về ý định trong tương lai.\n\nQuan sát có thể bổ sung dữ liệu mà phỏng vấn bỏ sót: người học có tìm thấy nút ghi danh không, có hiểu biểu tượng khóa học không, có bị quá tải vì quá nhiều lựa chọn không. Ghi lại điểm dừng, câu hỏi lặp lại và thời gian hoàn thành để biến quan sát thành giả thuyết có thể kiểm thử."
+      },
+      {
+        "title": "Wireframe và prototype nhanh",
+        "video_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "content": "Wireframe là bản vẽ cấu trúc, chưa cần chi tiết thẩm mỹ. Mục tiêu là kiểm tra thứ tự thông tin, luồng di chuyển và điểm quyết định. Với một khóa học, wireframe cần thể hiện rõ: thông tin nào giúp người học quyết định ghi danh, tiến độ hiện tại ở đâu và hành động tiếp theo là gì.\n\nPrototype nhanh nên tập trung vào một luồng quan trọng thay vì làm toàn bộ sản phẩm. Ví dụ luồng đăng ký, ghi danh, học bài đầu tiên. Dùng prototype để hỏi người học nghĩ gì tiếp theo, không phải để thuyết phục họ rằng thiết kế đã hoàn hảo."
+      },
+      {
+        "title": "Design system: token, component và trạng thái",
+        "video_url": "https://www.youtube.com/watch?v=FTFaQWZBqQ8",
+        "content": "Design system giúp sản phẩm nhất quán khi có nhiều màn hình và nhiều người cùng làm. Bắt đầu từ token: màu nền, màu chữ, màu nhấn, khoảng cách, bo góc, đổ bóng và cỡ chữ. Token nên được đặt tên theo vai trò như text-muted, surface, border thay vì theo giá trị như mau-xam-2.\n\nComponent cần có đủ trạng thái: mặc định, hover, focus, disabled, loading, lỗi và rỗng. Một nút chỉ đẹp ở trạng thái bình thường nhưng không rõ khi bị vô hiệu hóa sẽ gây nhầm lẫn. Đừng tạo component mới nếu biến thể của component cũ đã đủ dùng."
+      },
+      {
+        "title": "Typography, màu sắc và tương phản WCAG",
+        "video_url": "https://www.youtube.com/watch?v=1pW_sk-2y40",
+        "content": "Typography quyết định cảm giác đọc và tốc độ hiểu. Với nội dung học tập, cần phân cấp rõ: tiêu đề lớn, đoạn văn dễ đọc, nhãn phụ nhỏ nhưng vẫn đủ tương phản. Đừng dùng quá nhiều cỡ chữ hoặc quá nhiều màu nhấn trong cùng một màn hình.\n\nWCAG AA yêu cầu tương phản tối thiểu 4.5:1 cho text thường và 3:1 cho text lớn. Màu nhạt trên nền trắng thường không đạt. Hãy kiểm tra bằng công cụ và bằng mắt trên màn hình thật; đừng chỉ tin vào cảm giác. Màu không phải phương tiện duy nhất để truyền đạt trạng thái: luôn kèm nhãn hoặc biểu tượng."
+      },
+      {
+        "title": "Mobile-first, responsive và drawer",
+        "video_url": "https://www.youtube.com/watch?v=FTFaQWZBqQ8",
+        "content": "Mobile-first không chỉ là thu nhỏ giao diện desktop. Đó là quyết định thông tin nào thực sự cần thiết trên màn hình nhỏ, hành động chính nằm ở đâu và điều hướng phụ được giấu đi thế nào. Với Edu-Bchain, sidebar trở thành drawer, topbar rút gọn và các grid chuyển về một cột.\n\nCần kiểm tra ở các breakpoint thật: 390, 768, 900, 1180 và 1440 px. Đừng để nội dung tràn ngang, đừng để nút quan trọng bị che, đừng dùng chữ quá nhỏ để nhét vừa. Touch target nên đủ lớn và khoảng cách giữa các hành động phải rõ."
+      },
+      {
+        "title": "Kiểm thử khả dụng và accessibility",
+        "video_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "content": "Kiểm thử khả dụng nên diễn ra sớm, với 3-5 người học thật, trên các tác vụ cụ thể. Đừng hỏi người dùng có thích giao diện không; hãy giao việc và quan sát họ làm. Ghi lại chỗ dừng, hiểu nhầm và câu hỏi lặp lại.\n\nAccessibility là một phần của chất lượng, không phải tính năng cộng thêm. Kiểm tra điều hướng bàn phím, skip link, focus ring, aria-current, alt text, thứ tự heading và tương phản. Lighthouse/axe là điểm khởi đầu, không thay thế kiểm thử với người dùng thật."
+      },
+      {
+        "title": "Portfolio và storytelling sản phẩm",
+        "video_url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "content": "Portfolio tốt không chỉ khoe màn hình đẹp. Nó kể câu chuyện: vấn đề là gì, người dùng là ai, bạn đã thử những gì, quyết định nào được đưa ra và kết quả ra sao. Một case study ngắn nhưng có bằng chứng tốt hơn nhiều mockup rời rạc.\n\nKhi trình bày, hãy nêu rõ vai trò của bạn trong nhóm, phần nào bạn trực tiếp làm, điều gì chưa hoàn thiện và bài học rút ra. Trung thực về giới hạn giúp người nghe tin phần còn lại của câu chuyện."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Bước nào giúp xác định đúng vấn đề của người học?",
+        "options": [
+          "Phỏng vấn và quan sát người học",
+          "Chọn màu theo sở thích của designer",
+          "Thêm càng nhiều animation càng tốt",
+          "Sao chép giao diện của đối thủ"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Nghiên cứu người học",
+        "explanation": "Phỏng vấn và quan sát hành vi thật giúp phát hiện vấn đề, không phải sở thích thẩm mỹ."
+      },
+      {
+        "prompt": "Design token giúp gì trong một sản phẩm nhiều màn hình?",
+        "options": [
+          "Đồng bộ màu, chữ và khoảng cách giữa các màn hình",
+          "Thay thế hoàn toàn việc kiểm thử",
+          "Chỉ dùng để trang trí file Figma",
+          "Tự động viết nội dung cho khóa học"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Design system",
+        "explanation": "Token tạo nguồn sự thật chung cho giao diện và giảm lệch phong cách."
+      },
+      {
+        "prompt": "WCAG AA yêu cầu tương phản tối thiểu cho text thường là bao nhiêu?",
+        "options": ["2:1", "3:1", "4.5:1", "10:1"],
+        "correct_indices": [2],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Accessibility",
+        "explanation": "Text thường cần tối thiểu 4.5:1; text lớn có thể dùng 3:1."
+      },
+      {
+        "prompt": "Mobile-first nghĩa là gì?",
+        "options": [
+          "Thiết kế cho màn hình nhỏ trước rồi mở rộng",
+          "Chỉ làm ứng dụng mobile, không làm web",
+          "Thu nhỏ giao diện desktop bằng zoom",
+          "Ẩn toàn bộ nội dung trên desktop"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Responsive",
+        "explanation": "Mobile-first ưu tiên nội dung và hành động quan trọng trên màn hình nhỏ trước."
+      },
+      {
+        "prompt": "Khi nào nên kiểm thử khả dụng?",
+        "options": [
+          "Sớm và lặp lại trong quá trình thiết kế",
+          "Chỉ sau khi sản phẩm hoàn thiện",
+          "Chỉ khi khách hàng yêu cầu",
+          "Chỉ khi có ngân sách lớn"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Usability",
+        "explanation": "Kiểm thử sớm giúp sửa giả thuyết sai trước khi tốn chi phí phát triển."
+      }
+    ]
+  },
+  {
+    "title": "Phân tích dữ liệu học tập với SQL và dashboard",
+    "description": "Khóa học thực hành cho người làm vận hành và phân tích sản phẩm giáo dục: đọc mô hình dữ liệu, viết SQL, xây chỉ số học tập và thiết kế dashboard có thể ra quyết định.\n\nBài học dùng chính các bảng enrollment, lesson_progress, quiz_attempts và certificates của Edu-Bchain để minh họa.",
+    "category": "Dữ liệu",
+    "level": "Trung cấp",
+    "pass_score": 75,
+    "price_tokens": 99,
+    "quiz_question_count": 5,
+    "quiz_time_limit_minutes": 25,
+    "randomize_questions": true,
+    "randomize_options": true,
+    "cover_source": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+    "lessons": [
+      {
+        "title": "Dữ liệu học tập gồm những gì?",
+        "video_url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "content": "Một nền tảng học tập tạo ra nhiều loại dữ liệu: người dùng, khóa học, ghi danh, tiến độ bài học, lượt thi, bài nộp, chứng chỉ và sự kiện hệ thống. Mỗi bảng trả lời một câu hỏi khác nhau; không nên nhồi tất cả vào một bảng lớn.\n\nTrước khi viết SQL, hãy xác định câu hỏi nghiệp vụ. Ví dụ: bao nhiêu học viên đã hoàn thành khóa trong 30 ngày? Tỷ lệ đạt quiz theo từng khóa là bao nhiêu? Câu hỏi rõ giúp chọn đúng bảng và tránh truy vấn thừa."
+      },
+      {
+        "title": "SELECT, WHERE và sắp xếp dữ liệu",
+        "video_url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "content": "SELECT lấy cột, WHERE lọc hàng, ORDER BY sắp xếp và LIMIT giới hạn kết quả. Đây là bốn mệnh đề nền tảng của hầu hết truy vấn phân tích. Hãy chọn cột cụ thể thay vì SELECT * trong dashboard và báo cáo vận hành.\n\nKhi lọc theo thời gian, cần biết cột nào lưu thời điểm và múi giờ nào. Một lỗi múi giờ có thể làm báo cáo theo ngày lệch hoàn toàn. Dùng tham số thay vì nối chuỗi để tránh lỗi và tấn công SQL injection."
+      },
+      {
+        "title": "JOIN bảng enrollment, lesson và quiz",
+        "video_url": "https://www.youtube.com/watch?v=7S_tz1z_5bA",
+        "content": "JOIN kết hợp các bảng theo khóa liên quan. Với Edu-Bchain, enrollment nối user với course; lesson_progress nối user với lesson; quiz_attempts nối user với course và lưu điểm. Cần phân biệt INNER JOIN và LEFT JOIN khi tính tỷ lệ.\n\nNếu dùng INNER JOIN, học viên chưa có bài làm sẽ biến mất khỏi kết quả. Nếu muốn hiển thị cả người chưa hoàn thành, dùng LEFT JOIN và xử lý NULL. Luôn kiểm tra số dòng trước và sau JOIN để phát hiện nhân bản dữ liệu."
+      },
+      {
+        "title": "GROUP BY và các chỉ số học tập",
+        "video_url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "content": "GROUP BY gom nhóm để tính tổng, đếm, trung bình. Các chỉ số thường dùng: số ghi danh, tỷ lệ hoàn thành, điểm quiz trung bình, tỷ lệ đạt, số chứng chỉ và thời gian học trung bình.\n\nMỗi chỉ số cần định nghĩa rõ tử số và mẫu số. Tỷ lệ hoàn thành có thể là số bài đã hoàn thành trên tổng số bài, hoặc số học viên hoàn thành toàn bộ khóa trên tổng số ghi danh. Hai định nghĩa cho kết quả khác nhau; đừng trộn lẫn khi báo cáo."
+      },
+      {
+        "title": "Dashboard: từ câu hỏi đến biểu đồ",
+        "video_url": "https://www.youtube.com/watch?v=7S_tz1z_5bA",
+        "content": "Dashboard không phải nơi đặt càng nhiều biểu đồ càng tốt. Mỗi biểu đồ phải trả lời một câu hỏi và dẫn tới một quyết định. Nếu một con số không làm thay đổi hành động, có thể nó không cần xuất hiện trên màn hình chính.\n\nThứ tự tốt là: chỉ số tổng quan, xu hướng theo thời gian, điểm bất thường và danh sách chi tiết để điều tra. Dùng biểu đồ cột cho so sánh, đường cho xu hướng, thanh ngang cho xếp hạng. Đừng dùng biểu đồ tròn cho quá nhiều lát."
+      },
+      {
+        "title": "Chất lượng dữ liệu và kiểm tra bất thường",
+        "content": "Dữ liệu sai thường đến từ nhiều nguồn: bản ghi trùng, thời gian sai múi giờ, NULL không được xử lý, trạng thái không đồng bộ hoặc giao dịch bị ghi lại hai lần. Phân tích tốt phải bắt đầu bằng kiểm tra chất lượng dữ liệu.\n\nMột số kiểm tra cơ bản: số bản ghi theo ngày có nhảy bất thường không, khóa ngoại có mồ côi không, điểm quiz có nằm trong 0-100 không, chứng chỉ confirmed có tx_hash không. Ghi lại các kiểm tra này thành checklist để chạy lại mỗi lần xuất báo cáo."
+      },
+      {
+        "title": "Quyền riêng tư và đạo đức dữ liệu",
+        "content": "Dữ liệu học tập có thể tiết lộ năng lực, thói quen và khó khăn của một người. Khi phân tích, cần tối thiểu hóa dữ liệu, ẩn danh khi có thể và giới hạn người có quyền xem. Không nên dùng dữ liệu cá nhân cho mục đích khác ngoài mục đích đã thông báo.\n\nCác báo cáo tổng hợp nên tránh nhóm quá nhỏ vì có thể suy ra danh tính. Khi xuất CSV, kiểm tra cột nhạy cảm và thời hạn lưu trữ. Tuân thủ quy định về dữ liệu cá nhân là trách nhiệm của cả đội sản phẩm, không chỉ bộ phận pháp lý."
+      },
+      {
+        "title": "Case study: dashboard Edu-Bchain",
+        "video_url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "content": "Dashboard Edu-Bchain cần trả lời ba câu hỏi: khóa nào đang thu hút học viên, tỷ lệ đạt và chứng chỉ có lành mạnh không, và giao dịch nào đang bị kẹt. Từ đó thiết kế các khối chỉ số, bảng theo khóa và danh sách job bất thường.\n\nKhi trình bày, hãy nói rõ dữ liệu lấy từ đâu, cập nhật bao lâu một lần và điều gì không có trong dashboard. Một dashboard trung thực về giới hạn đáng tin hơn một dashboard đầy số nhưng không ai dám ra quyết định."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Mệnh đề SQL nào dùng để lọc dữ liệu?",
+        "options": ["SELECT", "WHERE", "ORDER BY", "GROUP BY"],
+        "correct_indices": [1],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "SQL",
+        "explanation": "WHERE lọc các hàng thỏa điều kiện trước khi nhóm hoặc sắp xếp."
+      },
+      {
+        "prompt": "JOIN dùng để làm gì?",
+        "options": [
+          "Kết hợp các bảng theo khóa liên quan",
+          "Xóa dữ liệu trùng",
+          "Tạo mật khẩu cho người dùng",
+          "Nén dữ liệu trước khi lưu"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "SQL",
+        "explanation": "JOIN nối các bảng dựa trên quan hệ khóa ngoại hoặc điều kiện."
+      },
+      {
+        "prompt": "Tỷ lệ hoàn thành khóa học thường được tính thế nào?",
+        "options": [
+          "Số bài đã hoàn thành chia tổng số bài",
+          "Số học viên chia số khóa học",
+          "Số chứng chỉ chia số giáo viên",
+          "Số lượt thi chia số câu hỏi"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Metrics",
+        "explanation": "Cần định nghĩa rõ; cách phổ biến là số bài hoàn thành trên tổng số bài."
+      },
+      {
+        "prompt": "Một dashboard tốt nên bắt đầu từ đâu?",
+        "options": [
+          "Câu hỏi nghiệp vụ và quyết định cần đưa ra",
+          "Càng nhiều biểu đồ càng tốt",
+          "Màu sắc bắt mắt nhất",
+          "Dữ liệu thô chưa kiểm tra"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Dashboard",
+        "explanation": "Dashboard chỉ có giá trị khi gắn với quyết định và hành động."
+      },
+      {
+        "prompt": "Khi phân tích dữ liệu học viên, nguyên tắc nào đúng?",
+        "options": [
+          "Tối thiểu hóa dữ liệu cá nhân và ẩn danh khi có thể",
+          "Công khai toàn bộ email để dễ tra cứu",
+          "Lưu dữ liệu vô thời hạn",
+          "Chia sẻ dữ liệu cho mọi phòng ban"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Privacy",
+        "explanation": "Tối thiểu hóa và ẩn danh là nguyên tắc cơ bản của phân tích dữ liệu có trách nhiệm."
+      }
+    ]
+  },
+  {
+    "title": "AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức",
+    "description": "Khóa học giúp hiểu đúng năng lực và giới hạn của AI trong giáo dục: từ mạng nơ-ron, transformer, prompt có cấu trúc đến RAG, đánh giá hallucination và thiết kế trợ lý học tập có trách nhiệm.\n\nNội dung không yêu cầu huấn luyện mô hình lớn; trọng tâm là biết chọn bài toán, kiểm soát dữ liệu và đánh giá đầu ra.",
+    "category": "AI",
+    "level": "Trung cấp",
+    "pass_score": 75,
+    "price_tokens": 0,
+    "quiz_question_count": 5,
+    "quiz_time_limit_minutes": 25,
+    "randomize_questions": true,
+    "randomize_options": true,
+    "cover_source": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80",
+    "lessons": [
+      {
+        "title": "AI trong giáo dục: cơ hội và giới hạn",
+        "video_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+        "content": "AI có thể giúp tóm tắt tài liệu, gợi ý bài học, trả lời câu hỏi thường gặp, tạo bài tập và hỗ trợ phản hồi nhanh. Tuy nhiên, AI không hiểu người học như giảng viên và có thể tạo câu trả lời nghe hợp lý nhưng sai.\n\nTrong giáo dục, sai sót có thể ảnh hưởng đến việc học và đánh giá. Vì vậy AI nên đóng vai trò hỗ trợ có kiểm soát: con người đặt mục tiêu, duyệt nội dung quan trọng và chịu trách nhiệm cuối cùng. Đừng dùng AI để thay thế hoàn toàn phán đoán chuyên môn."
+      },
+      {
+        "title": "Mạng nơ-ron và mô hình ngôn ngữ",
+        "video_url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "content": "Mạng nơ-ron nhận đầu vào, biến đổi qua các lớp và cho đầu ra. Với mô hình ngôn ngữ, đầu vào là chuỗi token và đầu ra là dự đoán token tiếp theo. Mô hình học từ lượng lớn văn bản nên có thể nắm cấu trúc ngôn ngữ nhưng không có hiểu biết thế giới như con người.\n\nĐiều này giải thích vì sao mô hình có thể trả lời trôi chảy nhưng vẫn sai sự thật. Khi xây dựng ứng dụng, cần coi đầu ra là dự đoán cần kiểm chứng, không phải sự thật mặc định. Đánh giá chất lượng phải dựa trên dữ liệu và tiêu chí rõ ràng."
+      },
+      {
+        "title": "Transformer và cơ chế attention",
+        "video_url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+        "content": "Transformer xử lý chuỗi bằng cơ chế attention, cho phép mô hình cân nhắc mối liên hệ giữa các token trong ngữ cảnh. Đây là nền tảng của nhiều mô hình ngôn ngữ hiện đại. Attention giúp mô hình nắm cấu trúc câu và ngữ cảnh dài tốt hơn.\n\nTuy nhiên, attention không đảm bảo mô hình hiểu đúng ý người dùng. Prompt mơ hồ vẫn có thể dẫn đến câu trả lời lệch. Khi thiết kế trợ lý học tập, cần cung cấp ngữ cảnh rõ, giới hạn phạm vi và yêu cầu trích dẫn nguồn khi cần."
+      },
+      {
+        "title": "Prompt có cấu trúc và có trách nhiệm",
+        "video_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+        "content": "Một prompt tốt thường có vai trò, nhiệm vụ, ngữ cảnh, ràng buộc, định dạng đầu ra và tiêu chí thành công. Ví dụ: bạn là trợ giảng, hãy giải thích khái niệm cho học viên mới trong 150 từ, dùng ví dụ từ khóa học và không bịa thông tin ngoài nguồn.\n\nPrompt có trách nhiệm cần tránh yêu cầu tạo nội dung gây hại, tránh đưa dữ liệu cá nhân nhạy cảm và nêu rõ khi không chắc chắn. Đừng dùng prompt để ép mô hình đưa ra kết luận có lợi cho mình; hãy yêu cầu nó chỉ ra giả định và bằng chứng."
+      },
+      {
+        "title": "RAG: đưa tri thức khóa học vào câu trả lời",
+        "video_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+        "content": "RAG (Retrieval-Augmented Generation) truy xuất tài liệu liên quan trước khi sinh câu trả lời. Với Edu-Bchain, nguồn có thể là bài học, FAQ, chính sách chứng chỉ và hướng dẫn sử dụng. RAG giúp câu trả lời bám sát tri thức của nền tảng thay vì chỉ dựa vào kiến thức chung của mô hình.\n\nChất lượng RAG phụ thuộc vào chất lượng dữ liệu, cách chia đoạn, cách tìm kiếm và cách đưa ngữ cảnh vào prompt. Cần đánh giá cả truy xuất và sinh câu trả lời; nếu tài liệu sai hoặc lỗi thời, câu trả lời sẽ sai dù mô hình tốt."
+      },
+      {
+        "title": "Đánh giá hallucination và chất lượng",
+        "content": "Hallucination là hiện tượng mô hình tạo thông tin không có căn cứ. Để giảm rủi ro, cần yêu cầu trích dẫn nguồn, kiểm tra chéo với tài liệu gốc và thiết kế câu trả lời có mức độ chắc chắn. Không nên hiển thị câu trả lời như chân lý tuyệt đối.\n\nĐánh giá cần có bộ câu hỏi chuẩn, tiêu chí rõ và người chấm độc lập. Các tiêu chí có thể gồm độ đúng, độ đầy đủ, mức độ bám nguồn, tính an toàn và trải nghiệm người đọc. Ghi lại lỗi và cải tiến dữ liệu/prompt theo từng vòng."
+      },
+      {
+        "title": "Quyền riêng tư, bản quyền và đạo đức",
+        "content": "Dữ liệu học viên, bài làm và hội thoại có thể chứa thông tin cá nhân. Khi gửi cho nhà cung cấp AI, cần biết dữ liệu được lưu bao lâu, dùng để làm gì và có được huấn luyện lại không. Tối thiểu hóa và ẩn danh là cách giảm rủi ro.\n\nNội dung khóa học cũng có bản quyền. Không nên đưa tài liệu không được phép vào hệ thống RAG hoặc yêu cầu mô hình tái tạo nội dung có bản quyền. Minh bạch với người học về việc dùng AI và cho họ lựa chọn không tham gia khi cần."
+      },
+      {
+        "title": "Thiết kế trợ lý học tập cho Edu-Bchain",
+        "video_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+        "content": "Một trợ lý học tập hữu ích nên trả lời trong phạm vi khóa học, chỉ ra bài học liên quan và nói rõ khi không đủ dữ liệu. Ví dụ: khi người học hỏi về chứng chỉ, trợ lý trích dẫn chính sách và liên kết tới trang xác minh thay vì tự bịa quy trình.\n\nThiết kế cần có nút phản hồi, báo lỗi và chuyển cho giảng viên khi câu hỏi vượt phạm vi. Đo lường bằng tỷ lệ câu trả lời được chấp nhận, số lần chuyển người và các lỗi lặp lại. AI chỉ là một lớp hỗ trợ, không thay thế trách nhiệm học tập."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "RAG là gì?",
+        "options": [
+          "Truy xuất tri thức liên quan rồi mới sinh câu trả lời",
+          "Một loại ví Ethereum",
+          "Một chuẩn token không chuyển nhượng",
+          "Một giao thức đồng thuận"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "RAG",
+        "explanation": "RAG kết hợp tìm kiếm tài liệu với mô hình sinh để câu trả lời bám nguồn."
+      },
+      {
+        "prompt": "Hallucination trong AI là gì?",
+        "options": [
+          "Mô hình tạo thông tin nghe hợp lý nhưng không có căn cứ",
+          "Mô hình bị mất kết nối mạng",
+          "Dữ liệu bị mã hóa sai",
+          "Một lỗi giao diện"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "AI safety",
+        "explanation": "Hallucination là nội dung được tạo ra nhưng không đúng hoặc không có nguồn."
+      },
+      {
+        "prompt": "Một prompt tốt nên có gì?",
+        "options": [
+          "Vai trò, ngữ cảnh, ràng buộc và định dạng đầu ra",
+          "Càng dài càng tốt",
+          "Chỉ một từ khóa duy nhất",
+          "Không cần nêu mục tiêu"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Prompt",
+        "explanation": "Prompt rõ vai trò, ngữ cảnh và tiêu chí giúp đầu ra ổn định hơn."
+      },
+      {
+        "prompt": "Khi gửi dữ liệu học viên cho AI cần làm gì?",
+        "options": [
+          "Tối thiểu hóa, ẩn danh và kiểm soát quyền truy cập",
+          "Gửi toàn bộ dữ liệu để mô hình hiểu rõ hơn",
+          "Công khai dữ liệu cho mọi người",
+          "Lưu vĩnh viễn không cần thông báo"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Privacy",
+        "explanation": "Dữ liệu giáo dục là dữ liệu nhạy cảm; cần tối thiểu hóa và kiểm soát."
+      },
+      {
+        "prompt": "AI có nên thay thế hoàn toàn giảng viên không?",
+        "options": [
+          "Không; AI chỉ hỗ trợ, con người vẫn chịu trách nhiệm",
+          "Có; AI luôn chính xác hơn con người",
+          "Có; vì AI không cần kiểm chứng",
+          "Không; vì AI không thể xử lý ngôn ngữ"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "AI ethics",
+        "explanation": "AI có thể hỗ trợ nhưng trách nhiệm chuyên môn và đánh giá vẫn thuộc về con người."
+      }
+    ]
+  },
+  {
+    "title": "Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo",
+    "description": "Khóa học kỹ năng dành cho sinh viên chuẩn bị bảo vệ đồ án: xây dựng câu chuyện, thiết kế slide, demo sản phẩm, trả lời hội đồng và quản lý thời gian.\n\nBài học dùng chính cấu trúc báo cáo Edu-Bchain làm ví dụ, nhưng có thể áp dụng cho mọi đồ án công nghệ.",
+    "category": "Kỹ năng",
+    "level": "Cơ bản",
+    "pass_score": 70,
+    "price_tokens": 0,
+    "quiz_question_count": 5,
+    "quiz_time_limit_minutes": 15,
+    "randomize_questions": true,
+    "randomize_options": true,
+    "cover_source": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1600&q=80",
+    "lessons": [
+      {
+        "title": "Hiểu hội đồng và mục tiêu buổi bảo vệ",
+        "video_url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "content": "Hội đồng không chỉ chấm sản phẩm mà còn đánh giá quá trình suy nghĩ, khả năng giải thích và mức độ trung thực. Mục tiêu của buổi bảo vệ là giúp người nghe hiểu bạn đã giải quyết vấn đề gì, bằng cách nào và kết quả có đáng tin không.\n\nHãy chuẩn bị cho ba nhóm câu hỏi: vì sao chọn giải pháp, dữ liệu/bằng chứng nào chứng minh, và giới hạn nào còn tồn tại. Trả lời ngắn, trực diện và thừa nhận khi chưa có dữ liệu."
+      },
+      {
+        "title": "Cấu trúc câu chuyện: mở, thân, kết",
+        "video_url": "https://www.youtube.com/watch?v=AykYRO5d_lI",
+        "content": "Một câu chuyện tốt có mở đầu gây chú ý, phần thân dẫn dắt bằng bằng chứng và kết thúc bằng thông điệp rõ ràng. Với đồ án, mở đầu nên nêu vấn đề và giá trị; phần thân trình bày kiến trúc, luồng chính và kết quả; kết thúc tóm tắt đóng góp và hướng phát triển.\n\nĐừng kể mọi thứ theo thứ tự bạn làm. Hãy kể theo thứ tự người nghe cần hiểu. Mỗi phần chỉ nên có một thông điệp chính; nếu phần nào không phục vụ thông điệp, hãy cắt bớt."
+      },
+      {
+        "title": "Slide ít chữ, nhiều bằng chứng",
+        "video_url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "content": "Slide là điểm tựa, không phải tài liệu đọc. Mỗi slide nên có một tiêu đề mang thông điệp, một hình hoặc sơ đồ, và vài dòng chữ ngắn. Số liệu quan trọng nên được làm nổi bật bằng biểu đồ hoặc câu so sánh.\n\nẢnh chụp sản phẩm, transaction hash, kết quả test và sơ đồ kiến trúc là bằng chứng mạnh hơn lời mô tả. Đừng nhồi code dài hoặc bảng dữ liệu chi chít. Nếu cần chi tiết, để trong phụ lục báo cáo và chỉ mở khi hội đồng hỏi."
+      },
+      {
+        "title": "Demo sản phẩm và xử lý sự cố",
+        "video_url": "https://www.youtube.com/watch?v=AykYRO5d_lI",
+        "content": "Demo nên đi theo một kịch bản ngắn, có điểm bắt đầu và kết thúc rõ. Chuẩn bị dữ liệu trước, tránh nhập liệu dài hoặc chờ mạng quá lâu. Nếu có giao dịch blockchain, hãy có sẵn tx hash và ảnh chụp dự phòng.\n\nKhi demo gặp lỗi, bình tĩnh giải thích, chuyển sang phương án dự phòng và tiếp tục câu chuyện. Đừng cố sửa lỗi trước hội đồng quá lâu. Một buổi demo trung thực về giới hạn thuyết phục hơn một màn hình hoàn hảo nhưng không giải thích được."
+      },
+      {
+        "title": "Luyện tập, thời gian và ngôn ngữ cơ thể",
+        "video_url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "content": "Luyện tập giúp phát hiện phần dài dòng và câu chuyển ý chưa mượt. Hãy tập với đồng hồ, ghi âm hoặc nhờ bạn bè đặt câu hỏi. Mục tiêu không phải học thuộc từng chữ mà nắm rõ mạch và các điểm nhấn.\n\nGiọng nói, tốc độ và ánh mắt ảnh hưởng lớn đến việc truyền đạt. Nói chậm hơn bình thường một chút, dừng sau ý quan trọng và nhìn người nghe. Trang phục, nước uống và thiết bị cần được chuẩn bị từ trước để giảm căng thẳng."
+      },
+      {
+        "title": "Checklist trước buổi bảo vệ",
+        "content": "Checklist nên gồm: slide đã xuất PDF dự phòng, video demo đã ghi, tài khoản demo đăng nhập được, dữ liệu seed sẵn sàng, transaction hash và ảnh chụp bằng chứng, báo cáo bản in, sạc và cáp kết nối.\n\nHãy kiểm tra trên đúng thiết bị và mạng sẽ dùng. Nếu demo phụ thuộc API hoặc blockchain, có phương án offline hoặc ảnh chụp. Đến sớm 15 phút, mở sẵn các tab cần thiết và tắt thông báo không liên quan."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Mở đầu buổi bảo vệ nên làm gì?",
+        "options": [
+          "Nêu vấn đề, giá trị và kết quả đạt được",
+          "Đọc toàn bộ mục lục",
+          "Giới thiệu từng dòng code",
+          "Xin lỗi vì sản phẩm chưa hoàn thiện"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Storytelling",
+        "explanation": "Mở đầu cần cho hội đồng biết vấn đề và giá trị của đồ án."
+      },
+      {
+        "prompt": "Một slide tốt nên như thế nào?",
+        "options": [
+          "Ít chữ, có hình hoặc bằng chứng, một thông điệp chính",
+          "Càng nhiều chữ càng chi tiết",
+          "Chỉ có logo trường",
+          "Dùng nhiều phông chữ khác nhau"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Slide",
+        "explanation": "Slide hỗ trợ người nói, không thay thế lời giải thích."
+      },
+      {
+        "prompt": "Khi demo gặp lỗi nên làm gì?",
+        "options": [
+          "Bình tĩnh, dùng phương án dự phòng và giải thích",
+          "Im lặng và cố sửa thật lâu",
+          "Đổ lỗi cho người khác",
+          "Bỏ qua toàn bộ phần demo"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Demo",
+        "explanation": "Phương án dự phòng và giải thích rõ giúp giữ mạch trình bày."
+      },
+      {
+        "prompt": "Khi hội đồng hỏi câu khó, cách trả lời nào phù hợp?",
+        "options": [
+          "Trả lời trực diện, thừa nhận giới hạn nếu có",
+          "Đổi chủ đề ngay",
+          "Khẳng định mọi thứ đều hoàn hảo",
+          "Im lặng không trả lời"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "medium",
+        "topic": "Q&A",
+        "explanation": "Trung thực và trực diện tạo niềm tin; có thể bổ sung sau nếu chưa chắc."
+      },
+      {
+        "prompt": "Cách quản lý thời gian trình bày tốt nhất?",
+        "options": [
+          "Luyện tập, ưu tiên thông điệp và canh thời gian",
+          "Nói thật nhanh để hết slide",
+          "Bỏ qua phần kết luận",
+          "Đọc nguyên văn báo cáo"
+        ],
+        "correct_indices": [0],
+        "type": "single",
+        "difficulty": "easy",
+        "topic": "Practice",
+        "explanation": "Luyện tập giúp phân bổ thời gian và giữ thông điệp cốt lõi."
+      }
+    ]
+  }
+]

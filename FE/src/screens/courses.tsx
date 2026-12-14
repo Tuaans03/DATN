@@ -120,6 +120,7 @@ export function Catalog() {
           <div className="results-label">
             {visible.length} khóa học <span>· Nhiều cấp độ, học theo nhịp của bạn</span>
           </div>
+          <h2 className="sr-only">Danh sách khóa học</h2>
           <div className="course-grid">
             {visible.map((c, i) => (
               <CourseCard key={c.id} course={c} index={i} />

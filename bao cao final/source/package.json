@@ -1,0 +1,19 @@
+{
+  "name": "edubchain-report-source",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build DOCX/PDF/PPTX cho báo cáo Edu-Bchain",
+  "scripts": {
+    "build:docx": "node build_docx.js",
+    "build:slides": "node build_slides.js",
+    "build:page-map": "node gen-pagemap.js",
+    "build:pdf": "node build_pdf.js",
+    "build": "node build_report.js"
+  },
+  "dependencies": {
+    "docx": "9.16.2",
+    "image-size": "2.3.0",
+    "pdfjs-dist": "4.10.38",
+    "pptxgenjs": "4.0.1"
+  }
+}

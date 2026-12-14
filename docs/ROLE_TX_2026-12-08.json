@@ -1,0 +1,64 @@
+{
+  "startedAt": "2026-12-08T09:21:40.649Z",
+  "finishedAt": "2026-12-08T09:28:13.211Z",
+  "environment": {
+    "network": "Ethereum Sepolia",
+    "chain_id": 11155111,
+    "api": "https://163-223-211-178.sslip.io"
+  },
+  "course": {
+    "id": "00000000-0000-0000-0000-000000000064",
+    "title": "Nhập môn Blockchain",
+    "lessons": 3
+  },
+  "students": [
+    {
+      "label": "a",
+      "id": "70d55936-e10c-457e-b58a-37f3d676191e",
+      "email": "txflow-a-1796721700649@edubchain.local",
+      "wallet": "0x9Ef6B3816fcf1BFA15e02cd7FBE2c6DcF3Ab314C",
+      "quiz_score": 100,
+      "passed": true
+    },
+    {
+      "label": "b",
+      "id": "36999ed6-7e49-4553-9e4a-fdb555691e89",
+      "email": "txflow-b-1796721700649@edubchain.local",
+      "wallet": "0xECF7dA068678B8c484d0e7505e31f77EDB9ea6d9",
+      "quiz_score": 100,
+      "passed": true
+    }
+  ],
+  "certificates": {
+    "A": {
+      "id": "96f857c3-f3fe-4fac-a8e0-900eab457308",
+      "learner": "Học viên TX A",
+      "mint_tx": "0xd4cbf241a0ac7d1ba70120beea7148e6ddeba3d6e835af1e422cc90d01eaea64",
+      "mint_block": 12294540,
+      "revoke_tx": "0xeab1522862191b1500ea4ed1fb042b32c4d4d26af78e24c1bf73162892a372b3",
+      "revoke_block": 12294555,
+      "revoked_by": "admin",
+      "status": "revoked",
+      "onchain_revoked": true
+    },
+    "B": {
+      "id": "1aafec41-dcf3-40f5-a836-e716493ef8e3",
+      "learner": "Học viên TX B",
+      "mint_tx": "0xa76a4e9aaf2a245fab813ef63ace75d3e0883a3067e1e90b8ded94a6babe610a",
+      "mint_block": 12294550,
+      "revoke_tx": "0xe875bdd882776536b130b896c2660b5b22a076d7e55aa666a1f59cd9e89ba76d",
+      "revoke_block": 12294568,
+      "revoke_request": "dc34777d-376e-495e-a62e-c78ec4ca06b5",
+      "requested_by": "instructor",
+      "approved_by": "admin",
+      "status": "revoked",
+      "onchain_revoked": true
+    }
+  },
+  "verification": {
+    "before_revoke": "valid",
+    "after_revoke": "revoked",
+    "digest_matches": true,
+    "confirmations_min": 2
+  }
+}

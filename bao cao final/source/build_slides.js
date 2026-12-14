@@ -312,12 +312,12 @@ function imageCard(slide, file, x, y, w, h, caption) {
 {
   const s = pptx.addSlide();
   eyebrow(s, 'Trải nghiệm người học');
-  title(s, 'Học, ghi chú, hỏi đáp, nhận chứng chỉ', 'Một hành trình liên tục từ catalog đến portfolio');
-  imageCard(s, 'screens/03-course-detail.jpg', 0.7, 1.8, 4.0, 3.15, 'Khóa học theo chương');
-  imageCard(s, 'screens/06-notes.jpg', 4.9, 1.8, 4.0, 3.15, 'Ghi chú & bookmark');
+  title(s, 'Lộ trình rõ ràng, thao tác nhanh, thành quả được ghi nhận', 'Từ catalog, lộ trình cá nhân đến ghi chú và chứng chỉ PDF');
+  imageCard(s, 'screens/15-pathway.jpg', 0.7, 1.8, 4.0, 3.15, 'Lộ trình học tập cá nhân');
+  imageCard(s, 'screens/17-command-palette.jpg', 4.9, 1.8, 4.0, 3.15, 'Bảng lệnh Ctrl/Cmd+K');
   imageCard(s, 'screens/10-qa.jpg', 9.1, 1.8, 3.55, 3.15, 'Hỏi đáp có giảng viên');
   imageCard(s, 'screens/11-certificate.jpg', 0.7, 5.1, 6.1, 1.9, 'Chứng chỉ PDF có QR');
-  imageCard(s, 'screens/09-instructor.jpg', 7.0, 5.1, 5.65, 1.9, 'Hồ sơ giảng viên');
+  imageCard(s, 'screens/06-notes.jpg', 7.0, 5.1, 5.65, 1.9, 'Ghi chú & bookmark');
   footer(s, 15);
 }
 
@@ -334,10 +334,12 @@ function imageCard(slide, file, x, y, w, h, caption) {
     ['Frontend typecheck/build', 'Đạt'],
     ['S3 / SMTP / 2FA / PDF', 'Đạt (live)'],
     ['WSS + scanner backup', 'Đạt (live)'],
+    ['UI/UX + Lighthouse', '100/100/100'],
+    ['Role E2E → Sepolia tx', '2 mint + 2 revoke'],
     ['Sepolia mint/revoke/paid', 'Đạt (tx hash)'],
   ];
-  s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? C.white : C.ink, fill: i === 0 ? C.purple : C.white, fontSize: 11 } }))), {
-    x: 0.7, y: 1.95, w: 6.3, h: 3.6, border: { type: 'solid', color: C.line, pt: 1 }, rowH: 0.48, colW: [3.6, 2.7],
+  s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? C.white : C.ink, fill: i === 0 ? C.purple : C.white, fontSize: 9.5 } }))), {
+    x: 0.7, y: 1.95, w: 6.3, h: 3.8, border: { type: 'solid', color: C.line, pt: 1 }, rowH: 0.4, colW: [3.6, 2.7],
   });
   imageCard(s, 'screens/13-approvals.jpg', 7.2, 1.95, 5.45, 2.25, 'Duyệt khóa học');
   imageCard(s, 'screens/11-certificate.jpg', 7.2, 4.45, 5.45, 2.25, 'PDF chứng chỉ');
@@ -350,7 +352,7 @@ function imageCard(slide, file, x, y, w, h, caption) {
   const s = pptx.addSlide();
   eyebrow(s, 'Đánh giá');
   title(s, 'Điểm mạnh và giới hạn được nêu rõ', 'Không tuyên bố quá mức về Blockchain');
-  card(s, 0.7, 1.9, 5.85, 2.2, 'Điểm mạnh', '• Quy trình đầy đủ từ ghi danh đến chứng chỉ\n• Kiến trúc tách lớp, dễ mở rộng\n• Bảo mật cơ bản: 2FA, session hash, RBAC\n• Outbox, audit, S3/SMTP, PDF, portfolio', C.green);
+  card(s, 0.7, 1.9, 5.85, 2.2, 'Điểm mạnh', '• Quy trình đầy đủ từ ghi danh đến chứng chỉ\n• Kiến trúc tách lớp, dễ mở rộng\n• Bảo mật: 2FA, session hash, RBAC\n• Lộ trình, command palette, WCAG AA', C.green);
   card(s, 6.8, 1.9, 5.85, 2.2, 'Hạn chế', '• Chưa có KMS/HSM, multisig\n• Chưa bump gas/thay nonce tự động\n• Chưa EIP-1271, khôi phục ví\n• Chưa antivirus, load test, E2E đầy đủ', C.red);
   card(s, 0.7, 4.4, 5.85, 1.75, 'Bài học', '• Blockchain chỉ là lớp bằng chứng\n• Transaction phải được lưu trước khi gửi\n• Test phải chạy trên DB thật và mạng thật', C.purple);
   card(s, 6.8, 4.4, 5.85, 1.75, 'Hướng phát triển', '• Mobile app, AI hỗ trợ học tập\n• KMS/multisig, EIP-1271, IPFS\n• Queue dashboard, cảnh báo vận hành', C.blue);
@@ -386,8 +388,8 @@ const notes = {
   12: 'Quiz hỗ trợ nhiều loại câu, timer, random; bài tập nộp tệp S3 và được chấm điểm.',
   13: 'Giảng viên có coupon, doanh thu, duyệt khóa; admin có batch, thu hồi, audit.',
   14: '2FA TOTP, email outbox, S3 presigned URL là các bổ sung bảo mật/hạ tầng.',
-  15: 'Hành trình người học từ khóa học, ghi chú, hỏi đáp đến chứng chỉ PDF và portfolio.',
-  16: 'Kết quả test thực tế: 10 integration Rust, 3 Solidity, chain-flow, Sepolia; không chỉ mô tả.',
+  15: 'Lộ trình cá nhân gợi ý bước tiếp theo; bảng lệnh Ctrl/Cmd+K tìm khóa học, bài học và giảng viên; giao diện đạt WCAG AA và responsive 390 px.',
+  16: 'Kết quả test thực tế: 10 integration Rust, 3 Solidity, chain-flow; Lighthouse 100/100/100 và 2 mint + 2 revoke thật theo ba vai trò trên Sepolia.',
   17: 'Điểm mạnh và hạn chế được nêu rõ; không tuyên bố Blockchain giải quyết mọi vấn đề.',
   18: 'Kết luận và cảm ơn hội đồng.',
 };

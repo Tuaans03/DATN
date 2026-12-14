@@ -11,6 +11,11 @@ Phiên bản v2 bổ sung các chức năng học tập, kiểm tra, quản tr�
 - Thông báo khóa học (`course_announcements`) + notification.
 - Gợi ý khóa học theo lịch sử/wishlist.
 - Tìm kiếm toàn cục khóa học, bài học, giảng viên.
+- Lộ trình học tập `/pathway`: nhóm khóa theo lĩnh vực, tiến độ theo bài, gợi ý bước tiếp theo, huy hiệu và chuỗi ngày học.
+- Bảng lệnh nhanh `Ctrl/Cmd+K`: tìm kiếm hợp nhất và điều hướng nhanh; hỗ trợ bàn phím, focus trap và trả focus.
+- UI/UX refresh: skip link, `aria-current`, WCAG AA, responsive 390 px, Lighthouse 100 cho home/courses/pathway.
+- Bộ seed `seed:diverse`: 4 khóa Thiết kế/Dữ liệu/AI/Kỹ năng, 30 bài, 25 video YouTube và tài khoản `demo.learner` không 2FA; tổng demo 9 khóa/81 bài.
+- `test:role-tx`: kiểm thử end-to-end học viên mint chứng chỉ, admin thu hồi, giảng viên đề nghị thu hồi; xác nhận tx trên Sepolia.
 
 ## Kiểm tra & bài tập
 
@@ -60,7 +65,9 @@ Xem `BE/.env.example`:
 - `npm test` tại `SC/`: 3 test EVM.
 - `npm run typecheck`, `npm run build` tại `FE/`.
 - `TEST_DATABASE_URL=... npm run test:chain-flow`: luồng API → EVM → xác minh.
-- Kiểm thử thủ công: S3/MinIO, SMTP/Mailpit, 2FA, PDF, giao diện.
+- `npm run seed:diverse`: bổ sung 4 khóa, 30 bài, 25 video YouTube (idempotent).
+- `npm run test:role-tx`: E2E học viên/giảng viên/admin đến 2 mint + 2 revoke thật trên Sepolia.
+- Kiểm thử thủ công: S3/MinIO local, SMTP/Mailpit local, 2FA, PDF, giao diện, YouTube embed.
 
 ## Giới hạn
 

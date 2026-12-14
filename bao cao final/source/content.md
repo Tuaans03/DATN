@@ -1,4 +1,4 @@
-# LỜI CẢM ƠN
+﻿# LỜI CẢM ƠN
 
 Trong quá trình thực hiện đồ án tốt nghiệp, em đã nhận được sự hướng dẫn, hỗ trợ và góp ý quý báu từ quý thầy cô, gia đình và bạn bè. Những ý kiến chuyên môn và sự động viên đó là nền tảng quan trọng giúp em hoàn thành đề tài “Xây dựng nền tảng học trực tuyến Edu-Bchain ứng dụng công nghệ Blockchain”.
 
@@ -92,6 +92,20 @@ Một nền tảng học trực tuyến ứng dụng Blockchain cần đáp ứn
 - Trang xác minh phải phân biệt dữ liệu do máy chủ cung cấp và dữ liệu đọc từ hợp đồng.
 - Chứng chỉ phải có khả năng thu hồi nhưng vẫn giữ lịch sử và bằng chứng.
 - Hệ thống phải chịu được các lỗi thường gặp: RPC timeout, giao dịch kẹt, người dùng tải lại trang, gửi yêu cầu trùng hoặc mất kết nối cơ sở dữ liệu tạm thời.
+
+### 1.1.4. Web2, Blockchain và phạm vi giải quyết
+
+Cần phân biệt rõ hai lớp để tránh kỳ vọng sai. **Web2** là mô hình ứng dụng quen thuộc: người dùng đăng nhập bằng tài khoản, dữ liệu nằm trong cơ sở dữ liệu của đơn vị vận hành, mọi thay đổi do máy chủ và quy trình nội bộ quyết định. **Blockchain** không thay thế toàn bộ mô hình đó; nó bổ sung một sổ cái công khai, khó sửa và có thể được nhiều bên đối chiếu độc lập.
+
+Trong Edu-Bchain, Web2 vẫn đảm nhận phần lớn nghiệp vụ: đăng nhập, phân quyền, lưu nội dung khóa học, tiến độ, điểm, bài tập, email, tệp S3 và giao diện. Blockchain chỉ giữ phần tối thiểu: digest của chứng chỉ, trạng thái cấp/thu hồi, thời điểm và ví nhận NFT. Cách tách lớp này giúp hệ thống vừa giữ được hiệu năng, quyền riêng tư và khả năng vận hành của Web2, vừa có thêm một điểm neo bằng chứng bên ngoài máy chủ của đơn vị cấp.
+
+Blockchain giải quyết rõ nhất ba việc:
+
+- **Xác minh độc lập:** người tuyển dụng hoặc bên thứ ba có thể đối chiếu digest/trạng thái trên chuỗi mà không cần tin vào cổng tra cứu riêng của đơn vị cấp.
+- **Phát hiện sửa đổi:** nếu dữ liệu chứng chỉ bị thay đổi, digest tính lại sẽ khác giá trị đã ghi; trạng thái `tampered` được hiển thị thay vì che giấu.
+- **Thu hồi có bằng chứng công khai:** trạng thái thu hồi được ghi nhận trên hợp đồng và trang xác minh đọc lại mỗi lần, thay vì chỉ nằm trong cơ sở dữ liệu nội bộ.
+
+Tuy nhiên, Blockchain **không** giải quyết các vấn đề sau: dữ liệu đầu vào có đúng hay không, đơn vị cấp có thẩm quyền hợp pháp hay không, nội dung khóa học có chất lượng hay không, bảo vệ dữ liệu cá nhân, chi phí gas, độ trễ giao dịch và khả năng xử lý hàng nghìn giao dịch mỗi giây. Nếu đơn vị cấp cố tình cấp chứng chỉ khống, chuỗi vẫn ghi một bằng chứng khống một cách bất biến. Vì vậy, Blockchain chỉ nên được dùng khi có bên thứ ba cần kiểm chứng độc lập, cần phát hiện sửa đổi và chấp nhận chi phí vận hành tăng thêm; với hệ thống nhỏ, không có người xác minh bên ngoài hoặc yêu cầu riêng tư cao, Web2 thông thường là lựa chọn phù hợp hơn.
 
 ## 1.2. Blockchain và Ethereum
 
@@ -569,7 +583,7 @@ Caddy/Nginx phải route `/ws` trực tiếp về Rust API, không đi qua Next.
 Giao diện được tổ chức quanh sidebar và topbar. Các trang chính:
 
 - **Công khai:** trang chủ, khám phá khóa học, chi tiết khóa học, xác minh chứng chỉ, hồ sơ giảng viên, portfolio công khai, đăng nhập/đăng ký/quên mật khẩu/xác minh email.
-- **Người học:** khóa học của tôi, bài học, quiz, xem lại đáp án, bài tập, chứng chỉ, ghi chú, bookmark, sổ điểm, thành tích, wishlist, thông báo, hồ sơ, bảo mật.
+- **Người học:** khóa học của tôi, lộ trình học tập, bài học, quiz, xem lại đáp án, bài tập, chứng chỉ, ghi chú, bookmark, sổ điểm, thành tích, wishlist, thông báo, hồ sơ, bảo mật.
 - **Giảng viên:** quản lý đào tạo, soạn khóa học, quản lý nâng cao (chương, tài nguyên, câu hỏi, bài tập, thông báo, mã giảm giá, cài đặt quiz), phân tích, doanh thu, chứng chỉ, sức khỏe hệ thống.
 - **Quản trị viên:** người dùng & nhật ký, duyệt khóa học, danh mục, thông báo hệ thống, thu hồi chứng chỉ, batch chứng chỉ.
 
@@ -584,9 +598,18 @@ Giao diện sử dụng bảng màu tím chủ đạo, nền sáng, card bo trò
 
 Giao diện responsive với breakpoint cho sidebar, grid khóa học, bảng quản trị và form. Các thao tác nguy hiểm như thu hồi chứng chỉ, xóa chương, xóa mã giảm giá yêu cầu xác nhận hoặc có nút riêng.
 
+Bản cập nhật UI/UX tháng 12/2026 chuẩn hóa thêm hệ thống thiết kế và khả năng tiếp cận:
+
+- **Design token:** nền gradient nhẹ, bề mặt trắng, viền tím nhạt, bo góc 14–20 px, bóng đổ hai lớp; typography Be Vietnam Pro với cỡ chữ cơ bản 14 px và thang bậc rõ cho tiêu đề, nhãn, metadata.
+- **Tương phản và khả năng đọc:** màu chữ phụ được đưa về ngưỡng WCAG AA; giá trị màu, kích thước chữ và trạng thái được kiểm tra bằng Lighthouse/axe trên các màn hình chính.
+- **Điều hướng bàn phím:** skip link “Bỏ qua điều hướng”, focus ring 3 px, aria-current cho menu, đóng/mở bảng lệnh bằng Esc, trả focus về phần tử trước đó.
+- **Bảng lệnh nhanh:** tổ hợp Ctrl/Cmd+K mở hộp thoại tìm kiếm hợp nhất; gõ từ khóa để tìm khóa học, bài học, giảng viên hoặc chuyển nhanh tới các trang chính. Kết quả được debounce 220 ms và hỗ trợ phím mũi tên/Enter.
+- **Responsive:** kiểm tra tại 1440×900, 1180×800, 900×800, 768×820 và 390×844; sidebar chuyển thành drawer dưới 680 px, topbar rút gọn, bảng và card chuyển về một cột khi cần.
+- **Chuyển động có kiểm soát:** hiệu ứng hover, float của credential và chuyển trang được giảm/tắt khi người dùng bật `prefers-reduced-motion`.
+
 ### 2.7.3. Các màn hình tiêu biểu
 
-Các màn hình tiêu biểu gồm trang chủ với gợi ý khóa học, catalog có bộ lọc, chi tiết khóa học có chương và hỏi đáp, bài học có ghi chú/tài nguyên, quiz có timer và nhiều loại câu, bài tập có nộp tệp, sổ điểm, bảo mật 2FA, quản lý nâng cao, doanh thu, mã giảm giá và duyệt khóa học. Các màn hình này được trình bày trong Chương 3.
+Các màn hình tiêu biểu gồm trang chủ với gợi ý khóa học, catalog có bộ lọc, lộ trình học tập theo lĩnh vực, bảng lệnh nhanh, chi tiết khóa học có chương và hỏi đáp, bài học có ghi chú/tài nguyên, quiz có timer và nhiều loại câu, bài tập có nộp tệp, sổ điểm, bảo mật 2FA, quản lý nâng cao, doanh thu, mã giảm giá và duyệt khóa học. Các màn hình này được trình bày trong Chương 3.
 
 ## 2.8. Bảo mật và threat model
 
@@ -638,7 +661,7 @@ Chương 2 đã phân tích yêu cầu, thiết kế kiến trúc, dữ liệu, 
 
 ### 3.1.1. Cấu hình phần cứng và phần mềm
 
-Hệ thống được phát triển và kiểm thử trên máy macOS ARM64, sử dụng Node.js 22, Rust stable, PostgreSQL 16 và trình duyệt Chrome. Các dịch vụ phụ trợ gồm MinIO cho S3, Mailpit cho SMTP và Ganache cho EVM cục bộ. Mạng đích công khai là Ethereum Sepolia với chain ID 11155111.
+Hệ thống được phát triển trên máy macOS ARM64, sử dụng Node.js 22, Rust stable, PostgreSQL 16 và trình duyệt Chrome. Đợt kiểm thử bổ sung ngày 08/12/2026 chạy trên Windows 11, Chrome 158 và Puppeteer 24, kết nối API demo trên VPS. Các dịch vụ phụ trợ gồm MinIO cho S3, Mailpit cho SMTP và Ganache cho EVM cục bộ. Mạng đích công khai là Ethereum Sepolia với chain ID 11155111.
 
 [TABLE:environment]
 
@@ -708,14 +731,15 @@ Frontend dùng Next.js App Router. Mỗi trang là một server component nhỏ 
 
 ### 3.3.2. Thành phần giao diện
 
-Các component dùng chung gồm Shell (sidebar/topbar), SessionProvider, Toast, UI (button, badge, modal, loading, empty, pagination), WalletPanel, Notifications. Các screen lớn gồm home, courses, learning, manage, manage_v2, admin_v2, certificates, analytics, system, profile, social, auth.
+Các component dùng chung gồm Shell (sidebar/topbar), SessionProvider, Toast, UI (button, badge, modal, loading, empty, pagination), CommandPalette, WalletPanel, Notifications. Các screen lớn gồm home, courses, learning, pathway, manage, manage_v2, admin_v2, certificates, analytics, system, profile, social, auth.
 
-Giao diện sử dụng tiếng Việt, font Be Vietnam Pro, màu tím chủ đạo. Các trạng thái loading/empty/error được xử lý. Các form có validation HTML và hiển thị lỗi API. Các thao tác nguy hiểm có nút riêng và thông báo xác nhận.
+Giao diện sử dụng tiếng Việt, font Be Vietnam Pro, màu tím chủ đạo. Các trạng thái loading/empty/error được xử lý. Các form có validation HTML và hiển thị lỗi API. Các thao tác nguy hiểm có nút riêng và thông báo xác nhận. CommandPalette là client component toàn cục, quản lý focus, khóa scroll nền, gọi `/api/search` với debounce và điều hướng bằng `router.push`.
 
 ### 3.3.3. Các trang mới
 
 Các trang mới được bổ sung:
 
+- `/pathway`: lộ trình học theo lĩnh vực, gợi ý bước tiếp theo, huy hiệu và chuỗi ngày học.
 - `/notes`: ghi chú và bookmark.
 - `/transcript`: sổ điểm, thành tích, streak.
 - `/search`: tìm kiếm toàn cục.
@@ -742,13 +766,13 @@ Hợp đồng được biên dịch bằng solc 0.8.38, target Shanghai. Bộ te
 - Chặn chuyển nhượng và approvals trước/sau thu hồi.
 - Phân quyền issuer, recipient không hợp lệ, rollback khi mint lỗi và chuyển ownership.
 
-Các test kiểm tra sự kiện, trạng thái locked, tokenURI, revert khi không có quyền và tính bất biến của digest. Kết quả được ghi trong `docs/KIEM_THU.md` và tổng hợp ở Bảng 3.3.
+Các test kiểm tra sự kiện, trạng thái locked, tokenURI, revert khi không có quyền và tính bất biến của digest. Kết quả được ghi trong `docs/KIEM_THU.md` và tổng hợp ở Bảng 3.4.
 
 ### 3.4.2. Triển khai
 
 Sau khi deploy, hợp đồng CertificateRegistry được cấu hình địa chỉ trong BE/.env. Ví issuer được cấp quyền bằng constructor hoặc setIssuer. Token EDU được deploy riêng, treasury được cấu hình trong BE. Các giao dịch thử nghiệm được thực hiện trên Sepolia và ghi lại transaction hash.
 
-Registry hiện tại: `0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc`. Token EDU: `0xf2eCf86615F48799165282f94A919EC3c378e6Aa`. Các giao dịch mint/revoke/thanh toán tiêu biểu được liệt kê trong Bảng 3.5.
+Registry hiện tại: `0xf5Be3bb63c113c0976d05A82CE4D6Fa46253B7bc`. Token EDU: `0xf2eCf86615F48799165282f94A919EC3c378e6Aa`. Các giao dịch mint/revoke/thanh toán tiêu biểu được liệt kê trong Bảng 3.6.
 
 ### 3.4.3. Kiểm tra môi trường
 
@@ -758,7 +782,7 @@ Script `check:env` kiểm tra chain ID, địa chỉ contract, bytecode, quyền
 
 ### 3.5.1. Trang chủ và khám phá khóa học
 
-Trang chủ hiển thị lời chào, thống kê công khai, khóa học đang học, khóa học nổi bật, gợi ý cá nhân hóa và banner xác minh. Catalog có tìm kiếm, lọc danh mục, cấp độ, sắp xếp và card khóa học có rating, số bài, số học viên, giá.
+Trang chủ hiển thị lời chào, thống kê công khai, khóa học đang học, khóa học nổi bật, gợi ý cá nhân hóa và banner xác minh. Tại thời điểm kiểm thử 08/12/2026, dữ liệu công khai gồm 9 khóa học, 81 bài học, 16 học viên ghi danh và 3 chứng chỉ. Catalog có tìm kiếm, lọc danh mục, cấp độ, sắp xếp và card khóa học có rating, số bài, số học viên, giá; các danh mục trải từ Blockchain, Lập trình, Web3, Bảo mật đến Thiết kế, Dữ liệu, AI và Kỹ năng.
 
 [FIG:01-home.jpg|Trang chủ dành cho người học sau khi đăng nhập]
 
@@ -856,6 +880,38 @@ Trang khóa học trả phí hiển thị giá EDU, số dư, nút mua và trạ
 
 [FIG:sepolia-nft.jpg|Chứng chỉ NFT và metadata trên Sepolia]
 
+### 3.5.14. Lộ trình học tập và bảng lệnh nhanh
+
+Trang `/pathway` là bổ sung mới cho trải nghiệm người học, tổng hợp dữ liệu từ các API `/courses`, `/my/learning`, `/my/streak`, `/my/badges` và `/courses/recommended` để tạo một bản đồ học tập cá nhân hóa thay vì chỉ liệt kê khóa học.
+
+- **Tổng quan cá nhân:** hiển thị số khóa đã hoàn thành, số khóa đang theo học, chuỗi ngày học hiện tại và số huy hiệu đã đạt. Với khách chưa đăng nhập, các chỉ số này hiển thị dấu “—” kèm lời mời đăng nhập.
+- **Bước tiếp theo:** ưu tiên khóa đang học dở, sau đó đến khóa được gợi ý theo lịch sử/wishlist, cuối cùng là khóa đầu tiên chưa hoàn thành. Card gợi ý hiển thị tiến độ bài học, cấp độ, đánh giá và nút học tiếp.
+- **Bản đồ kiến thức:** nhóm khóa học theo danh mục, sắp xếp theo cấp độ Cơ bản → Trung cấp → Nâng cao. Mỗi bước có trạng thái Hoàn thành/Đang học/Đã ghi danh/Bắt đầu; vòng tròn tiến độ của danh mục được tính theo tỷ lệ bài học đã hoàn thành, không chỉ theo số khóa đã đạt.
+- **Huy hiệu và chuỗi ngày học:** hiển thị 7 huy hiệu hiện có, phân biệt đã đạt/chưa đạt, kèm chuỗi hiện tại, kỷ lục và số ngày có hoạt động.
+- **Khách chưa đăng nhập:** vẫn xem được lộ trình công khai, trạng thái khóa học và danh sách khóa nền tảng; các chỉ số cá nhân được thay bằng lời mời đăng nhập.
+
+Bảng lệnh nhanh (`CommandPalette`) mở bằng Ctrl/Cmd+K hoặc nút tìm kiếm trên topbar. Hộp thoại có ba nhóm kết quả: điều hướng, khóa học/bài học/giảng viên từ `/api/search`, và các trang tài khoản/quản lý theo vai trò. Người dùng có thể gõ từ khóa, dùng phím mũi tên để chọn, Enter để mở, Esc để đóng; focus được trả về phần tử trước khi mở và nền trang bị khóa scroll.
+
+[FIG:15-pathway.jpg|Trang lộ trình học tập với tổng quan cá nhân và bước tiếp theo]
+
+[FIG:16-pathway-achievements.jpg|Huy hiệu, chuỗi ngày học và tiến độ theo lĩnh vực]
+
+[FIG:17-command-palette.jpg|Bảng lệnh nhanh tìm khóa học, bài học và giảng viên]
+
+### 3.5.15. Đa dạng hóa dữ liệu khóa học và video bài giảng
+
+Bộ dữ liệu demo được mở rộng bằng script `npm run seed:diverse` (idempotent, tạo qua API với tài khoản giảng viên và admin duyệt). Bốn khóa học mới bổ sung 30 bài học, 20 câu hỏi và 25 liên kết YouTube, trải đều các lĩnh vực Thiết kế, Dữ liệu, AI và Kỹ năng. Mỗi khóa có mô tả, cấp độ, ngưỡng đạt, thời lượng quiz và bộ câu hỏi riêng; một số khóa có giá token để kiểm tra luồng thương mại.
+
+Video được chuẩn hóa qua hàm `videoEmbed`: chỉ nhận URL HTTPS, chuyển YouTube watch/short link sang `youtube-nocookie.com/embed`, hiển thị trong iframe có `loading="lazy"` và luôn có liên kết mở trực tiếp. Cách làm này tránh nhúng mã tùy ý, giảm theo dõi của bên thứ ba và vẫn cho phép bài học có nội dung video đa dạng.
+
+Một số tài khoản demo đã ghi danh và gửi đánh giá cho các khóa mới để card hiển thị số học viên và rating thay vì trạng thái rỗng. Khóa Dữ liệu có thêm coupon 100% phục vụ kiểm thử luồng mua/ghi danh, không ảnh hưởng đến giá niêm yết 99 EDU.
+
+[PAGEBREAK]
+
+[TABLE:diverse_courses]
+
+[FIG:19-learning-youtube.jpg|Bài học có video YouTube nhúng trong trang học]
+
 ## 3.6. Kiểm thử
 
 ### 3.6.1. Kiểm thử tự động
@@ -884,7 +940,8 @@ Các chức năng mới được kiểm thử theo kịch bản:
 - Tạo batch CSV, kiểm tra báo cáo thành công/lỗi.
 - Bật 2FA, đăng nhập challenge, xác thực TOTP, tắt 2FA.
 - Đăng ký email, lấy token từ Mailpit, xác minh; quên mật khẩu, reset.
-- Upload avatar/resource lên MinIO, tải qua presigned URL.
+- Upload avatar/resource lên MinIO local, tải qua presigned URL.
+- Lưu ý: S3/MinIO và SMTP/Mailpit được kiểm thử trên môi trường local; demo VPS hiện không bật S3 nên thao tác upload cover trả 503. Các luồng PostgreSQL và Sepolia trên demo vẫn hoạt động.
 - Tạo PDF chứng chỉ và kiểm tra file PDF.
 
 [TABLE:e2e_scenarios]
@@ -899,9 +956,48 @@ Các giao dịch này chứng minh hợp đồng hoạt động trên mạng cô
 
 ### 3.6.4. Kiểm thử giao diện
 
-Giao diện được kiểm tra trên Chrome ở kích thước desktop và một số breakpoint mobile. Các thao tác chính: đăng nhập, đăng ký, xem catalog, ghi danh, học bài, làm quiz, nộp bài, xem chứng chỉ, xác minh, quản lý khóa học, duyệt khóa học, tạo coupon, bật 2FA. Các ảnh chụp trong báo cáo được lấy từ phiên chạy thực tế với dữ liệu seed.
+Giao diện được kiểm thử theo ba lớp: smoke test thủ công, kiểm thử bằng Chrome headless (Puppeteer) và đánh giá Lighthouse. Kịch bản tự động đăng nhập bằng tài khoản học viên thử nghiệm, đi qua 12 route chính gồm `/`, `/courses`, `/pathway`, `/learning`, `/transcript`, `/certificates`, `/wishlist`, `/notes`, `/search`, `/verify`, `/profile`, `/settings/security`; mỗi route ghi lại HTTP status, tiêu đề, số phần tử focus, aria-current, lỗi console và kích thước scroll.
 
-Các hạn chế kiểm thử giao diện: chưa kiểm thử trên Safari/Firefox, chưa kiểm thử tất cả kích thước mobile, chưa có automated E2E bằng Playwright. Các cảnh báo hydration do extension trình duyệt không được coi là lỗi source.
+Kết quả chính:
+
+- **Desktop 1440×900:** cả 12 route trả HTTP 200, không có tràn ngang (`scrollWidth = innerWidth`), mỗi trang có đúng một mục `aria-current="page"` (sidebar hoặc topbar).
+- **Vai trò giảng viên/quản trị:** 5 route quản lý đào tạo và 6 route quản trị trả HTTP 200, không tràn ngang, không có lỗi console.
+- **Tablet 768×820:** trang chủ, catalog, lộ trình và sổ điểm không tràn ngang; sidebar vẫn hiển thị và topbar thu gọn vừa khung.
+- **Mobile 390×844:** bốn trang trên không tràn ngang; sidebar chuyển thành drawer, nút menu mở/đóng đúng, topbar rút gọn chỉ còn breadcrumb, thông báo, avatar và đăng xuất.
+- **Bàn phím:** Tab đầu tiên đưa focus tới skip link; Enter chuyển focus tới `main`; Ctrl/Cmd+K mở bảng lệnh, mũi tên di chuyển, Enter mở kết quả, Esc đóng và trả focus về phần tử trước đó.
+- **Bảng lệnh nhanh:** tìm “solidity” trả đúng khóa Solidity và các bài học liên quan; tìm “blockchain” trả khóa học và bài học; không có kết quả hiển thị trạng thái rỗng rõ ràng.
+- **Lighthouse (desktop):** trang chủ, catalog và lộ trình đạt 100/100 cho Accessibility, Best Practices và SEO; không còn lỗi `color-contrast` hay `heading-order` sau khi tinh chỉnh token màu, cỡ chữ và bổ sung heading ẩn cho danh sách khóa học.
+- **Trạng thái:** loading có skeleton/spinner; empty có hướng dẫn hành động; error hiển thị notice từ API; toast xuất hiện sau thao tác thành công.
+- **Chuyển động:** kiểm tra `prefers-reduced-motion`; animation credential/floating tag và transition card được tắt khi người dùng yêu cầu giảm chuyển động.
+
+[PAGEBREAK]
+
+[TABLE:uiux_tests]
+
+[FIG:18-mobile-pathway.jpg|Lộ trình học tập trên mobile 390×844 với drawer và topbar rút gọn]
+
+Các hạn chế kiểm thử giao diện: chưa kiểm thử trên Safari/Firefox, chưa chạy Lighthouse mobile với throttling mạng, chưa có automated E2E chạy trong CI. Script Puppeteer và Lighthouse hiện được chạy cục bộ; các cảnh báo 401 khi kiểm tra phiên và lỗi WebSocket khi proxy test không route `/ws` được xem là dự kiến, không phải lỗi source.
+
+### 3.6.5. Kiểm thử luồng giao dịch theo vai trò
+
+Ngày 08/12/2026, script `npm run test:role-tx` được chạy trên API demo và Ethereum Sepolia với hai tài khoản học viên mới. Mỗi học viên được admin xác minh email, tự tạo ví cục bộ bằng ethers, ký thông điệp liên kết ví (EIP-191) rồi ghi danh khóa “Nhập môn Blockchain”, hoàn thành 3 bài, làm quiz 100/100 và yêu cầu chứng chỉ. Private key không được gửi lên server; backend chỉ nhận địa chỉ và chữ ký.
+
+Các bước theo vai trò:
+
+- **Học viên A:** đăng ký → xác minh email → liên kết ví → ghi danh → hoàn thành bài → quiz 100 → yêu cầu chứng chỉ → worker mint NFT. Kết quả: `confirmed`, `onchain.revoked=false`.
+- **Quản trị viên:** đăng nhập → duyệt khóa học mới → xem sức khỏe chain/worker → thu hồi trực tiếp chứng chỉ A. Kết quả: trạng thái `revoked`, `onchain.revoked=true`.
+- **Học viên B:** lặp lại luồng học viên với ví mới → nhận chứng chỉ B.
+- **Giảng viên:** đăng nhập → tạo/duyệt nội dung khóa học → xem gradebook → gửi đề nghị thu hồi chứng chỉ B.
+- **Quản trị viên duyệt:** duyệt đề nghị thu hồi → worker gửi giao dịch revoke → chứng chỉ B chuyển `revoked`.
+- **Xác minh công khai:** gọi `/verify/{id}` trước và sau thu hồi; kết quả lần lượt `valid` và `revoked`, digest khớp và `onchain.revoked` đúng.
+
+Tổng cộng có 2 giao dịch mint và 2 giao dịch revoke được xác nhận trên Sepolia (mỗi giao dịch chờ tối thiểu 2 xác nhận). Gas thực tế của một giao dịch mint khoảng 469.152 và revoke khoảng 33.192; thời gian từ lúc gửi yêu cầu đến khi `confirmed` khoảng 2–3 phút do chờ block. Transaction hash đầy đủ được liệt kê trong Phụ lục C; bảng dưới đây tóm tắt luồng và kết quả.
+
+[PAGEBREAK]
+
+[TABLE:role_tx_tests]
+
+[FIG:20-verify-revoked.jpg|Trang xác minh công khai sau khi chứng chỉ bị thu hồi]
 
 ## 3.7. Đánh giá
 
@@ -913,7 +1009,9 @@ Các hạn chế kiểm thử giao diện: chưa kiểm thử trên Safari/Firef
 - Có outbox, worker, retry, audit và trang sức khỏe hệ thống.
 - Nhiều chức năng nâng cao: chương, tài nguyên, ghi chú, hỏi đáp, bài tập, coupon, 2FA, S3, SMTP, PDF, portfolio, batch.
 - Bảo mật cơ bản tốt: Argon2id, session hash, 2FA, email verification, presigned URL, phân quyền API.
-- Có bộ test tự động và dữ liệu demo phong phú.
+- Có bộ test tự động và dữ liệu demo phong phú: 9 khóa học, 81 bài học, 25 video YouTube, nhiều danh mục và mức giá.
+- Đã kiểm thử end-to-end đến giao dịch thật trên Sepolia cho cả ba vai trò: học viên mint chứng chỉ, quản trị viên thu hồi trực tiếp, giảng viên đề nghị thu hồi và admin duyệt.
+- Trải nghiệm giao diện được chuẩn hóa: lộ trình học tập, bảng lệnh nhanh, skip link, WCAG AA, responsive tới 390 px và Lighthouse 100 cho các màn hình chính.
 
 ### 3.7.2. Hạn chế
 
@@ -924,11 +1022,16 @@ Các hạn chế kiểm thử giao diện: chưa kiểm thử trên Safari/Firef
 - Chưa kiểm thử tải lớn, reorg sâu, nhiều instance worker.
 - Nội dung bài học là văn bản + link video, chưa có rich text/upload video.
 - Chưa có mobile app, livestream, AI chấm tự luận.
+- Chưa có dark mode, i18n và PWA; kiểm thử giao diện chủ yếu trên Chrome, chưa phủ Safari/Firefox.
 - Một số màn hình quản trị còn đơn giản, chưa tối ưu cho hàng nghìn bản ghi.
 
-### 3.7.3. So sánh với giải pháp truyền thống
+### 3.7.3. So sánh Web2 thông thường và Edu-Bchain
+
+Bảng dưới đây tóm tắt khác biệt ở góc độ người dùng và người xác minh, đồng thời nêu rõ phần nào blockchain giải quyết và phần nào vẫn phụ thuộc Web2. Đây là bản mở rộng của phần 1.1.4, không phải tuyên bố rằng blockchain thay thế toàn bộ hạ tầng web.
 
 [TABLE:comparison]
+
+Điểm cần nhấn mạnh: Edu-Bchain vẫn là một ứng dụng Web2 đầy đủ (PostgreSQL, API, S3, SMTP, giao diện); blockchain chỉ là lớp bằng chứng cho chứng chỉ. Nếu không có bên thứ ba cần xác minh độc lập, chi phí gas và độ phức tạp vận hành của blockchain là không cần thiết.
 
 ### 3.7.4. Đánh giá kết quả so với mục tiêu
 
@@ -940,7 +1043,7 @@ Các mục tiêu chính đều đạt ở mức đồ án:
 - Chứng chỉ NFT, liên kết ví, cấp/thu hồi/xác minh: đạt.
 - Trang xác minh công khai, QR, PDF: đạt.
 - Các chức năng nâng cao: đạt phần lớn; một số mục để hướng phát triển.
-- Kiểm thử: đạt mức unit/integration/chain-flow/UI smoke; chưa đạt mức tải lớn và automated E2E đầy đủ.
+- Kiểm thử: đạt mức unit/integration/chain-flow/UI smoke, Lighthouse 100 cho các màn hình chính và E2E đến tx thật cho cả ba vai trò; chưa đạt mức tải lớn và automated E2E đầy đủ trong CI.
 
 ## 3.8. Hướng phát triển
 
@@ -948,14 +1051,14 @@ Các hướng phát triển tiếp theo:
 
 - **Bảo mật hạ tầng:** KMS/HSM, multisig, 2FA bắt buộc cho admin, antivirus, rate limit phân tán, HTTPS, backup, giám sát.
 - **Blockchain:** bump gas/thay nonce, theo dõi reorg, EIP-1271, ví hồi phục, IPFS metadata, batch on-chain.
-- **Học tập:** rich text, upload video, livestream, mobile app, AI gợi ý, AI chấm tự luận, chứng chỉ vi mô.
+- **Học tập:** rich text, upload video, livestream, mobile app, AI gợi ý, AI chấm tự luận, chứng chỉ vi mô; mở rộng lộ trình thành kế hoạch tuần/tháng có nhắc lịch.
 - **Vận hành:** queue dashboard, retry all, cảnh báo email/Slack, audit nâng cao, phân quyền theo phòng ban.
 - **Thương mại:** revenue share, refund, subscription, coupon nâng cao, thanh toán đa token.
-- **Trải nghiệm:** dark mode, i18n, PWA, accessibility audit, A/B testing.
+- **Trải nghiệm:** dark mode, i18n, PWA, A/B testing, kiểm thử đa trình duyệt và automated E2E trong CI.
 
 ## 3.9. Kết luận chương
 
-Chương 3 đã trình bày môi trường, triển khai backend/frontend/hợp đồng, kết quả chức năng, kiểm thử và đánh giá. Hệ thống chạy được với dữ liệu thật trong PostgreSQL, MinIO, Mailpit và Sepolia; các luồng quan trọng được kiểm thử tự động và thủ công. Các hạn chế được nêu rõ để định hướng phát triển tiếp theo.
+Chương 3 đã trình bày môi trường, triển khai backend/frontend/hợp đồng, kết quả chức năng, kiểm thử và đánh giá. Hệ thống chạy được với dữ liệu thật trong PostgreSQL và Sepolia trên demo; S3/MinIO và SMTP/Mailpit được kiểm thử local. Các luồng quan trọng được kiểm thử tự động và thủ công, bao gồm 2 giao dịch mint và 2 giao dịch revoke thật cho ba vai trò. Các hạn chế được nêu rõ để định hướng phát triển tiếp theo.
 
 # KẾT LUẬN
 
@@ -1147,3 +1250,4 @@ for log in receipt["logs"].as_array().into_iter().flatten() {
 }
 let amount = matched.context("No matching EDU transfer to treasury")?;
 ```
+
