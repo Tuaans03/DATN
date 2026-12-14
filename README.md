@@ -261,5 +261,6 @@ CI tại `.github/workflows/ci.yml` chạy build, unit/integration tests và lu�
 - [Chức năng mở rộng v2](docs/V2_FEATURES.md)
 - [Nhóm API v2](docs/API_V2.md)
 - [Realtime WSS và chain scanner](docs/REALTIME_SCANNER.md)
+- [Đối chiếu báo cáo, kịch bản demo và env trước bảo vệ](docs/BAO_CAO_BO_SUNG.md)
 
 Đây là source phục vụ đồ án, chưa phải hệ thống vận hành thương mại. Các giới hạn cụ thể như ví cấp tập trung, giao dịch kẹt gas, nội dung video qua liên kết và cách ghi nhận tiến độ được trình bày trong tài liệu kiến trúc.

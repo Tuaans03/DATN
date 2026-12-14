@@ -109,7 +109,7 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 1. Mở trang chủ: 9 khóa, 81 bài, 61 lượt ghi danh; card có ảnh bìa, giảng viên, rating.
 2. Mở `/courses`: 9 khóa, 4 giảng viên chính + 2 giảng viên mới cho UI/UX và Data/AI; có khóa free và khóa trả phí 99/149/199/249 EDU.
 3. Mở `/search`:
-   - Mở lên đã hiện **5?** — thực tế 9 khóa, 81 bài, 6 giảng viên.
+   - Mở lên đã hiện **9 khóa, 81 bài, 6 giảng viên**.
    - Gõ `solidity`: 1 khóa + 5 bài.
    - Gõ `chung chi`: lọc ngay các khóa có mô tả chứng chỉ, không cần bấm Tìm.
    - Gõ không dấu vẫn khớp có dấu.
@@ -127,10 +127,10 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 ### Cảnh 3 — Giảng viên (2 phút)
 
 1. Đăng nhập `teacher`, mở `/manage`:
-   - 3 khóa của giảng viên (Blockchain, Nhập môn, Thuyết trình), 13 học viên, chứng chỉ đã ghi nhận.
+   - 3 khóa của giảng viên (Blockchain, Nhập môn, Thuyết trình), 17 học viên, 4 chứng chỉ đã ghi nhận.
 2. `/manage/revenue`: 796 EDU, 4 lượt mua, biểu đồ 3 tháng.
-3. `/manage/analytics`: 13 học viên, 20 lượt ghi danh, 80% tỉ lệ đạt.
-4. `/manage/system`: RPC, issuer, worker heartbeat, scanner 21 event, feed on-chain.
+3. `/manage/analytics`: 17 học viên, 26 lượt ghi danh, 84% tỉ lệ đạt.
+4. `/manage/system`: RPC, issuer, worker heartbeat, scanner hơn 20 event, feed on-chain.
 5. Nếu còn thời gian: mở trình soạn khóa học, show chương/bài/câu hỏi; không tạo mới.
 
 ### Cảnh 4 — Chứng chỉ hợp lệ và đã thu hồi (3 phút)
@@ -153,7 +153,7 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 
 ### Cảnh 6 — Quản trị, scanner, WSS (1 phút)
 
-1. `/admin`: 19 tài khoản, 2 admin, 1 tài khoản bị khóa, audit log 15 sự kiện trải theo ngày.
+1. `/admin`: 25 tài khoản (2 admin, 6 giảng viên, 17 học viên), 1 tài khoản bị khóa, audit log 15 sự kiện trải theo ngày.
 2. `/manage/system`: scanner heartbeat, block đã quét, 21 event on-chain.
 3. WSS: mở chuông thông báo; giải thích `pg_notify` → Rust `/ws` → badge/toast, có replay chain event khi reconnect.
 4. Kết luận: hệ thống chạy thật trên Sepolia; S3/SMTP là phần hạ tầng chưa bật trên VPS, đã ghi trong hạn chế.
