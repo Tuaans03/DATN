@@ -3,18 +3,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
+  Activity,
   ArrowRight,
   Award,
   BarChart3,
   BookOpen,
+  Coins,
+  FileSpreadsheet,
   GraduationCap,
+  Heart,
   LayoutDashboard,
+  Megaphone,
   Search,
   Settings2,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   StickyNote,
+  Tags,
+  Ticket,
   User,
+  Users,
   X,
 } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -52,7 +61,9 @@ export function CommandPalette() {
   const wasOpen = useRef(false);
 
   const quickLinks = useMemo<CommandItem[]>(() => {
+    const student = user?.role === 'student';
     const manage = user?.role === 'admin' || user?.role === 'instructor';
+    const admin = user?.role === 'admin';
     const links: CommandItem[] = [
       {
         key: 'home',
@@ -78,47 +89,59 @@ export function CommandPalette() {
         group: 'Điều hướng',
         icon: Sparkles,
       },
-      {
-        key: 'learning',
-        label: 'Khóa học của tôi',
-        hint: 'Tiếp tục các khóa đang học',
-        href: '/learning',
-        group: 'Điều hướng',
-        icon: GraduationCap,
-      },
-      {
-        key: 'certificates',
-        label: 'Chứng chỉ của tôi',
-        hint: 'Chứng chỉ và trạng thái NFT',
-        href: '/certificates',
-        group: 'Điều hướng',
-        icon: Award,
-      },
-      {
-        key: 'verify',
-        label: 'Xác minh chứng chỉ',
-        hint: 'Kiểm tra bằng mã hoặc QR',
-        href: '/verify',
-        group: 'Điều hướng',
-        icon: ShieldCheck,
-      },
-      {
-        key: 'transcript',
-        label: 'Sổ điểm & thành tích',
-        hint: 'Điểm quiz, bài tập, huy hiệu',
-        href: '/transcript',
-        group: 'Điều hướng',
-        icon: BarChart3,
-      },
-      {
-        key: 'notes',
-        label: 'Ghi chú & đã lưu',
-        hint: 'Tổng hợp ghi chú cá nhân',
-        href: '/notes',
-        group: 'Điều hướng',
-        icon: StickyNote,
-      },
     ];
+    if (student) {
+      links.push(
+        {
+          key: 'learning',
+          label: 'Khóa học của tôi',
+          hint: 'Tiếp tục các khóa đang học',
+          href: '/learning',
+          group: 'Điều hướng',
+          icon: GraduationCap,
+        },
+        {
+          key: 'wishlist',
+          label: 'Khóa học đã lưu',
+          hint: 'Danh sách khóa học quan tâm',
+          href: '/wishlist',
+          group: 'Điều hướng',
+          icon: Heart,
+        },
+        {
+          key: 'certificates',
+          label: 'Chứng chỉ của tôi',
+          hint: 'Chứng chỉ và trạng thái NFT',
+          href: '/certificates',
+          group: 'Điều hướng',
+          icon: Award,
+        },
+        {
+          key: 'transcript',
+          label: 'Sổ điểm & thành tích',
+          hint: 'Điểm quiz, bài tập, huy hiệu',
+          href: '/transcript',
+          group: 'Điều hướng',
+          icon: BarChart3,
+        },
+        {
+          key: 'notes',
+          label: 'Ghi chú & đã lưu',
+          hint: 'Tổng hợp ghi chú cá nhân',
+          href: '/notes',
+          group: 'Điều hướng',
+          icon: StickyNote,
+        },
+      );
+    }
+    links.push({
+      key: 'verify',
+      label: 'Xác minh chứng chỉ',
+      hint: 'Kiểm tra bằng mã hoặc QR',
+      href: '/verify',
+      group: 'Điều hướng',
+      icon: ShieldCheck,
+    });
     if (user) {
       links.push(
         {
@@ -156,6 +179,82 @@ export function CommandPalette() {
           href: '/manage/analytics',
           group: 'Quản lý',
           icon: BarChart3,
+        },
+        {
+          key: 'system',
+          label: 'Sức khỏe hệ thống',
+          hint: 'RPC, worker, scanner, hàng đợi',
+          href: '/manage/system',
+          group: 'Quản lý',
+          icon: Activity,
+        },
+        {
+          key: 'revenue',
+          label: 'Doanh thu',
+          hint: 'Học phí EDU đã xác minh',
+          href: '/manage/revenue',
+          group: 'Quản lý',
+          icon: Coins,
+        },
+        {
+          key: 'coupons',
+          label: 'Mã giảm giá',
+          hint: 'Khuyến mãi cho khóa trả phí',
+          href: '/manage/coupons',
+          group: 'Quản lý',
+          icon: Ticket,
+        },
+      );
+    }
+    if (admin) {
+      links.push(
+        {
+          key: 'admin-users',
+          label: 'Người dùng & nhật ký',
+          hint: 'Tài khoản, vai trò, audit',
+          href: '/admin',
+          group: 'Quản trị',
+          icon: Users,
+        },
+        {
+          key: 'admin-approvals',
+          label: 'Duyệt khóa học',
+          hint: 'Hàng chờ duyệt xuất bản',
+          href: '/admin/approvals',
+          group: 'Quản trị',
+          icon: ShieldAlert,
+        },
+        {
+          key: 'admin-categories',
+          label: 'Danh mục',
+          hint: 'Quản lý danh mục khóa học',
+          href: '/admin/categories',
+          group: 'Quản trị',
+          icon: Tags,
+        },
+        {
+          key: 'admin-announcements',
+          label: 'Thông báo hệ thống',
+          hint: 'Thông báo toàn nền tảng',
+          href: '/admin/announcements',
+          group: 'Quản trị',
+          icon: Megaphone,
+        },
+        {
+          key: 'admin-revocations',
+          label: 'Thu hồi chứng chỉ',
+          hint: 'Duyệt đề nghị thu hồi',
+          href: '/admin/revocations',
+          group: 'Quản trị',
+          icon: ShieldCheck,
+        },
+        {
+          key: 'admin-batches',
+          label: 'Batch chứng chỉ',
+          hint: 'Cấp chứng chỉ hàng loạt',
+          href: '/admin/batches',
+          group: 'Quản trị',
+          icon: FileSpreadsheet,
         },
       );
     }

@@ -49,10 +49,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const links = [
     { href: '/', label: 'Tổng quan', icon: LayoutDashboard },
     { href: '/courses', label: 'Khám phá khóa học', icon: BookOpen },
+    { href: '/pathway', label: 'Lộ trình học tập', icon: Route },
     ...(student
       ? [
           { href: '/learning', label: 'Khóa học của tôi', icon: GraduationCap },
-          { href: '/pathway', label: 'Lộ trình học tập', icon: Route },
           { href: '/wishlist', label: 'Khóa học đã lưu', icon: Heart },
           { href: '/certificates', label: 'Chứng chỉ của tôi', icon: Award },
         ]

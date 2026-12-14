@@ -299,3 +299,68 @@ FROM (VALUES
 JOIN courses c ON c.title=v.course_title
 JOIN users u ON u.email=v.email
 ON CONFLICT (id) DO NOTHING;
+
+-- ---------- diverse-course instructors and covers ----------
+INSERT INTO users (id,email,name,role,password_hash,email_verified,bio,headline,avatar_url,public_slug,portfolio_public,created_at)
+SELECT '00000000-0000-0000-0000-000000000106','linh.do@edubchain.local','Đỗ Khánh Linh','instructor',password_hash,true,
+  'Product designer và chuyên gia learning experience, từng thiết kế sản phẩm giáo dục cho nhiều nhóm người học. Tập trung vào nghiên cứu người dùng, accessibility và thiết kế dựa trên bằng chứng.',
+  'Product Designer · Learning Experience','https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80','do-khanh-linh',true,now()-interval '260 days'
+FROM users WHERE email='teacher@edubchain.local'
+ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,role=EXCLUDED.role,email_verified=true,bio=EXCLUDED.bio,headline=EXCLUDED.headline,avatar_url=EXCLUDED.avatar_url,public_slug=EXCLUDED.public_slug,portfolio_public=true;
+
+INSERT INTO users (id,email,name,role,password_hash,email_verified,bio,headline,avatar_url,public_slug,portfolio_public,created_at)
+SELECT '00000000-0000-0000-0000-000000000107','quan.vu@edubchain.local','Vũ Minh Quân','instructor',password_hash,true,
+  'Data & AI engineer, xây dựng pipeline dữ liệu và hệ thống RAG cho sản phẩm giáo dục. Quan tâm đến chất lượng dữ liệu, đánh giá mô hình và các nguyên tắc đạo đức khi dùng AI.',
+  'Data & AI Engineer','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80','vu-minh-quan',true,now()-interval '240 days'
+FROM users WHERE email='teacher@edubchain.local'
+ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,role=EXCLUDED.role,email_verified=true,bio=EXCLUDED.bio,headline=EXCLUDED.headline,avatar_url=EXCLUDED.avatar_url,public_slug=EXCLUDED.public_slug,portfolio_public=true;
+
+UPDATE courses c SET instructor_id=u.id,
+  cover_url='https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1600&q=80',
+  price_tokens=0,quiz_question_count=5,quiz_time_limit_minutes=20,randomize_questions=true,randomize_options=true,
+  published=true,approval_status='approved',created_at=now()-interval '9 days'
+FROM users u WHERE c.title='Thiết kế trải nghiệm học tập: UI/UX thực chiến' AND u.email='linh.do@edubchain.local';
+
+UPDATE courses c SET instructor_id=u.id,
+  cover_url='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80',
+  price_tokens=99,quiz_question_count=5,quiz_time_limit_minutes=20,randomize_questions=true,randomize_options=true,
+  published=true,approval_status='approved',created_at=now()-interval '8 days'
+FROM users u WHERE c.title='Phân tích dữ liệu học tập với SQL và dashboard' AND u.email='quan.vu@edubchain.local';
+
+UPDATE courses c SET instructor_id=u.id,
+  cover_url='https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=80',
+  price_tokens=0,quiz_question_count=5,quiz_time_limit_minutes=20,randomize_questions=true,randomize_options=true,
+  published=true,approval_status='approved',created_at=now()-interval '7 days'
+FROM users u WHERE c.title='AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức' AND u.email='quan.vu@edubchain.local';
+
+UPDATE courses c SET instructor_id=u.id,
+  cover_url='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80',
+  price_tokens=0,quiz_question_count=5,quiz_time_limit_minutes=15,randomize_questions=true,randomize_options=true,
+  published=true,approval_status='approved',created_at=now()-interval '6 days'
+FROM users u WHERE c.title='Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo' AND u.email='teacher@edubchain.local';
+
+INSERT INTO course_sections (id,course_id,title,position)
+SELECT gen_random_uuid(),c.id,m.title,m.position
+FROM (VALUES
+ ('Thiết kế trải nghiệm học tập: UI/UX thực chiến',1,'Nghiên cứu và tư duy thiết kế'),
+ ('Thiết kế trải nghiệm học tập: UI/UX thực chiến',2,'Prototype, kiểm thử và hoàn thiện'),
+ ('Phân tích dữ liệu học tập với SQL và dashboard',1,'Truy vấn và mô hình dữ liệu'),
+ ('Phân tích dữ liệu học tập với SQL và dashboard',2,'Dashboard và kể chuyện bằng dữ liệu'),
+ ('AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức',1,'Prompt và RAG trong học tập'),
+ ('AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức',2,'Đánh giá, an toàn và đạo đức'),
+ ('Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo',1,'Kể chuyện và thiết kế slide'),
+ ('Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo',2,'Demo, thuyết trình và Q&A')
+) AS m(course_title,position,title)
+JOIN courses c ON c.title=m.course_title
+ON CONFLICT (course_id,position) DO UPDATE SET title=EXCLUDED.title;
+
+UPDATE lessons l SET section_id=s.id
+FROM courses c JOIN course_sections s ON s.course_id=c.id
+WHERE l.course_id=c.id
+  AND c.title IN ('Thiết kế trải nghiệm học tập: UI/UX thực chiến','Phân tích dữ liệu học tập với SQL và dashboard','AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức','Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo')
+  AND s.position = CASE WHEN l.position<=4 THEN 1 ELSE 2 END;
+
+DELETE FROM course_sections s USING courses c
+WHERE s.course_id=c.id
+  AND c.title IN ('Thiết kế trải nghiệm học tập: UI/UX thực chiến','Phân tích dữ liệu học tập với SQL và dashboard','AI ứng dụng trong giáo dục: Prompt, RAG và đạo đức','Thuyết trình và bảo vệ đồ án: từ ý tưởng đến demo')
+  AND NOT EXISTS (SELECT 1 FROM lessons l WHERE l.section_id=s.id);
