@@ -156,7 +156,7 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 1. `/admin`: 25 tài khoản (2 admin, 6 giảng viên, 17 học viên), 1 tài khoản bị khóa, audit log 15 sự kiện trải theo ngày.
 2. `/manage/system`: scanner heartbeat, block đã quét, 21 event on-chain.
 3. WSS: mở chuông thông báo; giải thích `pg_notify` → Rust `/ws` → badge/toast, có replay chain event khi reconnect.
-4. Kết luận: hệ thống chạy thật trên Sepolia; S3/SMTP là phần hạ tầng chưa bật trên VPS, đã ghi trong hạn chế.
+4. Kết luận: hệ thống chạy thật trên Sepolia; S3 (Cloudflare R2) và SMTP Gmail đã bật và test thành công.
 
 ### Phương án dự phòng
 
@@ -228,7 +228,7 @@ Lưu ý:
 
 - Với Cloudflare R2: `S3_REGION=auto`, endpoint dạng `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`; presigned URL truy cập trực tiếp được.
 - Với MinIO nội bộ: phải expose endpoint public, không dùng `http://minio:9000`.
-- Không bật S3/SMTP nếu chưa có endpoint public; để trống thì app vẫn chạy, upload trả 503 và email nằm outbox.
+- Nếu endpoint S3 không public hoặc SMTP sai App Password, upload/email sẽ lỗi; để trống thì app vẫn chạy nhưng upload trả 503 và email nằm outbox.
 - `APP_ENCRYPTION_KEY` phải là 32 byte base64 hoặc 64 ký tự hex. Nếu dùng hex, bản BE mới đã hỗ trợ.
 
 ### 4.3. Frontend
