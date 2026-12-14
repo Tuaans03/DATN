@@ -17,7 +17,7 @@ Ba file mô tả đúng kiến trúc và phần lớn chức năng đang có. C�
 | Số khóa học | Báo cáo: 9; VPS: 5 | **9 khóa** |
 | Số bài học | Báo cáo: 81; VPS: 51 | **81 bài** |
 | Video | Báo cáo: 25; VPS: 5 | **30 video** (nhiều hơn báo cáo) |
-| Chứng chỉ | VPS: 1 valid | **5 bản ghi**: valid + revoked, có thể demo cả hai |
+| Chứng chỉ | VPS: 1 valid | **7 bản ghi**: 2 valid + 5 revoked, có thể demo cả hai |
 | Menu theo role | Giảng viên vẫn thấy màn học viên | Đã lọc đúng role |
 | Tìm kiếm | Phải gõ rồi bấm Tìm | Mở lên hiện tất cả, gõ tới đâu lọc tới đó |
 | Thu hồi | Giảng viên thu hồi trực tiếp | Giảng viên gửi đề nghị, **admin duyệt mới revoke** |
@@ -39,7 +39,7 @@ Ba file mô tả đúng kiến trúc và phần lớn chức năng đang có. C�
 
 3. **Số liệu trong báo cáo và VPS**
    - Báo cáo ghi 9 khóa/81 bài/25 video. VPS hiện 9/81/30.
-   - Báo cáo ghi 3 chứng chỉ. VPS hiện 5 bản ghi (2 valid, 3 revoked) sau các lần test.
+   - Báo cáo ghi 3 chứng chỉ. VPS hiện 7 bản ghi (2 valid, 5 revoked) sau các lần test.
    - Khi trình bày nên nói “bộ dữ liệu demo hiện có 9 khóa, 81 bài, 30 video; một số chứng chỉ test đã thu hồi”, tránh đọc số cũ.
 
 4. **S3 presigned URL cần host public**
@@ -127,10 +127,10 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 ### Cảnh 3 — Giảng viên (2 phút)
 
 1. Đăng nhập `teacher`, mở `/manage`:
-   - 3 khóa của giảng viên (Blockchain, Nhập môn, Thuyết trình), 17 học viên, 4 chứng chỉ đã ghi nhận.
+   - 3 khóa của giảng viên (Blockchain, Nhập môn, Thuyết trình), 19 học viên, 6 chứng chỉ đã ghi nhận.
 2. `/manage/revenue`: 796 EDU, 4 lượt mua, biểu đồ 3 tháng.
-3. `/manage/analytics`: 17 học viên, 26 lượt ghi danh, 84% tỉ lệ đạt.
-4. `/manage/system`: RPC, issuer, worker heartbeat, scanner hơn 20 event, feed on-chain.
+3. `/manage/analytics`: 19 học viên, 28 lượt ghi danh, 86% tỉ lệ đạt.
+4. `/manage/system`: RPC, issuer, worker heartbeat, scanner hơn 30 event, feed on-chain.
 5. Nếu còn thời gian: mở trình soạn khóa học, show chương/bài/câu hỏi; không tạo mới.
 
 ### Cảnh 4 — Chứng chỉ hợp lệ và đã thu hồi (3 phút)
@@ -153,7 +153,7 @@ Không dùng `student@edubchain.local` trong demo vì tài khoản này bật 2F
 
 ### Cảnh 6 — Quản trị, scanner, WSS (1 phút)
 
-1. `/admin`: 25 tài khoản (2 admin, 6 giảng viên, 17 học viên), 1 tài khoản bị khóa, audit log 15 sự kiện trải theo ngày.
+1. `/admin`: 27 tài khoản (2 admin, 6 giảng viên, 19 học viên), 1 tài khoản bị khóa, audit log 15 sự kiện trải theo ngày.
 2. `/manage/system`: scanner heartbeat, block đã quét, 21 event on-chain.
 3. WSS: mở chuông thông báo; giải thích `pg_notify` → Rust `/ws` → badge/toast, có replay chain event khi reconnect.
 4. Kết luận: hệ thống chạy thật trên Sepolia; S3 (Cloudflare R2) và SMTP Gmail đã bật và test thành công.
